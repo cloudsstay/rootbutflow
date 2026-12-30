@@ -11187,7 +11187,7 @@ create policy "room_images_own" on storage.objects for all
   using (bucket_id = 'room-images' and (storage.foldername(name))[1] = auth.uid()::text)
   with check (bucket_id = 'room-images' and (storage.foldername(name))[1] = auth.uid()::text);`;
 
-const cloudState={config:null,key:null,syncing:false,applying:false,timer:null,lastError:'',dirty:true,imagesPending:false};
+const cloudState={config:null,key:null,syncing:false,applying:false,timer:null,lastError:'',dirty:true,imagesPending:false,imageError:'',imageMissing:0,imageSynced:0};
 
 function cloudLoadConfig(){
   try{
@@ -11204,7 +11204,7 @@ function cloudSaveConfig(cfg){
   try{ Store.setSetting('cloud-config',cfg).catch(()=>{}); }catch(err){}
 }
 async function cloudRemoveConfig(){
-  try{ localStorage.removeItem(CLOUD_CONFIG_KEY); localStorage.removeItem(CLOUD_KEY_KEY); localStorage.removeItem(CLOUD_DEVICE_KEY); }catch(err){}
+  try{ localStorage.removeItem(CLOUD_CONFIG_KEY); localStorage.removeItem(CLOUD_KEY_KEY); localStorage.removeItem(CLOUD_DEVICE_KEY); localStorage.removeItem(CLOUD_IMG_KEY); }catch(err){}
   try{ await Store.deleteSetting('cloud-config'); await Store.deleteSetting('cloud-key'); await Store.deleteSetting('cloud-device-key'); }catch(err){}
 }
 function cloudConfig(){ return cloudState.config||cloudLoadConfig(); }
@@ -11587,35 +11587,46 @@ async function cloudApply(snap){
     await reload();
   }finally{ cloudState.applying=false; }
 }
-async function cloudSyncImages(snap,key,cfg){
+async function cloudSyncImages(snap,key,cfg,opts){
+  opts=opts||{};
   let cache={};
   try{ cache=JSON.parse(localStorage.getItem(CLOUD_IMG_KEY)||'{}')||{}; }catch(err){ cache={}; }
   const refs=cloudRefImages(snap);
-  let failed=false;
+  let failed=0,missing=0,uploaded=0,downloaded=0;
+  let firstError='';
   for(const [id,meta] of refs){
     try{
       const local=await Store.getImage(id);
-      if(cache[id]&&local) continue;
+      if(!opts.force&&cache[id]&&local) continue;
       if(local){
         const blob=local.blob||(local.data?await dataURLToBlob(local.data):null);
         if(!blob) continue;
         const enc=await cloudEncryptBytes(await blob.arrayBuffer(),key);
         await cloudStorage(cfg,'POST',id,enc);
-        cache[id]=1;
+        cache[id]=1; uploaded++;
       }else{
         const enc=await cloudStorage(cfg,'GET',id);
-        if(!enc) continue;
+        if(!enc){ missing++; continue; }
         const bytes=await cloudDecryptBytes(enc,key);
         await Store.putImage({
           id,entryId:meta.entryId||'',blob:new Blob([bytes],{type:meta.type||'image/jpeg'}),
           type:meta.type||'image/jpeg',name:meta.name||'',createdAt:meta.createdAt||Date.now()
         });
-        cache[id]=1;
+        dropImageCache(id);
+        cache[id]=1; downloaded++;
       }
-    }catch(err){ failed=true; console.warn('cloud image',id,err); }
+    }catch(err){
+      failed++;
+      if(!firstError) firstError=(err&&err.message)||String(err)||'上传失败';
+      console.warn('cloud image',id,err);
+    }
   }
-  cloudState.imagesPending=failed;
+  cloudState.imagesPending=failed>0||missing>0;
+  cloudState.imageError=failed?firstError:'';
+  cloudState.imageMissing=missing;
+  cloudState.imageSynced=uploaded+downloaded;
   try{ localStorage.setItem(CLOUD_IMG_KEY,JSON.stringify(cache)); }catch(err){}
+  return {uploaded,downloaded,missing,failed,error:firstError};
 }
 async function cloudPurgeImages(cfg,snap){
   let cache={};
@@ -11638,8 +11649,12 @@ async function cloudSyncNow(opts){
   if(cloudState.syncing||cloudState.applying) return false;
   cloudState.syncing=true;
   cloudState.lastError='';
+  cloudState.imageError='';
+  cloudState.imageMissing=0;
+  cloudState.imageSynced=0;
   const beforeFingerprint=syncFingerprint();
   cloudUpdateStatus();
+  let imageResult={uploaded:0,downloaded:0,missing:0,failed:0,error:''};
   try{
     const rows=await cloudRoomGet(cfg);
     const row=rows&&rows[0];
@@ -11657,7 +11672,7 @@ async function cloudSyncNow(opts){
     }
     if(localizeSnapshotCovers(merged)) shouldPush=true;
     await cloudApply(merged);
-    await cloudSyncImages(merged,cloudState.key,cfg);
+    imageResult=await cloudSyncImages(merged,cloudState.key,cfg,{force:!!opts.force});
     if(shouldPush){
       const stamp=await cloudRoomPut(cfg,await cloudEncryptJson(merged,cloudState.key));
       cfg.remoteUpdatedAt=stamp;
@@ -11669,9 +11684,16 @@ async function cloudSyncNow(opts){
     cfg.fingerprint=syncFingerprint();
     cfg.lastSync=Date.now();
     cloudSaveConfig(cfg);
-    if(opts.toast) toast('云端已同步');
+    if(opts.toast){
+      const parts=[];
+      if(imageResult.uploaded) parts.push('上传 '+imageResult.uploaded+' 张图');
+      if(imageResult.downloaded) parts.push('下载 '+imageResult.downloaded+' 张图');
+      if(imageResult.missing) parts.push(imageResult.missing+' 张图云端缺失');
+      if(imageResult.failed) parts.push(imageResult.failed+' 张图失败');
+      toast(parts.length?'云端已同步 · '+parts.join(' · '):'云端已同步');
+    }
     if(S.route.parts[0]==='data'||S.route.parts[0]==='sync'){ render(); }
-    else if(syncFingerprint()!==beforeFingerprint && !unsavedDraft()){ renderKeepScroll(render); }
+    else if((imageResult.downloaded>0||syncFingerprint()!==beforeFingerprint) && !unsavedDraft()){ renderKeepScroll(render); }
     return true;
   }catch(err){
     cloudState.lastError=err.message||'同步失败';
@@ -11720,6 +11742,7 @@ async function cloudConnect(){
     }
     cfg.salt=salt; cfg.verifier=verifier;
     cloudState.config=cfg; cloudState.key=key;
+    try{ localStorage.removeItem(CLOUD_IMG_KEY); }catch(err){}
     await cloudRememberKey(key);
     if(remember) await cloudRememberPassword(cfg,password);
     else { delete cfg.passwordEnc; cfg.remember=false; }
@@ -11762,7 +11785,7 @@ async function cloudDisconnect(){
   const ok=await confirmDialog({title:'断开云同步？',body:'只会清掉这台设备的登录和口令，云端密文不会删除；以后可以重新连接。本地日记不受影响。',confirmText:'断开',danger:true});
   if(!ok) return;
   await cloudRemoveConfig();
-  cloudState.config=null; cloudState.key=null; cloudState.lastError='';
+  cloudState.config=null; cloudState.key=null; cloudState.lastError=''; cloudState.imageError=''; cloudState.imageMissing=0; cloudState.imageSynced=0;
   render();
   setTimeout(()=>{ const el=$('#cloud-msg'); if(el){ el.textContent='已断开。云端密文仍保留。'; el.className='cloud-msg'; } },30);
 }
@@ -11786,6 +11809,16 @@ function cloudUpdateStatus(){
   if(last&&cfg) last.textContent=cfg.lastSync?shortTime(cfg.lastSync):'从未';
   const msg=$('#cloud-msg');
   if(msg&&cloudState.lastError){ msg.textContent=cloudState.lastError; msg.className='cloud-msg err'; }
+  const imgMsg=$('#cloud-img-msg');
+  if(imgMsg&&cfg){
+    if(cloudState.lastError){ imgMsg.textContent=''; imgMsg.className='cloud-msg'; }
+    else if(cloudState.syncing){ imgMsg.textContent='正在检查图片…'; imgMsg.className='cloud-msg'; }
+    else if(cloudState.imageError){ imgMsg.textContent='图片同步失败：'+cloudState.imageError; imgMsg.className='cloud-msg err'; }
+    else if(cloudState.imageMissing){ imgMsg.textContent='有 '+cloudState.imageMissing+' 张图片云端没有文件，请在电脑端同步页点一次「立即同步」'; imgMsg.className='cloud-msg err'; }
+    else if(cloudState.imagesPending){ imgMsg.textContent='还有图片没同步完，稍后会自动重试'; imgMsg.className='cloud-msg err'; }
+    else if(cloudState.imageSynced){ imgMsg.textContent='这次同步了 '+cloudState.imageSynced+' 张图片'; imgMsg.className='cloud-msg ok'; }
+    else{ imgMsg.textContent=''; imgMsg.className='cloud-msg'; }
+  }
 }
 function cloudCardHTML(){
   const cfg=cloudConfig();
@@ -11838,6 +11871,7 @@ function cloudCardHTML(){
       <button class="btn ghost" type="button" data-action="cloud-disconnect">断开</button>
       <span class="cloud-state" style="text-align:left">上次同步 <b id="cloud-last">${cfg.lastSync?shortTime(cfg.lastSync):'从未'}</b></span>
       <span class="cloud-msg" id="cloud-msg"></span>
+      <span class="cloud-msg" id="cloud-img-msg" style="flex-basis:100%"></span>
     </div>
     ${cfg.remember?'<p class="cloud-msg ok" style="margin-top:8px">已开启自动登录；登录过期会在本机自动续期。</p>':`<details class="cloud-details"><summary>开启自动登录（登录过期后不用重填）</summary><div class="cloud-form" style="margin-top:12px"><label class="wide">登录密码<input id="cloud-auto-pass" type="password" placeholder="只用于在本机加密保存，自动续期" autocomplete="current-password"></label></div><div class="cloud-actions"><button class="btn" type="button" data-action="cloud-save-auto">保存并开启</button><span class="cloud-msg" id="cloud-auto-msg"></span></div></details>`}`:`<div class="cloud-form">
       <label class="wide">同步口令<input id="cloud-pass-unlock" type="password" placeholder="输入这台设备的同步口令" autocomplete="current-password"></label>
