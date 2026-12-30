@@ -41,18 +41,21 @@ def main() -> int:
         if not (ROOT / rel).is_file():
             errors.append(f"缺少本地资源：{rel}")
 
-    # 提取内联脚本做语法检查（需要本机有 node）
-    m = re.search(r"<script>([\s\S]*)</script>\s*</body>", html)
-    if not m:
-        errors.append("找不到 </body> 前的内联脚本")
-    else:
+    # 逐个提取内联脚本做语法检查（需要本机有 node）
+    scripts = [
+        m.group(1) for m in re.finditer(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
+        if m.group(1).strip()
+    ]
+    if not scripts:
+        errors.append("找不到内联脚本")
+    for idx, code in enumerate(scripts, 1):
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
-            f.write(m.group(1))
+            f.write(code)
             js_path = f.name
         try:
             r = subprocess.run(["node", "--check", js_path], capture_output=True, text=True)
             if r.returncode != 0:
-                errors.append("JS 语法检查失败：\n" + (r.stderr or r.stdout).strip())
+                errors.append(f"JS 语法检查失败（第 {idx} 段脚本）：\n" + (r.stderr or r.stdout).strip())
         except FileNotFoundError:
             print("提示：未安装 node，跳过 JS 语法检查")
         finally:
@@ -62,7 +65,7 @@ def main() -> int:
     for p in ROOT.rglob("*"):
         if ".git" in p.parts:
             continue
-        if p.is_file() and p.suffix.lower() == ".json":
+        if p.is_file() and p.suffix.lower() == ".json" and ".vscode" not in p.parts:
             errors.append(f"仓库里出现 JSON 文件，确认不是个人备份：{p.relative_to(ROOT)}")
 
     if errors:

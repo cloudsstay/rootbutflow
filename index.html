@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="My own room · 冷灰纸面的私人档案：日记、书影、音乐、歌手、K-pop、书摘与拾语，支持完整图版、总结、检索、原图保存、备份与加密云同步。">
 <meta name="theme-color" content="#E6EAE9">
-<title>My own room · 私人档案</title>
+<title>My own room · 纸页上的房间</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312324A'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23F3F8FB' font-family='serif'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/huiwen-subset.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2840,6 +2839,651 @@ main:focus{outline:none}
 }
 
 </style>
+<style>
+/* =====================================================================
+   My own room · 纸页上的房间  R5 theme layer
+   ===================================================================== */
+:root{
+  --paper:#F2F0E9 !important;
+  --paper-deep:#E9E6DC !important;
+  --card:#FAF8F3 !important;
+  --ink:#292A27 !important;
+  --ink-2:#4D4C45 !important;
+  --ink-3:#73726A !important;
+  --muted:#8E8C81 !important;
+  --line:#D6D3C9 !important;
+  --line-strong:#B6B1A0 !important;
+  --accent:#66705A !important;
+  --accent-soft:#E3E5DC !important;
+  --seal:#A4695A !important;
+  --night:#1F2520;
+  --bone:#EFEAD9;
+  --navy:#2F352E !important;
+  --cobalt:#66705A !important;
+  --navy-2:#4A5347 !important;
+  --warm:#EFEAD9 !important;
+  --warm-2:#E5E0D1 !important;
+  --olive:#66705A;
+  --olive-deep:#3B4536;
+  --brass:#B79A5E;
+  --font-display:"Huiwen-mincho","汇文明朝体","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-latin:"Cormorant Garamond","Huiwen-mincho",Georgia,serif;
+}
+*{box-shadow:none !important;border-radius:0 !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;background:var(--paper) !important;color:var(--ink) !important;
+  font-family:var(--font-display) !important;font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;font-synthesis-weight:none;
+}
+::selection{background:#D9D6C8;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font-family:inherit;color:inherit}
+img{max-width:100%}
+:focus-visible{outline:1px solid var(--olive);outline-offset:3px}
+[hidden]{display:none !important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#C9C5B8;border:3px solid var(--paper)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- 顶部主栏 ---------- */
+.masthead{
+  position:sticky;top:0;z-index:60;background:rgba(242,240,233,.95) !important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line) !important;
+}
+.masthead-inner{
+  max-width:1240px;margin:0 auto;padding:0 40px;height:76px;display:flex;align-items:center;gap:32px;
+}
+.masthead .brand{display:flex;align-items:center;gap:12px;flex:none}
+.masthead .brand-seal{
+  width:26px;height:26px;flex:none;background:var(--seal) !important;color:#FBF7EF !important;
+  font-size:13px;line-height:26px;text-align:center;letter-spacing:0;font-family:var(--font-latin);
+}
+.masthead .brand-name{font-size:21px;letter-spacing:.1em;line-height:1;color:var(--ink) !important;font-weight:400}
+.masthead .brand-sub{font-size:10px;letter-spacing:.26em;color:var(--muted) !important;margin-left:2px;transform:translateY(1px)}
+.r5-mainnav{display:flex;gap:26px;margin-left:auto !important}
+.r5-mainnav a{
+  position:relative;font-family:var(--font-display) !important;font-size:13px;letter-spacing:.18em;
+  color:var(--ink-3) !important;padding:6px 0;transition:color .22s;
+}
+.r5-mainnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.r5-mainnav a:hover,.r5-mainnav a.active{color:var(--ink) !important}
+.r5-mainnav a:hover::after,.r5-mainnav a.active::after{transform:scaleX(1)}
+.r5-head-tools{display:flex;align-items:center;gap:14px;flex:none}
+.r5-ico-link{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.14em;color:var(--ink-3);padding:7px 2px}
+.r5-ico-link svg,.r5-mobile-tools svg,.r5-mobtab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.r5-ico-link:hover,.r5-ico-link.active{color:var(--ink)}
+.r5-mobile-tools{display:none}
+.r5-mobtab{display:none}
+.r5-write-btn{
+  background:var(--olive-deep) !important;border:1px solid var(--olive-deep) !important;color:var(--bone) !important;
+  padding:9px 17px !important;font-size:12.5px !important;letter-spacing:.16em !important;
+}
+.r5-write-btn:hover{background:var(--ink) !important;border-color:var(--ink) !important}
+.masthead .head-date{display:none}
+
+/* ---------- 全局按钮 / 表单 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;
+  border:1px solid var(--line-strong);background:transparent;font-size:12.5px;letter-spacing:.13em;
+  cursor:pointer;transition:all .2s;border-radius:0;color:var(--ink);
+}
+.btn:hover{border-color:var(--ink);background:var(--paper-deep)}
+.btn.primary{background:var(--olive-deep) !important;border-color:var(--olive-deep) !important;color:var(--bone) !important}
+.btn.primary:hover{background:var(--ink) !important;border-color:var(--ink) !important}
+.btn.ghost{border-color:transparent;color:var(--ink-3);padding:8px 10px}
+.btn.ghost:hover{color:var(--ink);background:var(--paper-deep)}
+.btn.ghost.danger{color:var(--seal)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.r5-btn-sm{padding:5px 10px;font-size:11px;letter-spacing:.08em}
+.r5-btn-line{background:var(--card)}
+input,textarea,select{background:var(--card);border:1px solid var(--line-strong);color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--olive);outline:none}
+::placeholder{color:var(--muted);opacity:1}
+
+/* ---------- 分区导航 ---------- */
+.section-bar{
+  max-width:1160px;margin:26px auto 0;padding:0 0 12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:26px;animation:r5rise .4s ease both;
+}
+.section-bar .section-index{flex:none;font-family:var(--font-sans);font-size:9px;letter-spacing:.3em;color:var(--seal);text-transform:uppercase}
+.section-bar nav{display:flex;align-items:baseline;gap:24px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.section-bar nav::-webkit-scrollbar{display:none}
+.section-bar a{position:relative;flex:none;font-size:12.5px;letter-spacing:.13em;color:var(--ink-3);padding:2px 0 6px}
+.section-bar a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.section-bar a:hover,.section-bar a.active{color:var(--ink)}
+.section-bar a.active::after,.section-bar a:hover::after{transform:scaleX(1)}
+.section-bar .section-note{margin-left:auto;flex:none;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.section-bar .r5-sub-right{display:flex;align-items:center;gap:16px;margin-left:auto;flex:none}
+.section-bar .r5-sub-right a{color:var(--olive);letter-spacing:.12em}
+.section-bar .r5-sub-right .note{font-size:9.5px;letter-spacing:.1em;color:var(--muted);margin:0}
+@keyframes r5rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 主内容容器 ---------- */
+main{max-width:1240px;margin:0 auto;padding:0 40px 128px}
+.view{animation:r5rise .34s ease both}
+.eyebrow{font-family:var(--font-sans);font-size:10px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin:0 0 16px}
+.display{font-size:clamp(44px,6vw,76px);font-weight:400;line-height:1.06;letter-spacing:.015em;margin:0;color:var(--ink)}
+.page-head{border-bottom:1px solid var(--ink);padding:40px 0 24px;margin-bottom:28px}
+.page-head h1{font-weight:400;color:var(--ink)}
+.page-head .lead,.page-head p{color:var(--ink-2)}
+.empty{text-align:center;padding:64px 16px;color:var(--ink-2)}
+.empty h2{font-weight:400;font-size:24px;margin:14px 0 8px}
+.empty-seal{width:44px;height:44px;margin:0 auto;border:1px solid var(--ink-3);line-height:44px;font-size:18px}
+.end-mark{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.3em;padding:28px 0}
+
+/* ---------- 通用纸张卡 ---------- */
+.r5-card{background:var(--card);border:1px solid var(--line);}
+.r5-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--line-strong);font-family:var(--font-sans);font-size:10px;letter-spacing:.08em;color:var(--ink-3);background:transparent}
+.r5-tag.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.r5-type{font-family:var(--font-sans);font-size:10px;letter-spacing:.1em;color:var(--olive);text-transform:uppercase}
+.r5-date{font-family:var(--font-latin);font-size:13px;letter-spacing:.05em;color:var(--muted)}
+
+/* =====================================================================
+   首页
+   ===================================================================== */
+.r5-home{padding-top:38px}
+.r5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.r5-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:36px;align-items:center;padding:4px 0 30px}
+.r5-hero-copy{padding:14px 0 10px}
+.r5-hero .latin{font-family:var(--font-latin);font-style:italic;font-size:24px;color:var(--ink-3);margin:0 0 24px}
+.r5-hero .lead{max-width:500px;font-size:15px;line-height:2.05;color:var(--ink-2);margin:0 0 30px}
+.r5-hero-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.r5-link-arrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;border-bottom:1px solid var(--ink);padding:6px 0}
+.r5-link-arrow span{font-family:var(--font-latin);font-size:17px;transition:transform .25s}
+.r5-link-arrow:hover span{transform:translateX(5px)}
+.r5-hero-link{font-size:13px;letter-spacing:.12em;color:var(--ink-3);padding:6px 1px;border-bottom:1px solid transparent}
+.r5-hero-link:hover{color:var(--ink);border-bottom-color:var(--line-strong)}
+.r5-hero-tree{margin:0;display:flex;align-items:center;justify-content:center;min-width:0}
+.r5-hero-tree img{display:block;width:auto;height:clamp(340px,42vw,500px);max-width:100%;object-fit:contain;mix-blend-mode:multiply;transform-origin:50% 94%;animation:r5TreeSway 9s ease-in-out infinite;transition:transform .8s cubic-bezier(.2,.7,.2,1);user-select:none}
+@keyframes r5TreeSway{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.45deg)}}
+.r5-recent-head{align-items:flex-end}
+.r5-title-stack .r5-kicker{font-family:var(--font-sans);font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 7px}
+.r5-home-dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:40px;align-items:start;margin-top:38px;padding:24px 0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.r5-hero-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-top:4px}
+.r5-hero-stats a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:72px;border-right:1px solid var(--line);padding-right:12px}
+.r5-hero-stats a:last-child{border-right:0}
+.r5-hero-stats b{font-family:var(--font-latin);font-size:34px;font-weight:500;line-height:1}
+.r5-hero-stats span{font-family:var(--font-sans);font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.r5-today{background:var(--card);border:1px solid var(--line);padding:26px 28px 22px;display:flex;flex-direction:column;min-height:0;position:relative}
+.r5-today::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--olive-deep)}
+.r5-today .date-big{font-family:var(--font-latin);font-size:64px;line-height:.8;letter-spacing:-.02em;color:var(--ink);margin:8px 0 4px}
+.r5-today .today-meta{font-family:var(--font-sans);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.r5-today h2{font-size:22px;font-weight:400;margin:18px 0 8px;line-height:1.45}
+.r5-today p{font-size:14px;color:var(--ink-2);line-height:1.95;margin:0}
+.r5-today .today-foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.r5-section-head{display:flex;align-items:baseline;gap:16px;margin:54px 0 20px}
+.r5-section-head h2{font-size:26px;font-weight:400;letter-spacing:.06em;margin:0}
+.r5-section-head .en{font-family:var(--font-latin);font-style:italic;font-size:16px;color:var(--muted)}
+.r5-section-head .more{margin-left:auto;font-size:11px;letter-spacing:.12em;color:var(--ink-3);border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+.r5-index{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.r5-index a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:0 14px;padding:20px 18px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s;position:relative}
+.r5-index a:hover{background:var(--paper-deep)}
+.r5-index .no{font-family:var(--font-latin);font-size:11px;color:var(--seal);letter-spacing:.08em}
+.r5-index b{font-size:18px;font-weight:400;letter-spacing:.08em}
+.r5-index small{font-family:var(--font-sans);font-size:10px;color:var(--muted);letter-spacing:.06em}
+.r5-index i{grid-column:2/4;font-style:normal;font-size:11px;color:var(--ink-3);padding-top:4px}
+.r5-index em{position:absolute;right:14px;top:20px;font-style:normal;font-family:var(--font-latin);font-size:15px;color:var(--muted)}
+.r5-recent{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.r5-mini{border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.r5-mini .r5-cover{aspect-ratio:3/4;background:var(--paper-deep);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.r5-mini .r5-cover.wide{aspect-ratio:4/3}
+.r5-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.r5-cover .ph{font-family:var(--font-display);font-size:12px;color:var(--muted);letter-spacing:.1em}
+.r5-mini h3{font-size:15px;font-weight:400;line-height:1.55;margin:0}
+.r5-mini p{font-size:12px;color:var(--ink-3);line-height:1.7;margin:0}
+.r5-mini .meta{font-family:var(--font-sans);font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.r5-quote-strip{margin-top:54px;background:var(--night);color:var(--bone);padding:38px 42px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.r5-quote-strip .qtext{font-size:clamp(20px,2.2vw,30px);line-height:1.8;letter-spacing:.04em;margin:0}
+.r5-quote-strip .qsrc{font-family:var(--font-sans);font-size:10px;letter-spacing:.18em;color:#B9B39F;margin-top:16px}
+.r5-quote-strip a{color:var(--bone);font-size:11px;letter-spacing:.15em;border-bottom:1px solid #7E8573;padding-bottom:3px;white-space:nowrap}
+
+/* 首页旧树形版式兼容（若被启用） */
+.home-tree-stage{background:var(--card) !important;border:1px solid var(--line)}
+
+/* =====================================================================
+   全局检索
+   ===================================================================== */
+.r5-search-hero{padding:46px 0 26px;border-bottom:1px solid var(--ink)}
+.r5-search-hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:400;margin:0 0 12px;line-height:1.08}
+.r5-search-hero p{color:var(--ink-2);font-size:14px;margin:0}
+.r5-search-box{display:flex;align-items:center;gap:14px;margin-top:28px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.r5-search-box svg{width:22px;height:22px;fill:none;stroke:var(--ink-3);stroke-width:1.3;flex:none}
+.r5-search-box input{flex:1;border:0;background:transparent;font-size:clamp(21px,2.4vw,30px);letter-spacing:.03em;padding:6px 0;color:var(--ink);outline:none}
+.r5-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.r5-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line-strong);background:transparent;font-family:var(--font-sans);font-size:11px;letter-spacing:.06em;color:var(--ink-2);cursor:pointer;transition:all .18s}
+.r5-chip:hover{border-color:var(--ink);color:var(--ink)}
+.r5-chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.r5-chip em{font-style:normal;font-family:var(--font-latin);font-size:12px;opacity:.7}
+.r5-search-summary{display:flex;justify-content:space-between;align-items:center;margin:26px 0 4px;font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.r5-search-group{border-top:1px solid var(--line);padding:22px 0 8px}
+.r5-search-group:first-child{border-top-color:var(--ink)}
+.r5-search-group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.r5-search-group-head h2{font-size:19px;font-weight:400;letter-spacing:.08em;margin:0}
+.r5-search-group-head .count{font-family:var(--font-latin);font-size:14px;color:var(--muted)}
+.r5-search-group-head .hint{margin-left:auto;font-family:var(--font-sans);font-size:10px;color:var(--muted);letter-spacing:.06em}
+.r5-result{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:12px 2px;border-bottom:1px dotted var(--line);transition:background .16s}
+.r5-result:hover{background:rgba(250,248,243,.7)}
+.r5-result .kind{font-family:var(--font-sans);font-size:10px;letter-spacing:.1em;color:var(--olive);white-space:nowrap}
+.r5-result .body{min-width:0}
+.r5-result .title{font-size:16px;letter-spacing:.03em;margin:0;font-weight:400;line-height:1.6}
+.r5-result .snippet{font-size:12.5px;color:var(--ink-3);line-height:1.8;margin:3px 0 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.r5-result .date{font-family:var(--font-latin);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.r5-result mark{background:#E9DFC1;color:var(--ink);padding:0 1px}
+.r5-search-empty{padding:60px 0;text-align:center;color:var(--ink-3)}
+.r5-search-nav-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:12px;letter-spacing:.08em;color:var(--ink-3)}
+.r5-search-nav-links a{border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+
+/* =====================================================================
+   跨分类时间 / 随机漫游
+   ===================================================================== */
+.r5-explore-hero{padding:42px 0 24px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.r5-explore-hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:400;margin:0 0 10px;line-height:1.06}
+.r5-explore-hero p{color:var(--ink-2);font-size:14px;margin:0;max-width:680px}
+.r5-explore-actions{display:flex;gap:12px;flex-wrap:wrap}
+.r5-filterbar{display:flex;flex-wrap:wrap;gap:7px;padding:18px 0 8px}
+.r5-time-year{margin-top:40px}
+.r5-time-year>h2{font-family:var(--font-latin);font-size:38px;font-weight:400;letter-spacing:.03em;margin:0 0 6px;line-height:1}
+.r5-time-month{border-top:1px solid var(--ink);padding:18px 0 8px;margin-top:22px}
+.r5-time-month>h3{font-size:17px;font-weight:400;letter-spacing:.14em;margin:0 0 8px;color:var(--ink)}
+.r5-time-row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px dotted var(--line)}
+.r5-time-row .d{font-family:var(--font-latin);font-size:14px;color:var(--muted);letter-spacing:.04em}
+.r5-time-row .b{min-width:0}
+.r5-time-row .t{font-size:15.5px;line-height:1.6;margin:0;font-weight:400}
+.r5-time-row .s{font-size:12px;color:var(--ink-3);line-height:1.75;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r5-time-row .k{font-family:var(--font-sans);font-size:10px;letter-spacing:.1em;color:var(--olive);white-space:nowrap}
+.r5-undated{border-top:1px solid var(--line-strong);margin-top:44px;padding-top:18px}
+.r5-undated>h2{font-size:20px;font-weight:400;letter-spacing:.08em;margin:0 0 4px}
+.r5-undated>p{font-size:11px;color:var(--muted);margin:0 0 10px}
+.r5-wander-stage{padding:46px 0 0}
+.r5-wander-card{display:grid;grid-template-columns:minmax(280px,.62fr) minmax(0,1fr);border:1px solid var(--ink);background:var(--card);min-height:440px;position:relative}
+.r5-wander-card.noimg{grid-template-columns:1fr}
+.r5-wander-visual{border-right:1px solid var(--line);background:var(--paper-deep);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:320px}
+.r5-wander-visual img{width:100%;height:100%;object-fit:cover;max-height:560px}
+.r5-wander-visual .ph{text-align:center;color:var(--muted);padding:30px;font-size:15px;letter-spacing:.12em}
+.r5-wander-copy{padding:40px 44px 34px;display:flex;flex-direction:column}
+.r5-wander-copy .kicker{display:flex;gap:14px;align-items:center;font-family:var(--font-sans);font-size:10px;letter-spacing:.16em;color:var(--olive);text-transform:uppercase}
+.r5-wander-copy .kicker span{color:var(--muted)}
+.r5-wander-copy h2{font-size:clamp(28px,3.4vw,48px);font-weight:400;line-height:1.3;letter-spacing:.03em;margin:22px 0 14px}
+.r5-wander-copy .sub{font-size:13px;color:var(--ink-3);margin:0 0 18px;letter-spacing:.05em}
+.r5-wander-copy .text{font-size:16px;line-height:2.05;color:var(--ink-2);margin:0 0 20px;white-space:pre-wrap}
+.r5-wander-copy .foot{margin-top:auto;display:flex;align-items:center;gap:20px;padding-top:22px;border-top:1px solid var(--line)}
+.r5-wander-copy .foot a{font-size:12px;letter-spacing:.12em;border-bottom:1px solid var(--ink);padding:4px 0}
+.r5-wander-copy .foot .hint{font-size:10px;color:var(--muted);letter-spacing:.06em;margin-left:auto}
+
+/* =====================================================================
+   主题收藏夹 / 私人展览
+   ===================================================================== */
+.r5-themes-hero{padding:46px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.r5-themes-hero h1{font-size:clamp(42px,5.6vw,72px);font-weight:400;margin:0 0 10px;line-height:1.04}
+.r5-themes-hero p{font-size:14px;color:var(--ink-2);margin:0;max-width:620px}
+.r5-theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+.r5-theme-card{border:1px solid var(--line);background:var(--card);padding:26px 24px 22px;display:flex;flex-direction:column;min-height:280px;position:relative;transition:border-color .2s,transform .2s}
+.r5-theme-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.r5-theme-card .num{font-family:var(--font-latin);font-size:12px;color:var(--seal);letter-spacing:.08em}
+.r5-theme-card h2{font-size:27px;font-weight:400;line-height:1.35;margin:14px 0 2px;letter-spacing:.04em}
+.r5-theme-card .en{font-family:var(--font-latin);font-style:italic;font-size:16px;color:var(--muted);margin:0 0 12px}
+.r5-theme-card .desc{font-size:13px;line-height:1.85;color:var(--ink-2);margin:0 0 18px}
+.r5-theme-card .stat{font-family:var(--font-sans);font-size:10px;letter-spacing:.08em;color:var(--ink-3);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.r5-theme-card .r5-actions{display:flex;gap:10px;margin-top:12px;position:relative;z-index:2}
+.r5-theme-card .stretch{position:absolute;inset:0;z-index:1}
+.r5-theme-card h2,.r5-theme-card .en,.r5-theme-card .desc,.r5-theme-card .stat{position:relative;z-index:2;pointer-events:none}
+.r5-themes-empty{border:1px dashed var(--line-strong);padding:60px 24px;text-align:center;margin-top:34px;color:var(--ink-3)}
+.r5-themes-empty h2{font-size:24px;font-weight:400;color:var(--ink);margin:0 0 8px}
+
+.r5-theme-cover{
+  background:#efe8d8;border-left:4px solid var(--ink);border-bottom:1px solid var(--line);
+  padding:42px 40px 32px;position:relative;margin-top:26px;
+}
+.r5-theme-cover .en{font-family:var(--font-latin);font-style:italic;font-size:20px;color:var(--ink-3);margin:0 0 14px}
+.r5-theme-cover h1{font-size:clamp(44px,6.2vw,82px);font-weight:400;line-height:1.08;margin:0 0 14px;letter-spacing:.02em;max-width:820px}
+.r5-theme-cover .desc{max-width:660px;font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 24px}
+.r5-theme-cover .cover-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-top:1px solid var(--line-strong);padding-top:16px}
+.r5-theme-cover .cover-stat{font-family:var(--font-sans);font-size:10px;letter-spacing:.12em;color:var(--ink-3);margin-right:auto}
+.r5-inline-actions{display:flex;gap:8px;flex-wrap:wrap}
+.r5-items-head{display:flex;align-items:baseline;gap:14px;margin:38px 0 10px}
+.r5-items-head h2{font-size:22px;font-weight:400;letter-spacing:.08em;margin:0}
+.r5-items-head .hint{font-size:11px;color:var(--muted);letter-spacing:.05em}
+.r5-items-head .r5-inline-actions{margin-left:auto}
+.r5-item{display:grid;grid-template-columns:52px 88px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.r5-item:last-child{border-bottom:1px solid var(--line)}
+.r5-item .idx{font-family:var(--font-latin);font-size:19px;color:var(--seal);letter-spacing:.04em}
+.r5-item .thumb{width:88px;height:108px;background:var(--paper-deep);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.r5-item .thumb img{width:100%;height:100%;object-fit:cover}
+.r5-item .thumb .ph{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.r5-item .info{min-width:0}
+.r5-item .info .meta{display:flex;gap:10px;align-items:center;font-family:var(--font-sans);font-size:10px;letter-spacing:.08em;color:var(--olive);margin-bottom:4px}
+.r5-item .info .meta .date{font-family:var(--font-latin);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.r5-item .info h3{font-size:18px;font-weight:400;line-height:1.5;margin:0 0 3px}
+.r5-item .info h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.r5-item .info p{font-size:12.5px;line-height:1.75;color:var(--ink-3);margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.r5-item .ctl{display:flex;gap:4px;align-items:center}
+.r5-item .ctl button{border:1px solid var(--line);background:transparent;padding:4px 8px;font-size:11px;color:var(--ink-3);cursor:pointer;line-height:1.3}
+.r5-item .ctl button:hover{border-color:var(--ink);color:var(--ink)}
+.r5-item.missing{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(182,177,160,.13) 8px 9px)}
+.r5-item.missing .info h3{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.r5-item.missing .info p{color:var(--seal);font-family:var(--font-sans);font-size:11px}
+.r5-item.missing .thumb{color:var(--seal);font-family:var(--font-sans);font-size:10px;letter-spacing:.08em}
+.r5-missing-bar{display:flex;align-items:center;gap:14px;background:var(--paper-deep);border:1px solid var(--line-strong);padding:12px 16px;margin:18px 0 4px;font-size:12px;color:var(--ink-2)}
+.r5-missing-bar button{margin-left:auto}
+.r5-empty-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:42px 16px;text-align:center;color:var(--ink-3);margin-top:18px}
+
+/* 私人展览：深墨展厅 + 黄铜线 */
+.r5-exh-hero{background:var(--night);color:var(--bone);padding:46px 44px 36px;border-bottom:4px solid var(--brass);margin-top:26px;position:relative}
+.r5-exh-hero .room-no{font-family:var(--font-sans);font-size:10px;letter-spacing:.24em;color:#B7A77B;text-transform:uppercase;margin:0 0 16px}
+.r5-exh-hero h1{font-size:clamp(40px,5.4vw,72px);font-weight:400;line-height:1.12;letter-spacing:.04em;margin:0 0 10px;color:var(--bone)}
+.r5-exh-hero .sub{font-family:var(--font-latin);font-style:italic;font-size:20px;color:#C9C2A7;margin:0 0 20px}
+.r5-exh-hero .note{max-width:680px;font-size:14px;line-height:1.95;color:#D8D2BE;margin:0 0 24px}
+.r5-exh-hero .cover-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid rgba(239,234,217,.22);padding-top:16px}
+.r5-exh-hero .cover-stat{font-family:var(--font-sans);font-size:10px;letter-spacing:.12em;color:#B7B19D;margin-right:auto}
+.r5-exh-hero .btn{border-color:#7C8473;color:var(--bone)}
+.r5-exh-hero .btn:hover{background:#2B332C;border-color:var(--bone)}
+.r5-exh-hero .btn.danger{color:#D6A595;border-color:#7D5C51}
+.r5-exh-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px;margin-top:26px}
+.r5-exh-grid .r5-item{grid-template-columns:46px 78px minmax(0,1fr) auto;gap:14px}
+.r5-exh-grid .r5-item .thumb{width:78px;height:100px}
+.r5-exh-card{border:1px solid var(--line);background:var(--card);padding:28px 26px 22px;display:flex;flex-direction:column;min-height:260px;transition:border-color .2s}
+.r5-exh-card:hover{border-color:var(--ink)}
+.r5-exh-card .room-no{font-family:var(--font-sans);font-size:10px;letter-spacing:.2em;color:var(--brass);margin-bottom:14px}
+.r5-exh-card h2{font-size:27px;font-weight:400;margin:0 0 6px;line-height:1.35}
+.r5-exh-card .sub{font-family:var(--font-latin);font-style:italic;font-size:16px;color:var(--muted);margin:0 0 12px}
+.r5-exh-card .note{font-size:13px;color:var(--ink-2);line-height:1.85;margin:0 0 18px}
+.r5-exh-card .stat{font-family:var(--font-sans);font-size:10px;letter-spacing:.08em;color:var(--ink-3);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.r5-exh-card .r5-actions{display:flex;gap:10px;margin-top:12px}
+
+/* =====================================================================
+   手动内容关联
+   ===================================================================== */
+.r5-rel-hero{padding:46px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.r5-rel-hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:400;margin:0 0 10px;line-height:1.06}
+.r5-rel-hero p{font-size:14px;color:var(--ink-2);margin:0;max-width:660px}
+.r5-rel-list{margin-top:30px}
+.r5-rel-card{border-top:1px solid var(--ink);padding:24px 0 20px}
+.r5-rel-pair{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:16px;align-items:stretch}
+.r5-rel-node{border:1px solid var(--line);background:var(--card);padding:18px 18px 15px;display:flex;flex-direction:column;min-height:130px;transition:border-color .2s}
+.r5-rel-node:hover{border-color:var(--ink)}
+.r5-rel-node .kind{font-family:var(--font-sans);font-size:10px;letter-spacing:.1em;color:var(--olive);margin-bottom:8px}
+.r5-rel-node h3{font-size:19px;font-weight:400;line-height:1.5;margin:0 0 5px}
+.r5-rel-node p{font-size:12px;color:var(--ink-3);line-height:1.75;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.r5-rel-node .date{font-family:var(--font-latin);font-size:12px;color:var(--muted);margin-top:auto;padding-top:10px}
+.r5-rel-node.missing{border-style:dashed;background:transparent}
+.r5-rel-node.missing h3{color:var(--ink-3);text-decoration:line-through}
+.r5-rel-node.missing p{color:var(--seal);font-family:var(--font-sans);font-size:11px}
+.r5-rel-link{display:flex;align-items:center;justify-content:center;color:var(--olive);position:relative}
+.r5-rel-link::before,.r5-rel-link::after{content:"";height:1px;background:var(--line-strong);flex:1}
+.r5-rel-link span{width:36px;height:36px;border:1px solid var(--line-strong);border-radius:50% !important;display:flex;align-items:center;justify-content:center;font-family:var(--font-latin);font-size:15px;background:var(--paper);z-index:1}
+.r5-rel-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.r5-rel-meta .label{font-size:15px;letter-spacing:.05em;color:var(--ink);border-left:3px solid var(--olive);padding-left:10px}
+.r5-rel-meta .note{font-size:12.5px;color:var(--ink-3);line-height:1.8}
+.r5-rel-meta .r5-inline-actions{margin-left:auto}
+.r5-rel-empty{border:1px dashed var(--line-strong);padding:56px 24px;text-align:center;margin-top:30px;color:var(--ink-3)}
+.r5-rel-empty h2{font-size:24px;font-weight:400;color:var(--ink);margin:0 0 8px}
+
+/* =====================================================================
+   全部功能（移动入口）
+   ===================================================================== */
+.r5-more{padding-top:42px}
+.r5-more h1{font-size:44px;font-weight:400;margin:0 0 8px}
+.r5-more .lead{color:var(--ink-2);font-size:14px;margin:0 0 12px}
+.r5-more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 44px;margin-top:32px}
+.r5-more-group{border-top:1px solid var(--ink);padding-top:16px}
+.r5-more-group h2{font-size:18px;font-weight:400;letter-spacing:.1em;margin:0 0 10px}
+.r5-more-group h2 small{font-family:var(--font-sans);font-size:9px;letter-spacing:.18em;color:var(--muted);margin-left:8px}
+.r5-more-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.r5-more-links a{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px dotted var(--line-strong);font-size:14px;letter-spacing:.04em}
+.r5-more-links a span{font-family:var(--font-latin);color:var(--muted);font-size:12px}
+.r5-more-links a:hover span{color:var(--ink)}
+
+/* =====================================================================
+   同步两页
+   ===================================================================== */
+.r5-sync-tabs{display:flex;gap:0;margin-top:30px;border-bottom:1px solid var(--ink)}
+.r5-sync-tabs a{padding:11px 22px 10px;border:1px solid var(--line-strong);border-bottom:0;margin-right:8px;font-size:13px;letter-spacing:.12em;color:var(--ink-3);background:transparent}
+.r5-sync-tabs a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.r5-sync-tabs .tabs-hint{margin-left:auto;align-self:center;font-family:var(--font-sans);font-size:10px;letter-spacing:.05em;color:var(--muted);padding-bottom:8px}
+.r5-sync-wrap .data-page{padding-top:22px}
+.r5-sync-self .cloud-card{display:none !important}
+.r5-sync-cloud .sync-grid{display:none !important}
+.r5-sync-cloud .sync-page>.notice:first-of-type{display:none}
+
+/* =====================================================================
+   通用内容详情 #/record
+   ===================================================================== */
+.r5-record{padding-top:40px;max-width:900px;margin:0 auto}
+.r5-record-card{background:var(--card);border-left:4px solid var(--olive-deep);padding:40px 44px 34px}
+.r5-record-card .kind{font-family:var(--font-sans);font-size:10px;letter-spacing:.16em;color:var(--olive);margin-bottom:12px}
+.r5-record-card h1{font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.3;margin:0 0 10px}
+.r5-record-card .sub{font-size:13px;color:var(--ink-3);margin:0 0 26px}
+.r5-record-card .quote-text{font-size:clamp(21px,2.7vw,31px);line-height:1.9;letter-spacing:.03em;margin:0 0 20px;white-space:pre-wrap}
+.r5-record-card .body{font-size:16px;line-height:2.05;color:var(--ink-2);white-space:pre-wrap;margin:0 0 22px}
+.r5-record-card .note{border-top:1px solid var(--line);padding-top:16px;font-size:13px;line-height:1.9;color:var(--ink-2);white-space:pre-wrap}
+.r5-record-card .foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.r5-record-images{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.r5-record-images .im{width:150px;height:170px;background:var(--paper-deep);overflow:hidden}
+.r5-record-images img{width:100%;height:100%;object-fit:cover}
+
+/* =====================================================================
+   弹窗（R5）
+   ===================================================================== */
+.r5-modal{background:var(--paper);color:var(--ink);width:min(680px,calc(100vw - 36px));max-height:86vh;overflow:auto;padding:30px 32px 26px;border:1px solid var(--ink);}
+.r5-modal.wide{width:min(860px,calc(100vw - 36px))}
+.r5-modal h2{font-size:26px;font-weight:400;margin:0 0 6px;letter-spacing:.05em}
+.r5-modal .sub{font-size:12px;color:var(--ink-3);margin:0 0 20px;line-height:1.8}
+.r5-modal label{display:block;font-family:var(--font-sans);font-size:10px;letter-spacing:.12em;color:var(--ink-3);margin:14px 0 5px}
+.r5-modal input[type=text],.r5-modal input[type=search],.r5-modal textarea,.r5-modal select{width:100%;padding:10px 12px;font-size:15px;line-height:1.6}
+.r5-modal textarea{min-height:92px;resize:vertical}
+.r5-modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;align-items:center}
+.r5-modal .actions .hint{margin-right:auto;font-size:11px;color:var(--muted)}
+.r5-modal .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.r5-picker-list{margin-top:16px;border-top:1px solid var(--ink);max-height:46vh;overflow:auto}
+.r5-picker-row{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px dotted var(--line)}
+.r5-picker-row .kind{font-family:var(--font-sans);font-size:10px;color:var(--olive);letter-spacing:.08em}
+.r5-picker-row .title{font-size:14px;line-height:1.55}
+.r5-picker-row .sub{font-size:11px;color:var(--muted);margin:0}
+.r5-picker-row button{white-space:nowrap}
+.r5-picker-empty{padding:32px;text-align:center;color:var(--muted);font-size:12px}
+
+/* toast 位置略上移避开底栏 */
+.toast{bottom:30px !important;background:var(--ink) !important;color:var(--paper) !important;border-radius:0 !important;font-family:var(--font-sans) !important}
+
+/* =====================================================================
+   原有页面纸页化覆盖
+   ===================================================================== */
+/* 旧页头 / 内容 */
+.view-timeline{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;gap:40px;padding-top:34px}
+.view-timeline .rail{border-right:1px solid var(--line);padding-right:18px}
+.view-timeline .rail-title{font-size:11px;letter-spacing:.3em;color:var(--muted);margin:0 0 12px}
+.view-timeline .rail-item{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px dotted var(--line);padding:8px 2px;font-size:13px;cursor:pointer;color:var(--ink-3)}
+.view-timeline .rail-item.active{color:var(--ink);font-weight:600}
+.view-timeline .stream-head{border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
+.view-timeline .stream-head h1{font-size:clamp(40px,5vw,64px);font-weight:400;line-height:1.06;margin:0 0 8px}
+.view-timeline .stream-sub{color:var(--ink-3);font-size:13px;margin:0 0 12px}
+.view-timeline .entry-row{display:block;padding:24px 0 20px;border-bottom:1px solid var(--line);color:inherit}
+.view-timeline .entry-row:hover{background:rgba(250,248,243,.55)}
+.view-timeline .entry-date{font-family:var(--font-latin);font-size:14px;color:var(--muted);letter-spacing:.05em}
+.view-timeline .entry-title{font-size:23px;font-weight:400;margin:4px 0 6px;line-height:1.45;color:var(--ink)}
+.view-timeline .entry-excerpt{font-size:14px;color:var(--ink-2);line-height:1.95;margin:0}
+.view-timeline .margin-note{writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;color:var(--muted);justify-self:center;padding-top:80px}
+.entry-page{max-width:860px;margin:0 auto;padding-top:38px}
+.entry-head{border-bottom:1px solid var(--ink);padding-bottom:20px;margin-bottom:26px}
+.entry-head h1{font-size:clamp(34px,4.8vw,58px);font-weight:400;line-height:1.25;margin:0 0 10px}
+.entry-meta{color:var(--ink-3);font-size:12px;letter-spacing:.08em}
+.entry-text{font-size:17px;line-height:2.15;color:var(--ink)}
+.entry-text p{margin:0 0 1.35em}
+.page-head{padding-top:36px}
+.page-head h1{font-size:clamp(38px,5.2vw,64px);line-height:1.1;margin:0 0 10px}
+.page-head .eyebrow{margin-bottom:12px}
+.page-head .lead{font-size:14px;line-height:1.9}
+.page-head .btn{white-space:nowrap}
+
+/* 旧首页杂志版 */
+.portal-view{padding-top:0 !important}
+.home-magazine{background:var(--paper) !important;border-bottom:1px solid var(--line);padding-bottom:18px}
+.home-logo{font-family:var(--font-latin);letter-spacing:.08em;color:var(--ink) !important}
+.home-gallery-index{border-top:1px solid var(--ink) !important}
+.home-gallery-index a{background:transparent !important;border-color:var(--line) !important}
+.home-gallery-index a:hover{background:var(--paper-deep) !important}
+.home-colophon,.home-hello,.home-flip,.tree-index,.tree-specimen,.tree-hint{color:var(--ink-2) !important}
+
+/* 表单、卡片、筛选等通用旧组件：颜色交给变量，这里处理明显的蓝底与装饰 */
+.quote-card,.page-card,.rec-card,.kpop-card,.artist-card,.media-card,.album-card,.music-card{background:var(--card) !important;border-color:var(--line) !important}
+.quote-card:hover,.rec-card:hover,.media-card:hover,.artist-card:hover,.kpop-card:hover{border-color:var(--ink) !important}
+.page-head .cal-tools,.stream-tools,.page-head .tools{color:var(--ink-3)}
+.dropzone{border:1px dashed var(--line-strong) !important;background:var(--paper-deep) !important}
+.dropzone:hover,.dropzone.drag{border-color:var(--olive) !important;background:#E3E5DC !important}
+.sync-card,.sync-block,.data-stat,.action-row{background:var(--card) !important;border-color:var(--line) !important}
+.sync-page .display{font-weight:400}
+
+/* =====================================================================
+   响应式
+   ===================================================================== */
+@media(max-width:1080px){
+  .r5-hero{grid-template-columns:1fr 340px;gap:34px}
+  .r5-index{grid-template-columns:repeat(4,1fr)}
+  .r5-theme-grid{grid-template-columns:repeat(2,1fr)}
+  .r5-recent{grid-template-columns:repeat(3,1fr)}
+  .view-timeline{grid-template-columns:170px minmax(0,1fr)}
+  .view-timeline .margin-note{display:none}
+}
+@media(max-width:860px){
+  .r5-mainnav{display:none !important}
+  .r5-head-tools{display:none}
+  .r5-mobile-tools{display:flex;align-items:center;gap:16px;margin-left:auto}
+  .r5-mobile-tools a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;color:var(--ink-2);position:relative}
+  .r5-mobile-tools a.on{color:var(--olive-deep)}
+  .masthead-inner{padding:0 22px;height:62px;gap:16px}
+  .masthead .brand-name{font-size:19px}
+  .masthead .brand-sub{display:none}
+  main{padding:0 22px 110px}
+  .section-bar{margin-top:16px;padding:0 0 10px;gap:16px}
+  .section-bar .section-index{display:none}
+  .section-bar .r5-sub-right .note{display:none}
+  .r5-mobtab{
+    display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:rgba(242,240,233,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line-strong);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));
+  }
+  .r5-mobtab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;letter-spacing:.12em;color:var(--ink-3);padding:2px 0}
+  .r5-mobtab a.on{color:var(--ink)}
+  .r5-mobtab a.write{color:var(--olive-deep)}
+  .r5-mobtab svg{width:19px;height:19px}
+  .toast{bottom:76px !important}
+
+  .r5-hero{grid-template-columns:1fr;gap:8px;padding-bottom:22px}
+  .r5-hero-copy{padding:4px 0 0}
+  .r5-hero .latin{font-size:21px;margin-bottom:18px}
+  .r5-hero-actions{gap:10px 20px}
+  .r5-hero-tree{padding:14px 0 6px}
+  .r5-hero-tree img{width:min(62vw,245px);height:auto;max-height:none}
+  .r5-home-dash{grid-template-columns:1fr;gap:24px;margin-top:26px;padding:20px 0 26px}
+  .r5-hero-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .r5-hero-stats a{min-height:58px;padding-right:8px}
+  .r5-hero-stats b{font-size:26px}
+  .r5-hero-stats span{font-size:9px;letter-spacing:.08em}
+  .r5-today{min-height:0}
+  .r5-index{grid-template-columns:repeat(2,1fr)}
+  .r5-recent{grid-template-columns:repeat(2,1fr)}
+  .r5-quote-strip{grid-template-columns:1fr;padding:28px 24px}
+  .r5-search-hero,.r5-themes-hero,.r5-rel-hero{padding-top:30px}
+  .r5-explore-hero{grid-template-columns:1fr;gap:16px;padding-top:30px}
+  .r5-filterbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .r5-filterbar::-webkit-scrollbar{display:none}
+  .r5-filterbar .r5-chip{flex:none}
+  .r5-time-row{grid-template-columns:86px minmax(0,1fr);gap:10px}
+  .r5-time-row .k{grid-column:2;justify-self:start}
+  .r5-result{grid-template-columns:72px minmax(0,1fr);gap:6px 12px}
+  .r5-result .date{grid-column:2;font-size:11.5px}
+  .r5-wander-stage{padding-top:24px}
+  .r5-wander-card{grid-template-columns:1fr;min-height:0}
+  .r5-wander-visual{border-right:0;border-bottom:1px solid var(--line);max-height:320px;min-height:200px}
+  .r5-wander-copy{padding:26px 22px 24px}
+  .r5-theme-grid{grid-template-columns:1fr;gap:18px}
+  .r5-theme-cover{padding:30px 22px 24px}
+  .r5-item{grid-template-columns:38px 64px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0}
+  .r5-item .thumb{width:64px;height:84px}
+  .r5-item .ctl{grid-column:2/4;justify-content:flex-start;padding-top:4px}
+  .r5-exh-hero{padding:32px 24px 26px}
+  .r5-exh-grid{grid-template-columns:1fr}
+  .r5-exh-card{padding:22px 20px 18px;min-height:0}
+  .r5-rel-pair{grid-template-columns:1fr;gap:8px}
+  .r5-rel-link{height:40px}
+  .r5-rel-link::before,.r5-rel-link::after{display:none}
+  .r5-rel-link span{transform:rotate(90deg)}
+  .r5-rel-meta .r5-inline-actions{margin-left:0;width:100%;padding-top:6px}
+  .r5-more-grid{grid-template-columns:1fr;gap:24px}
+  .r5-more-links{grid-template-columns:1fr 1fr}
+  .r5-sync-tabs{padding-top:8px}
+  .r5-sync-tabs .tabs-hint{display:none}
+  .section-bar .r5-sub-right{display:none}
+  .section-bar nav{flex-wrap:nowrap;white-space:nowrap}
+  .r5-search-summary{display:block;line-height:1.9}
+  .r5-search-summary a{display:inline-block;margin-top:4px}
+  .r5-modal{padding:24px 20px 20px}
+  .r5-modal .row2{grid-template-columns:1fr}
+  .r5-record-card{padding:28px 22px 24px}
+
+  .view-timeline{display:block;padding-top:18px}
+  .view-timeline .rail{display:flex;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:16px;scrollbar-width:none}
+  .view-timeline .rail-title,.view-timeline .rail-foot{display:none}
+  .view-timeline .rail-item{width:auto;flex:none;border:1px solid var(--line);padding:4px 10px;gap:6px}
+  .view-timeline .rail-item.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .entry-page{padding-top:18px}
+  .page-head{padding:26px 0 18px !important}
+}
+@media(max-width:520px){
+  .r5-index{grid-template-columns:1fr 1fr}
+  .r5-index a{padding:15px 12px}
+  .r5-index b{font-size:16px}
+  .r5-recent{grid-template-columns:1fr 1fr;gap:16px}
+  .r5-hero-tree img{width:min(62vw,238px);height:auto}
+  .r5-more-links{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+.overlay{background:rgba(31,37,32,.44) !important}
+.overlay.lightbox-open{background:rgba(20,22,19,.95) !important}
+@media(prefers-reduced-motion:reduce){.r5-hero-tree img{animation:none;transition:none}}
+@media(max-width:820px){
+  .r5-section-head{flex-wrap:wrap;gap:8px 14px}
+  .r5-section-head .en{display:none}
+  .r5-section-head h2{font-size:23px;white-space:nowrap}
+  .r5-section-head .more{white-space:nowrap}
+  .r5-title-stack{flex:1 1 auto}
+}
+/* 统一写作入口 */
+.r5-compose-head{max-width:900px;margin:0 auto;padding-top:34px}
+.r5-compose-head + .view{padding-top:14px !important}
+.r5-compose-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:14px;margin-bottom:0}
+.r5-compose-top h1{font-size:30px;font-weight:400;letter-spacing:.12em;line-height:1.25;margin:0 0 5px}
+.r5-compose-top p{font-family:var(--font-sans);font-size:12px;letter-spacing:.05em;color:var(--muted);margin:0}
+.r5-compose-hint{font-family:var(--font-latin);font-size:11px;letter-spacing:.18em;color:var(--muted);white-space:nowrap;padding-bottom:4px}
+.r5-compose-tabs{display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 24px}
+.r5-compose-tabs::-webkit-scrollbar{display:none}
+.r5-compose-tabs a{flex:none;padding:11px 15px 10px;font-size:13px;letter-spacing:.1em;color:var(--ink-3);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.r5-compose-tabs a:first-child{padding-left:2px}
+.r5-compose-tabs a:hover{color:var(--ink)}
+.r5-compose-tabs a.on{color:var(--ink);border-bottom-color:var(--olive-deep)}
+.r5-compose-sub{display:flex;align-items:center;gap:4px;margin:-10px 0 20px;font-family:var(--font-sans);font-size:12px;color:var(--muted)}
+.r5-compose-sub span{letter-spacing:.12em;margin-right:8px}
+.r5-compose-sub a{padding:4px 12px;border:1px solid var(--line);color:var(--ink-3)}
+.r5-compose-sub a.on{background:var(--olive-deep);border-color:var(--olive-deep);color:var(--bone)}
+@media(max-width:820px){
+  .r5-compose-head{padding-top:22px}
+  .r5-compose-top h1{font-size:25px}
+  .r5-compose-hint{display:none}
+  .r5-compose-tabs{margin-bottom:18px}
+  .r5-compose-tabs a{padding:10px 13px 9px;font-size:13px}
+  .r5-compose-sub{margin:-6px 0 16px}
+}
+/* 隐藏所有页面顶部的英文眉题、装饰线及右侧 SECTION / ARCHIVE 标记 */
+.eyebrow{display:none !important}
+.page-head::after,.page-head::before{content:none !important;display:none !important}
+.section-bar .section-index,.r5-compose-hint{display:none !important}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#app">跳到主要内容</a>
@@ -2849,20 +3493,35 @@ main:focus{outline:none}
     <a class="brand" href="#/home" aria-label="My own room 首页">
       <span class="brand-seal">C</span>
       <span class="brand-name">My own room</span>
-      <span class="brand-sub">日记 · 档案</span>
+      <span class="brand-sub">纸页上的房间</span>
     </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#/timeline" data-nav="diary">日记</a>
-      <a href="#/media" data-nav="archive">档案</a>
-      <a href="#/search" data-nav="search">检索</a>
-      <a href="#/data" data-nav="data">同步</a>
+    <nav class="nav r5-mainnav" aria-label="主导航">
+      <a href="#/home" data-r5nav="home">房间</a>
+      <a href="#/timeline" data-r5nav="diary">日记</a>
+      <a href="#/media" data-r5nav="collect">收藏</a>
+      <a href="#/time" data-r5nav="explore">探索</a>
+      <a href="#/sync" data-r5nav="sync">同步</a>
     </nav>
-    <span class="head-date" id="today-line"></span>
-    <a class="btn primary" href="#/write">写日记</a>
+    <div class="r5-head-tools">
+      <a class="r5-ico-link" href="#/search" data-r5nav="search" aria-label="检索全部档案"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>检索</span></a>
+      <a class="btn primary r5-write-btn" href="#/write">写点什么</a>
+    </div>
+    <div class="r5-mobile-tools">
+      <a href="#/search" data-r5mob="search" aria-label="检索全部档案"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+      <a href="#/sync" data-r5mob="sync" aria-label="同步与备份"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></a>
+      <a href="#/more" data-r5mob="more" aria-label="全部功能"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></a>
+    </div>
   </div>
 </header>
 
 <main id="app" tabindex="-1"></main>
+<nav class="r5-mobtab" aria-label="手机底部导航">
+  <a href="#/home" data-r5tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg><span>房间</span></a>
+  <a href="#/timeline" data-r5tab="diary"><svg viewBox="0 0 24 24"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1z"/><path d="M6 17h12"/><path d="M9 8h6"/></svg><span>日记</span></a>
+  <a href="#/media" data-r5tab="collect"><svg viewBox="0 0 24 24"><path d="M5 5h11v14H5z"/><path d="M8 5v14"/><path d="M16 8h3v11h-3"/></svg><span>收藏</span></a>
+  <a href="#/time" data-r5tab="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15 9l-2 5-4 1 2-5z"/></svg><span>探索</span></a>
+  <a href="#/write" data-r5tab="write" class="write"><svg viewBox="0 0 24 24"><path d="M5 19l3-1 10-10-2-2L6 16z"/><path d="M14 6l2 2"/></svg><span>写字</span></a>
+</nav>
 
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -3249,7 +3908,7 @@ function hydrate(root){
 
 /* ---------- 数据读取 ---------- */
 /* ---------- 本地素材：旧外部图片地址 → assets/media ---------- */
-/* 种子数据已直接改成本地路径；这里再兜底一次，让云端旧记录和旧备份导入后也能读本地图，
+/* 种子数据已直接改成本地路径；这里兜底一次，让云端旧记录和旧备份导入后也能读本地图，
    不再依赖原来的外部图床。 */
 const LOCAL_AKA_MEDIA = {
   'l:qxOC8paKYF': 'assets/media/tour-mmxi.jpg',
@@ -3261,8 +3920,8 @@ const LOCAL_AKA_MEDIA = {
   's:iDbQDL2HhK': 'assets/media/tour-night.jpg',
   's:lHiMMI6W0o': 'assets/media/tour-live07.jpg'
 };
-const LOCAL_MEDIA_PNG = {'CmXnb58cYoQikexOqvycxcvsnje': 1, 'GnlFbG1Vbov6gexWANpc1gXAnQd': 1};
-const LOCAL_MEDIA_TOKENS = new Set('A14HbYMfXoqd5px8aHpcndZ1nbc A2JIbVAcAoQ5CBxVfCGcqywhnGg A83vbJYaeoJhqwxAd8jc7cOxnGe ARKab3fzCod0Zux8IDUcuOkMnqr AT2BbtHOWohA74xfZ2gcbHgJnZf AbXUbqM7yorjtrxrKBocbHl3nbb AbcWbBzNAoFdDxx3haQcXbaHnVg Ade2b7oTRowqygxjTtgcpoGenLe Aem9b6OeHoGBt7xPztXcNDdKnwg AovEbwwNQoCaVHxvw9rc8EZZnbf Ap6nbxBHIoPdzuxPMTic4h86ntb AuBzbgEV0oQQ1pxO7vPc0gN9ncc B8etbIRoVoB9w6xtJANco874nQf BBQ6bybe0oFPSVxqVyScVh1ynvd BD46b25EqosL9QxgTmXcbtpnnZg BIygbhp7NoqgpQxXoXXcRPtantb BL8ebEuPkoKENYxZ4dvcLEG6nTd BLDjblMl6oLho0xM6PZcP0vcnad BOZhbnQqRosTvGxzNoycL64ZnEg BPiRbCsnAo6OcfxHqDIcDgRPnoc BQnqb6B6EoAVRCxCCqRc8Z6rneb BYQObsN4zowMcJxmh0yczLfknWd BZgjbbjARo8QeFxpBBPcE636nTg Bif8bdUe2oCx5DxlN1ccaYDQnWh Bmfkbxd3Eo4zuyxMF1hcIA4mnoG Bu2hbDcy7oZgIxx4vqKcoeu6nSe BxVvb7Nzpo2UF7xREDVcuxD2nmc C4d0bTpeHoy6n1xbh76csbkenpg CDrUbHUv2oCqvWxnjuvcPTDSnNa CHu1b53eRo5wNNxZ0ZwcamC6nYb CIqHbSQxMoumzRxsDlAcKtTxnbf CQgUbzVLJoKFbGx9J3LcrfbAnXf CQpRbWubCogqA2x8gFgcpyODnEb CTDKbcEtoozPPyxIPi2cwd1dnyb CTaSbpoe1oR3UpxLTEdcCs14nPO CVAQbAPKbof2UBxt4nacbofanxd CXefbjovnoc4uuxeiqqcRXJnn3d CftCbV1uBoA9kmxhdFOccHcwn0g Ch6nbPUfmogO01xQEPjcyaJGn5c CmXnb58cYoQikexOqvycxcvsnje CoXabeHrao3kbBxCdyVcSczXnph CocobO8X0oaaIoxaswicMCPpnQg CoyRbGUAnoewBTx3WlpcZE8Pnrd CqGoblVEOoZgKqxbiN7cJbp1nje Cyp2bwNuporBe9xHwi0cE1jon3g D06DbtCF6o35q4xANz3cyej3n4b D1tEbU9Sjo8PWPxMCU8cpIgtnyq D2IHbAG8CoeZnkxHp4VcytK5nBd D3V9bLbaqoZVTuxToLKcf9fvnGh D55QbTM0ToKh78xe0PZcKd5RnVR DIbmbPcdCopteVx7aNYcr4IKnyb DJTubr3LGoLDb8xeTKfcyAiFndg DUBybtQsyotXCKxNMYfc7BDCnom DamBb5kLjovEesxnX1cc6sYEnZg Dkf8bZcyEoRnymxxvzYcKSVQnZc E3gabAMSzoRm68xgst2c0CDXnnf EJyxbrzodoZRH4xzBQfcMeOMnTg EYGcb4PkRoJAbxxTdY9ccYYyn6g EiStbRnFsotrlLxSSPNcCQpPnhe EnR9bu1EwopmG3xPX1WcKW3vn3b EoSAbxeB7ocy5KxdWnZcAph3njb FAD9bnIKDoQPKSxdI9dc3361nSh FDtmbJIiOodaCNxmNLkcVI9Dngd FEXYbIj8cotTeHxmOHBcd5Bpn4e FHUjbjtl2o7pV7xsYaUc2s60njc FJfObESRFot5fPxv0LOcNMrdn6e FKhHbQPAEoIFEgx6RbNcae4wnLg FMqjbIzDdorXIhxxEbCcuUNGnjP FO9Ab1PnVosxbMxvKFJcoWKhnaf FTK5bKJBZoCw5ExrIQrc9N7snFg FV24bWTAqodwLGxTuPYc4A8Unic FXAxbRMKZocQP2x0mV3cyB1qnxc FXLTbMsH5oFRhlxfVsRczqmanIg FbL1ba46SoLYaBxAnbPcSTYJnbg FhiwbYxd7owz1vxHLkuc8wnxnNh FmCNb3fxpoBhZ0xBPBYcZwwfnGh FqAtbx6X3oDD0Rx8MHgcH0K3nVh FyBwbEMbwo88RBxDfPyc13Atnuu FyJSbVBoWoci4XxVDDfcBryzn1e G3sfbZveFonbRXxWJy5csynQnjc G47YbfTSpoRWzax8lT5ckI5VnP3 GBfpbGfseoapVXxjpE4cFuxNn9U GDuMbLFScohSvNxTthIcQOgnnlg GHcKbiPZzoJof7xcULVc1YGPnag GLm7bl31doExpRxgJIQcYYoenIc GRlhbcKXTovwUlxV2hvcAulgn2e GTi4bl60poUCkmxytFZcjHcsnoc GZT2btdSnoaIxqxN0UHc9XMznqb GiLtbWXzVot5nZx6jBgcd4pmnxg GnlFbG1Vbov6gexWANpc1gXAnQd GrRlbudjioFCD4xz8tSc7lPSnhh GtpcbLMEDo2Jtqx5nt0c8wnFnFf H0Cvbpd6xoTwXjxy5dIcxyLln5b H18qbm5k8oZ6vxxutFUcD6bynwb H1BJbmsS2oDvgDxKmtacLu76nxg H4DpblUdyotV19xiKFPcgqw1nPc H4L0bxvL0osk7xxoKT5cQngWnVf H6rjbdo6ToHlfOxtVpxcnknonHS HROobegC7omXCFxb2RlcuqKNnph HTrXbqJENoIJSaxnGH7cPiMfnOc HWHnbFEdvoh5hzx88rycqJXynO2 HWJkbav0doks6fxkOlJcEAbsnOf HdeVbIP4aosfy6xKx0YcvFb3nbg HdlbbQU6jo3F4XxfCFccmwW7nJd Hp1rbbDskokldHxVSZkc4IIUnUe HtNbb02JEo0AvtxjoiacyOb9nZc HuS8bnDdlo6Q4MxwJYicGNNgn5c I2SlbcLYaoq9R1xnt73c7TIEnyc I7wmbgKvEopfsTx9yKdc6jSznte IIKNbZJj7oW2h8xorn0c5NH0nUe IPE7bOL3roHrKhx8hMJcL069nJg IPiAbdiA4oreptxK9Gscl8vfn0e IQNub7fEiokB3qx6qo0cNReCnlh IR5jbbCZzoYxrqxx9LCcvWtHnjg IZQHbZNTkoOUAGxJw2UcRz7Nn7f Ic3zbh7dPoXiPTxcP20ckn9anPf IeRybojw3oZ06vxnfDGcryjTnPe IpYObTDrromgnax9Jv2cZep7ntf IuoybuDSRobRYqxwaWmcpPKsngh IuvpbgNoWoZXojxbjLMcErTtnXg IvaSba0cKoQHY1xivurc3HNgn8d IwuRbpEWAo7FYSxybfIczPKYnLf J0R0bpE0AoIJowxpX9HcCIAhnJf J0jWbxL7zo0O1px7SekcNO5mnog J4VFbVTUJoAwjExSFEUcbVBunHg JA5kb8MTyoeSqpx299icV4Odnpc JIlebVYXMovXq4xctLucUncjnge JJLWblq7UorRoexcHvgcr2zwnO5 JPpXbkTbYopmmNxrri5cfMrlnb8 JQrObkV3XoLcPvxuzifc7xMxnzh JUpqboWXuoTkXaxagclcOxYrnsd JdExbyvnmoGFkCxt0uycZIEOn9e Jee7b7ePMo2IEvxQx0PcL6Oandf JiGIbIuYWoTN6kxpR58c4OmSnng JiUqbMM3oo96Uuxl7XScs66Cn2e K46cb31YDou9KNxS5sacd54PnOe KCa9b1aaoojqPlxvV19cXxYonVV KJRDbQ43Wo1j0Px1tFLc9VSwntd KMI9bGnIIoe6SxxEUBTcEReznue KN6nbL7v3oHnPbxkQ8lcwhvmnoe KNcWbsH4vossedxOtLtcds7NnQb KQs5bJDECozIcAxhhcicqbbenSc KSScbShGqobJWkx3LOrcL2kvneL KTPKboxwdoSeeXx9wzvc0fACnic KUOobksvsouCBOxW1jpcG7mznrf KiGybgETKobEGyxyKZAcx7bqn5A Kk3Tbahh5otzSVxmzqrcKJ7Inph KkXWb6hJxoVtp3xMoeIcfqJPnPf Klmrbo5IooENhPxxXsWcL2WfnHc KoyIbwdu2oBrscx6usRccvAGnOg KqmrbRBX3ofgjexbdqAchTbmnrf Kr7bbDkMCo4pkQxISXgcbZ1dnwg KsQ6bDUXgoFojDxdN2tcEi2hnId KvOBb19F2oj5tmxCTO6c7z9enSg KwWJbNHDwoShedxS9jhc0HPcnis KxbXbxD8zoTqXUxXN7Vce8VGnFc KzIJbpV5ho9PW2xRnxOc064Anae L1GBb6AFxouPFIxwYxHczPkRndc LL19bEcvvo3FIRxuaspcyjsWnkf LLz0bxotRojLIpxrSp4cBaycndc LNa7b3clso2s6vxD9dzcqF26nCd LPJTbzhysoisX4x18Iwcgr2hnmh LR21bveEiov5O1xo9MDc0V0Vn3b LYkKbTFJAoLtiax9FpycF9K2nLg LZOgbVC6joOyPvxYoP1cbGBlnfb LcwqbtUQvoJMaJx8oVCc0KaOnwh LddgbSpXOoNg7LxI4egcylronUd LiaNbxl5CoGA1SxiOBWcAOTBncU Lk4gbv9RNoqcqLxNNupcxSbcnOc LsEWbFCz8osQuxxfrvFc9frgnYc Lz5VbGZoloFOeVxnoSGc4vGhnQg M5iqbIaa8oE2hNxiQ2YcP7QLn6f MONLbUEkDopTwExVMjyc3xbxnWf MPo6bQsLOovSlPx2ZQ6cldmenWe MU4cbVFHgoSUJCxPXRCcOd5dnAd MX1ObU5xVoUPbDxQROKcMuFJn9c McHhbDQ7SoQh14xgTxBccfqvnjc McwYbDVtOo4dmwxhSUwcmSdfnLe Md3pbM7k0oJ7KjxgVq8cw5uFnEb MkKJbm2r2oPomYxBhuTc62vznkb MofabWO35oPVgMxa4Xjc2JPbn1d Mx3fb1w9BokQCTxdRp5cxVSwnUe MxECbijJ2ojB16xCUz6c9VzhnKd MyMgba4CGoJ8EFxNZC7cRVnSnzh MyYlbkIfPod8DtxC8Kycl3v1nYb N097bAGVGooy4dxLrqKcrW2xnYd N11zbwk1uoQGVJxUguscsbZYn6g N1cnb0n34oyCNYxyOJ0caZgwnuc N6R6bUklhoXavAxGJFNcCMpInne NIDtbi8HloN1oixiCrBctqPDnmf NiSUbFCRSoZqSjxAZMlczxAhnPg NkA8b9DaBoYHH8xDLoHcT9P6nSc NkzKbJOvKoEsV8xhjE6cchlvnHg NlNHbPG0No8qG7xrHsSczBrqnyo Np0gba2WNomy85xdlkjcjsiknuf NpiNbWTk9o5YYxxLkUNcOdcvntb NpnpbLosgoTY6KxfCc5cyvLOnkb O2SmbQ1VroHlCQxFgBLcN7LmnUf O6JtbBdJWoLrFGxO54Cc7fTRnEe O9PZbaFcRoQJnSxJgZScqgLLnqd OAHhbheKAoscz5xrYpbc6d8Knxc OLzabeeEooZKkCxbSiccmSTBnEd OPgubzsSXoHgKCxlTYFcdp0XnWe OT45bZIR2owNFExO2k6ch0GSnBb OUF1bzPaDolBmCxmmBHcmcGUnfg OZBdb9a23oj5vBxuMoCcLNH4nbb Olc0bH0pmo84iLxqEE3c0yXLnXd OxbPbFlVhoO9fuxWrqQcINlKnzj PCDRb8QRkoPWicxamSlcrC4Vn5f PDEUbvEa8oU8VXxUh38cE5OJnBg PP0ObQhukoQkKfxKKWlclydLnse PaI5bRE8RoZ9xSxBzb2c1ycEnmf PpzmbOni2optfjxNCWNc47aBnMc PzdkbswoJoRhXQxR0cfcOYCmnUb Q4qNbS85DoDEBkxrtZVcEzlqnSd Q7zmbsnEQoVs3wxYjgfcz88qnGd QF6xbLWpmoYxulxv64CcOvgsn6H QLzTbJve9oWMipxDFrOcXKwonng QMfCbDETPoPCcaxxN1ucAQ6snQb QOeNbEgOBo4eQkxjxfEc9M3LnZf QPWubDU26o6zzGxyVDPcHkemnce QT1MbWE2Xo8vAOxL2dHc0qGdnbd QTIsb1lSponC1RxXLbAckHyKnHb QTcjbanCYoNpnKxt2BBcKnUCnNh QUGsbVutqomMTUxXtEmcgSnunGb QWgZbXXmGo5ofwxddHjcEROmnxd Qp00b41u5oZpMwxHiXccRFkGn34 Qq6qbFfaDoVZNOxjWqKc4bCknKd QrDXbc0RFot8sbxKfV6cEsXTn3b Qw2KbDaIKopj5SxlBYGcgKFhnmb QxmHbiKLzogxNXx3Dc8cZHpmn7h R1rSbRX9voRvLyxawVpcV9O5n8d R2bjbUJeDoDwNXxJ0wwcH2Iwnyg R6gSbRAtNohr9VxfxnrcxmPDnQe R9zvbDQ0loMm5yx0Ei8cYEq9nUf RC5BbWVGaoMUulx8X9BcdrsQngg RFUbb9UMYogr3GxrTBlcDrQEnNe RRcGbZFYto5QkVxeLWCcwlGPnnf RThwbBJiUoMMDFxzEWmcJSXjnRh RXqRbyaeJoY3XKx5TJLcIXMbn3b RjKRbAsmoox4ugxQOixc1iKYnmf RleubPbyeoJnwlx7QfxcFGljnKd RmEhbaHRioRhhyxiSZRcLY6pnMh RpF1bDJztorNc8xUmRZc85DXnJb RsnFb78rpo0kgrx5trXcvrQ8nxg RvXwbOzNIoiK8dxlwqCcE0wVnXc RvePbHClVo75WWxEeeEc9orPn1f Rvk1bla7mo2UYFxxQElcDuVMnqe RytFbGZxzoZYxixRklCcFxuOn0e S0nlb2XuholsU5xDeqZc1KlknEb S0yvb5OEUoBWN9xsEnZcfJDcnDb S18ZbYZheodKXjxTfRRcuCwQnld S1mjbip23og2bbxHBqqchE9Xn1f S4PzbJaUAoIjacx2E7Nc3hX3nyy S5Jwbu3gqomqYCxg9jycdlbxn7b S6H5bjws8ot8C6x4Migc7bIsnfd SJOObZViIoMjkPxjMdWcIqXangb STIPb7cUBolubtxC6KacpC4mnTb STb4bteQgo5Grhx5gTec6Qu0nig SWiBb1CijooqiOxElDKcTlsVnuc SbI2b7wX0ovKNBxL9KtcL4Y1nRb SbIDbIjEzoktTqxbTgHcXb1knQc SdW1b1tP5oPkAvxejLXczRRxnmd Siz8b4f1yoIsPTxuN5xc9iVJnyN Sk2LbMcPxoRlTmxQB5PcLaJLn5d St5mbWeK4oA9XDxvNyOcnBJjnZc StcAbZgZBoZzICxnxJsccjksnWd SyoPbbFcToz02pxVnjUc6qUZnKg T18qbMcfPoqlrDxuIvrcK8ySnWd T6rzblrsWoNLp3xluD3cA27znMg TCcub9scJoPhgNxYRwwcJEtznRf THqgbbg71oKahrxW5aQcfXZEneb TNKPb3lOwo88yExHmSZcsBVxn0f TNdhbn8GHouTegxegyicKabDnAd TUW4bP8reoDH2rxoRieciVqBnIh TWeLbc8lhoCcFQxUS1UcbODNn7g TY1ib25YHo5PPbxXKAScBF1Nnad TcrDbFYWzoecOmxlQDicpS4Nnuf Td84bCiy7o1PmpxxrpWcjP3Gnwg ThMDbTLz7ovAutxwxzXcenyLnLb TjbHbUQzao1EZTxtNnfcj4NMnwh TlStbsGlhogcSJxCHQzc4BTmnTb TlTDbpzlToPR35xeNeYcxT9Injh TmVKbCx0AoR4OXx454EcCSpznAc TphYbBID7ouVRaxQ4WDctJcWnee U60Bb9pFUoX7WCx1hUDc752znne U6ctbkJlto6ASCxamqycUX0Cnde U8MLbdv35ofMw2xizIEcxTPsnCF UFFqbu1G4oUEhTx5F0McEId8nJd UMXQbe3b6o7qwIxOd4Xcy1rCnrh URIkbr64RoMafvxyYjRcyYqynUg UX9Gbn6SDoU0z8xLvcUcHjoMnwc UYgQbgnDforUpdxDgH9ccIRmnVb UcRpbdrkeoWnJAxscCccI3DKnRf Ud28bcGRdoazaZxUm3UchWE2nCe UeZebHxjBowKSkxgU62c0gfQnCW Uk8LbtQPsonW4OxkRMncis1ynAb UmyzbY4lAomatwxeh2wcit5jnLc Uq11bb1odoLWzdxPrgCc0OxknIc UrD5bk2pqoWk5GxACKTctAXJnPe Urj9bmRaJoOyfqxvKo7cXZMqn6c Uwsyb9qPao2w3sxOnKAcwR5bnmc V04fbxru0oMoHbxXOONcyBxJn4c V6wQbpBnNoFzEUxXFR4cPgcwnJh V8Kcb5WeDof4KexrM2nc2SEVnkd V8fYbRY3EoBLblxZA9JcmNhfnAe VCNSbXXELoJo8OxsP2ycSOLonbg VFbYb2RYhof5ybx4Thsc44yTngd VNG6bspolo6H74xZYsBcz5VYnfg VRQYb5coHoDlE1xnsRJchs6Hnnb VSJlbQ24voUmXlxi1jRcsXRYnab VUcibWTbroJ5n0xvDaLcWHJqnYb VdrUbvov6o9FLhxuuW9cGqNSnze VeCGbPV4SoVV8hxGOCscsGwJnie Vt5Mbkz2Oo5EEpxzwHic0ZhInpe VwP8boc1SoLPfUxV4jccvc5nnqg VwWUb6B0DovqNLxiNxLc1W14ngb Vyc9bkf1ao5Grbx9InfcnBiDnkc WAexbpMWLoPBsJxpfF8c06UWnFg WIfPb9TYGoeD5sx96jhchLuOntb WIjsbPfcXoxkAlxS1QbcAYhFnPf WKl2brOlboVDvFxuAaZcvk7Anfh WOsGbz4O2oSP0yxAVohc95Acn1c WOy8bZauXoGCPmxpSDjcLKwLnrd WQLPbev3voA0wfxeASYca8SIntd WUeqbTCDVo2LLgxYeYccFRBPnGd WbbDbrf6OolYFXxXphGcKiaNnRh WdUJbg9IMothaXxaq8Fc0q1wndg WhWvbXwnDoAkncx8JCRcSzMSnDg WxOab71PHoeR6cx77Adceapmnbh Wzosba37FoHgtfx1KfRcC4I7nnc X3PubNBx9owtlZx3NEcchmUXnbB X4dlbtGJgoioNqxjNRNcWefInQh X55AbsqhCouS77xo4TecrXBEnYc X9UWbh3IVotHIvxVpJ9cYUPBnBh XGVvbMDgBoViulxF1vwc7QO9npf XGjEbOdPioRFHHx9J0acDEp0nlf XM7WbasZVotWh5xKRePcQcwInLh XMD8bdgoDozJnIx6pdycbI0Pnkh XNDIbL1jJo9X84xo5dMchFnxnne Xj46bbgNDoqW56xXz3OcI33NnMe Xm0wbqTjKo1fGVxDk8CclSMVn7f XoLQbPAtFoKpX3xTiOmctWE2nkh XqSybtjH2oaW9mxFgmbcBT1ynIW XsqXbGrBJoDyxXxzXApcSYGhnDg Xu8Rbnwd6o2prVx3iZrc468RnGh Xyxvb2fW6ooqMrxLSmlc0D8gn5d Y0dEbIEZaoc3F2xic0iccSV4nyd YAUxbByETomwoKxG0AVcZHkyn4f YBMlbU47Uooh0wx44tScOhlXn8f YNnQbEgK7oA5PPxNXmvciFLQn6f YTqabitORoykeSxIQAEcZU9xnce YZoRbPLQQou5kTxH1yLcrhM5nPd YazvbVtVvouudWx4Yl3cL5CHnjh YkDlb21eUokiEzxaKvmc7Y39nHd YrpQb6A7JooIpCxhit8cWHAanGg Z43Xb5Tp5ohkwaxLlwXcQSImnCe Z5Q4bqYPUoIf3VxFC6ncwm7VnCg Z8tXbZlDxojDl4x0zdycytalnGg ZLLwbsBAnoWx5ax6YyFccFEYnUe ZPdXbeSscoaQvWxfSvmczjXznNh ZSBtbMmoboNzblx2Ih0cmjbvnFe ZVkybYGTZoqIVnxeSrLcUvBAnyd ZXCsbOOeModIGkx7bzBcrpY1nhe ZktNbzoULonWg1xRgHzcfrXQnTc'.split(' '));
+const LOCAL_MEDIA_PNG = {'A9z6boCTwoRUtOxTuNIcPTuFnVc': 1, 'CmXnb58cYoQikexOqvycxcvsnje': 1, 'GnlFbG1Vbov6gexWANpc1gXAnQd': 1};
+const LOCAL_MEDIA_TOKENS = new Set('A14HbYMfXoqd5px8aHpcndZ1nbc A2JIbVAcAoQ5CBxVfCGcqywhnGg A83vbJYaeoJhqwxAd8jc7cOxnGe A9z6boCTwoRUtOxTuNIcPTuFnVc ARKab3fzCod0Zux8IDUcuOkMnqr AT2BbtHOWohA74xfZ2gcbHgJnZf AbXUbqM7yorjtrxrKBocbHl3nbb AbcWbBzNAoFdDxx3haQcXbaHnVg Ade2b7oTRowqygxjTtgcpoGenLe Aem9b6OeHoGBt7xPztXcNDdKnwg AovEbwwNQoCaVHxvw9rc8EZZnbf Ap6nbxBHIoPdzuxPMTic4h86ntb AuBzbgEV0oQQ1pxO7vPc0gN9ncc B8etbIRoVoB9w6xtJANco874nQf BBQ6bybe0oFPSVxqVyScVh1ynvd BD46b25EqosL9QxgTmXcbtpnnZg BIygbhp7NoqgpQxXoXXcRPtantb BL8ebEuPkoKENYxZ4dvcLEG6nTd BLDjblMl6oLho0xM6PZcP0vcnad BOZhbnQqRosTvGxzNoycL64ZnEg BPiRbCsnAo6OcfxHqDIcDgRPnoc BQnqb6B6EoAVRCxCCqRc8Z6rneb BYQObsN4zowMcJxmh0yczLfknWd BZgjbbjARo8QeFxpBBPcE636nTg Bif8bdUe2oCx5DxlN1ccaYDQnWh Bmfkbxd3Eo4zuyxMF1hcIA4mnoG Bu2hbDcy7oZgIxx4vqKcoeu6nSe BxVvb7Nzpo2UF7xREDVcuxD2nmc C4d0bTpeHoy6n1xbh76csbkenpg CDrUbHUv2oCqvWxnjuvcPTDSnNa CHu1b53eRo5wNNxZ0ZwcamC6nYb CIqHbSQxMoumzRxsDlAcKtTxnbf CQgUbzVLJoKFbGx9J3LcrfbAnXf CQpRbWubCogqA2x8gFgcpyODnEb CTDKbcEtoozPPyxIPi2cwd1dnyb CTaSbpoe1oR3UpxLTEdcCs14nPO CVAQbAPKbof2UBxt4nacbofanxd CXefbjovnoc4uuxeiqqcRXJnn3d CftCbV1uBoA9kmxhdFOccHcwn0g Ch6nbPUfmogO01xQEPjcyaJGn5c CmXnb58cYoQikexOqvycxcvsnje CoXabeHrao3kbBxCdyVcSczXnph CocobO8X0oaaIoxaswicMCPpnQg CoyRbGUAnoewBTx3WlpcZE8Pnrd CqGoblVEOoZgKqxbiN7cJbp1nje Cyp2bwNuporBe9xHwi0cE1jon3g D06DbtCF6o35q4xANz3cyej3n4b D1tEbU9Sjo8PWPxMCU8cpIgtnyq D2IHbAG8CoeZnkxHp4VcytK5nBd D3V9bLbaqoZVTuxToLKcf9fvnGh D55QbTM0ToKh78xe0PZcKd5RnVR DIbmbPcdCopteVx7aNYcr4IKnyb DJTubr3LGoLDb8xeTKfcyAiFndg DUBybtQsyotXCKxNMYfc7BDCnom DamBb5kLjovEesxnX1cc6sYEnZg Dkf8bZcyEoRnymxxvzYcKSVQnZc E3gabAMSzoRm68xgst2c0CDXnnf EJyxbrzodoZRH4xzBQfcMeOMnTg EYGcb4PkRoJAbxxTdY9ccYYyn6g EiStbRnFsotrlLxSSPNcCQpPnhe EnR9bu1EwopmG3xPX1WcKW3vn3b EoSAbxeB7ocy5KxdWnZcAph3njb FAD9bnIKDoQPKSxdI9dc3361nSh FDtmbJIiOodaCNxmNLkcVI9Dngd FEXYbIj8cotTeHxmOHBcd5Bpn4e FHUjbjtl2o7pV7xsYaUc2s60njc FJfObESRFot5fPxv0LOcNMrdn6e FKhHbQPAEoIFEgx6RbNcae4wnLg FMqjbIzDdorXIhxxEbCcuUNGnjP FO9Ab1PnVosxbMxvKFJcoWKhnaf FTK5bKJBZoCw5ExrIQrc9N7snFg FV24bWTAqodwLGxTuPYc4A8Unic FXAxbRMKZocQP2x0mV3cyB1qnxc FXLTbMsH5oFRhlxfVsRczqmanIg FbL1ba46SoLYaBxAnbPcSTYJnbg FhiwbYxd7owz1vxHLkuc8wnxnNh FmCNb3fxpoBhZ0xBPBYcZwwfnGh FqAtbx6X3oDD0Rx8MHgcH0K3nVh FyBwbEMbwo88RBxDfPyc13Atnuu FyJSbVBoWoci4XxVDDfcBryzn1e G3sfbZveFonbRXxWJy5csynQnjc G47YbfTSpoRWzax8lT5ckI5VnP3 GBfpbGfseoapVXxjpE4cFuxNn9U GDuMbLFScohSvNxTthIcQOgnnlg GHcKbiPZzoJof7xcULVc1YGPnag GLm7bl31doExpRxgJIQcYYoenIc GRlhbcKXTovwUlxV2hvcAulgn2e GTi4bl60poUCkmxytFZcjHcsnoc GZT2btdSnoaIxqxN0UHc9XMznqb GiLtbWXzVot5nZx6jBgcd4pmnxg GnlFbG1Vbov6gexWANpc1gXAnQd GrRlbudjioFCD4xz8tSc7lPSnhh GtpcbLMEDo2Jtqx5nt0c8wnFnFf H0Cvbpd6xoTwXjxy5dIcxyLln5b H18qbm5k8oZ6vxxutFUcD6bynwb H1BJbmsS2oDvgDxKmtacLu76nxg H4DpblUdyotV19xiKFPcgqw1nPc H4L0bxvL0osk7xxoKT5cQngWnVf H6rjbdo6ToHlfOxtVpxcnknonHS HROobegC7omXCFxb2RlcuqKNnph HTrXbqJENoIJSaxnGH7cPiMfnOc HWHnbFEdvoh5hzx88rycqJXynO2 HWJkbav0doks6fxkOlJcEAbsnOf HdeVbIP4aosfy6xKx0YcvFb3nbg HdlbbQU6jo3F4XxfCFccmwW7nJd Hp1rbbDskokldHxVSZkc4IIUnUe HtNbb02JEo0AvtxjoiacyOb9nZc HuS8bnDdlo6Q4MxwJYicGNNgn5c I2SlbcLYaoq9R1xnt73c7TIEnyc I7wmbgKvEopfsTx9yKdc6jSznte IIKNbZJj7oW2h8xorn0c5NH0nUe IPE7bOL3roHrKhx8hMJcL069nJg IPiAbdiA4oreptxK9Gscl8vfn0e IQNub7fEiokB3qx6qo0cNReCnlh IR5jbbCZzoYxrqxx9LCcvWtHnjg IZQHbZNTkoOUAGxJw2UcRz7Nn7f Ic3zbh7dPoXiPTxcP20ckn9anPf IeRybojw3oZ06vxnfDGcryjTnPe IpYObTDrromgnax9Jv2cZep7ntf IuoybuDSRobRYqxwaWmcpPKsngh IuvpbgNoWoZXojxbjLMcErTtnXg IvaSba0cKoQHY1xivurc3HNgn8d IwuRbpEWAo7FYSxybfIczPKYnLf J0R0bpE0AoIJowxpX9HcCIAhnJf J0jWbxL7zo0O1px7SekcNO5mnog J4VFbVTUJoAwjExSFEUcbVBunHg JA5kb8MTyoeSqpx299icV4Odnpc JIlebVYXMovXq4xctLucUncjnge JJLWblq7UorRoexcHvgcr2zwnO5 JPpXbkTbYopmmNxrri5cfMrlnb8 JQrObkV3XoLcPvxuzifc7xMxnzh JUpqboWXuoTkXaxagclcOxYrnsd JdExbyvnmoGFkCxt0uycZIEOn9e Jee7b7ePMo2IEvxQx0PcL6Oandf JiGIbIuYWoTN6kxpR58c4OmSnng JiUqbMM3oo96Uuxl7XScs66Cn2e K46cb31YDou9KNxS5sacd54PnOe KCa9b1aaoojqPlxvV19cXxYonVV KJRDbQ43Wo1j0Px1tFLc9VSwntd KMI9bGnIIoe6SxxEUBTcEReznue KN6nbL7v3oHnPbxkQ8lcwhvmnoe KNcWbsH4vossedxOtLtcds7NnQb KQs5bJDECozIcAxhhcicqbbenSc KSScbShGqobJWkx3LOrcL2kvneL KTPKboxwdoSeeXx9wzvc0fACnic KUOobksvsouCBOxW1jpcG7mznrf KiGybgETKobEGyxyKZAcx7bqn5A Kk3Tbahh5otzSVxmzqrcKJ7Inph KkXWb6hJxoVtp3xMoeIcfqJPnPf Klmrbo5IooENhPxxXsWcL2WfnHc KoyIbwdu2oBrscx6usRccvAGnOg KqmrbRBX3ofgjexbdqAchTbmnrf Kr7bbDkMCo4pkQxISXgcbZ1dnwg KsQ6bDUXgoFojDxdN2tcEi2hnId KvOBb19F2oj5tmxCTO6c7z9enSg KwWJbNHDwoShedxS9jhc0HPcnis KxbXbxD8zoTqXUxXN7Vce8VGnFc KzIJbpV5ho9PW2xRnxOc064Anae L1GBb6AFxouPFIxwYxHczPkRndc LL19bEcvvo3FIRxuaspcyjsWnkf LLz0bxotRojLIpxrSp4cBaycndc LNa7b3clso2s6vxD9dzcqF26nCd LPJTbzhysoisX4x18Iwcgr2hnmh LR21bveEiov5O1xo9MDc0V0Vn3b LYkKbTFJAoLtiax9FpycF9K2nLg LZOgbVC6joOyPvxYoP1cbGBlnfb LcwqbtUQvoJMaJx8oVCc0KaOnwh LddgbSpXOoNg7LxI4egcylronUd LiaNbxl5CoGA1SxiOBWcAOTBncU Lk4gbv9RNoqcqLxNNupcxSbcnOc LsEWbFCz8osQuxxfrvFc9frgnYc Lz5VbGZoloFOeVxnoSGc4vGhnQg M5iqbIaa8oE2hNxiQ2YcP7QLn6f MONLbUEkDopTwExVMjyc3xbxnWf MPo6bQsLOovSlPx2ZQ6cldmenWe MU4cbVFHgoSUJCxPXRCcOd5dnAd MX1ObU5xVoUPbDxQROKcMuFJn9c McHhbDQ7SoQh14xgTxBccfqvnjc McwYbDVtOo4dmwxhSUwcmSdfnLe Md3pbM7k0oJ7KjxgVq8cw5uFnEb MkKJbm2r2oPomYxBhuTc62vznkb MofabWO35oPVgMxa4Xjc2JPbn1d Mx3fb1w9BokQCTxdRp5cxVSwnUe MxECbijJ2ojB16xCUz6c9VzhnKd MyMgba4CGoJ8EFxNZC7cRVnSnzh MyYlbkIfPod8DtxC8Kycl3v1nYb N097bAGVGooy4dxLrqKcrW2xnYd N11zbwk1uoQGVJxUguscsbZYn6g N1cnb0n34oyCNYxyOJ0caZgwnuc N6R6bUklhoXavAxGJFNcCMpInne NIDtbi8HloN1oixiCrBctqPDnmf NiSUbFCRSoZqSjxAZMlczxAhnPg NkA8b9DaBoYHH8xDLoHcT9P6nSc NkzKbJOvKoEsV8xhjE6cchlvnHg NlNHbPG0No8qG7xrHsSczBrqnyo Np0gba2WNomy85xdlkjcjsiknuf NpiNbWTk9o5YYxxLkUNcOdcvntb NpnpbLosgoTY6KxfCc5cyvLOnkb O2SmbQ1VroHlCQxFgBLcN7LmnUf O6JtbBdJWoLrFGxO54Cc7fTRnEe O9PZbaFcRoQJnSxJgZScqgLLnqd OAHhbheKAoscz5xrYpbc6d8Knxc OLzabeeEooZKkCxbSiccmSTBnEd OPgubzsSXoHgKCxlTYFcdp0XnWe OT45bZIR2owNFExO2k6ch0GSnBb OUF1bzPaDolBmCxmmBHcmcGUnfg OZBdb9a23oj5vBxuMoCcLNH4nbb Olc0bH0pmo84iLxqEE3c0yXLnXd OxbPbFlVhoO9fuxWrqQcINlKnzj PCDRb8QRkoPWicxamSlcrC4Vn5f PDEUbvEa8oU8VXxUh38cE5OJnBg PP0ObQhukoQkKfxKKWlclydLnse PaI5bRE8RoZ9xSxBzb2c1ycEnmf PpzmbOni2optfjxNCWNc47aBnMc PzdkbswoJoRhXQxR0cfcOYCmnUb Q4qNbS85DoDEBkxrtZVcEzlqnSd Q7zmbsnEQoVs3wxYjgfcz88qnGd QF6xbLWpmoYxulxv64CcOvgsn6H QLzTbJve9oWMipxDFrOcXKwonng QMfCbDETPoPCcaxxN1ucAQ6snQb QOeNbEgOBo4eQkxjxfEc9M3LnZf QPWubDU26o6zzGxyVDPcHkemnce QT1MbWE2Xo8vAOxL2dHc0qGdnbd QTIsb1lSponC1RxXLbAckHyKnHb QTcjbanCYoNpnKxt2BBcKnUCnNh QUGsbVutqomMTUxXtEmcgSnunGb QWgZbXXmGo5ofwxddHjcEROmnxd Qp00b41u5oZpMwxHiXccRFkGn34 Qq6qbFfaDoVZNOxjWqKc4bCknKd QrDXbc0RFot8sbxKfV6cEsXTn3b Qw2KbDaIKopj5SxlBYGcgKFhnmb QxmHbiKLzogxNXx3Dc8cZHpmn7h R1rSbRX9voRvLyxawVpcV9O5n8d R2bjbUJeDoDwNXxJ0wwcH2Iwnyg R6gSbRAtNohr9VxfxnrcxmPDnQe R9zvbDQ0loMm5yx0Ei8cYEq9nUf RC5BbWVGaoMUulx8X9BcdrsQngg RFUbb9UMYogr3GxrTBlcDrQEnNe RRcGbZFYto5QkVxeLWCcwlGPnnf RThwbBJiUoMMDFxzEWmcJSXjnRh RXqRbyaeJoY3XKx5TJLcIXMbn3b RjKRbAsmoox4ugxQOixc1iKYnmf RleubPbyeoJnwlx7QfxcFGljnKd RmEhbaHRioRhhyxiSZRcLY6pnMh RpF1bDJztorNc8xUmRZc85DXnJb RsnFb78rpo0kgrx5trXcvrQ8nxg RvXwbOzNIoiK8dxlwqCcE0wVnXc RvePbHClVo75WWxEeeEc9orPn1f Rvk1bla7mo2UYFxxQElcDuVMnqe RytFbGZxzoZYxixRklCcFxuOn0e S0nlb2XuholsU5xDeqZc1KlknEb S0yvb5OEUoBWN9xsEnZcfJDcnDb S18ZbYZheodKXjxTfRRcuCwQnld S1mjbip23og2bbxHBqqchE9Xn1f S4PzbJaUAoIjacx2E7Nc3hX3nyy S5Jwbu3gqomqYCxg9jycdlbxn7b S6H5bjws8ot8C6x4Migc7bIsnfd SJOObZViIoMjkPxjMdWcIqXangb STIPb7cUBolubtxC6KacpC4mnTb STb4bteQgo5Grhx5gTec6Qu0nig SWiBb1CijooqiOxElDKcTlsVnuc SbI2b7wX0ovKNBxL9KtcL4Y1nRb SbIDbIjEzoktTqxbTgHcXb1knQc SdW1b1tP5oPkAvxejLXczRRxnmd Siz8b4f1yoIsPTxuN5xc9iVJnyN Sk2LbMcPxoRlTmxQB5PcLaJLn5d St5mbWeK4oA9XDxvNyOcnBJjnZc StcAbZgZBoZzICxnxJsccjksnWd SyoPbbFcToz02pxVnjUc6qUZnKg T18qbMcfPoqlrDxuIvrcK8ySnWd T6rzblrsWoNLp3xluD3cA27znMg TCcub9scJoPhgNxYRwwcJEtznRf THqgbbg71oKahrxW5aQcfXZEneb TNKPb3lOwo88yExHmSZcsBVxn0f TNdhbn8GHouTegxegyicKabDnAd TUW4bP8reoDH2rxoRieciVqBnIh TWeLbc8lhoCcFQxUS1UcbODNn7g TY1ib25YHo5PPbxXKAScBF1Nnad TcrDbFYWzoecOmxlQDicpS4Nnuf Td84bCiy7o1PmpxxrpWcjP3Gnwg ThMDbTLz7ovAutxwxzXcenyLnLb TjbHbUQzao1EZTxtNnfcj4NMnwh TlStbsGlhogcSJxCHQzc4BTmnTb TlTDbpzlToPR35xeNeYcxT9Injh TmVKbCx0AoR4OXx454EcCSpznAc TphYbBID7ouVRaxQ4WDctJcWnee U60Bb9pFUoX7WCx1hUDc752znne U6ctbkJlto6ASCxamqycUX0Cnde U8MLbdv35ofMw2xizIEcxTPsnCF UFFqbu1G4oUEhTx5F0McEId8nJd UMXQbe3b6o7qwIxOd4Xcy1rCnrh URIkbr64RoMafvxyYjRcyYqynUg UX9Gbn6SDoU0z8xLvcUcHjoMnwc UYgQbgnDforUpdxDgH9ccIRmnVb UcRpbdrkeoWnJAxscCccI3DKnRf Ud28bcGRdoazaZxUm3UchWE2nCe UeZebHxjBowKSkxgU62c0gfQnCW Uk8LbtQPsonW4OxkRMncis1ynAb UmyzbY4lAomatwxeh2wcit5jnLc Uq11bb1odoLWzdxPrgCc0OxknIc UrD5bk2pqoWk5GxACKTctAXJnPe Urj9bmRaJoOyfqxvKo7cXZMqn6c Uwsyb9qPao2w3sxOnKAcwR5bnmc V04fbxru0oMoHbxXOONcyBxJn4c V6wQbpBnNoFzEUxXFR4cPgcwnJh V8Kcb5WeDof4KexrM2nc2SEVnkd V8fYbRY3EoBLblxZA9JcmNhfnAe VCNSbXXELoJo8OxsP2ycSOLonbg VFbYb2RYhof5ybx4Thsc44yTngd VNG6bspolo6H74xZYsBcz5VYnfg VRQYb5coHoDlE1xnsRJchs6Hnnb VSJlbQ24voUmXlxi1jRcsXRYnab VUcibWTbroJ5n0xvDaLcWHJqnYb VdrUbvov6o9FLhxuuW9cGqNSnze VeCGbPV4SoVV8hxGOCscsGwJnie Vt5Mbkz2Oo5EEpxzwHic0ZhInpe VwP8boc1SoLPfUxV4jccvc5nnqg VwWUb6B0DovqNLxiNxLc1W14ngb Vyc9bkf1ao5Grbx9InfcnBiDnkc WAexbpMWLoPBsJxpfF8c06UWnFg WIfPb9TYGoeD5sx96jhchLuOntb WIjsbPfcXoxkAlxS1QbcAYhFnPf WKl2brOlboVDvFxuAaZcvk7Anfh WOsGbz4O2oSP0yxAVohc95Acn1c WOy8bZauXoGCPmxpSDjcLKwLnrd WQLPbev3voA0wfxeASYca8SIntd WUeqbTCDVo2LLgxYeYccFRBPnGd WbbDbrf6OolYFXxXphGcKiaNnRh WdUJbg9IMothaXxaq8Fc0q1wndg WhWvbXwnDoAkncx8JCRcSzMSnDg WxOab71PHoeR6cx77Adceapmnbh Wzosba37FoHgtfx1KfRcC4I7nnc X3PubNBx9owtlZx3NEcchmUXnbB X4dlbtGJgoioNqxjNRNcWefInQh X55AbsqhCouS77xo4TecrXBEnYc X9UWbh3IVotHIvxVpJ9cYUPBnBh XGVvbMDgBoViulxF1vwc7QO9npf XGjEbOdPioRFHHx9J0acDEp0nlf XM7WbasZVotWh5xKRePcQcwInLh XMD8bdgoDozJnIx6pdycbI0Pnkh XNDIbL1jJo9X84xo5dMchFnxnne Xj46bbgNDoqW56xXz3OcI33NnMe Xm0wbqTjKo1fGVxDk8CclSMVn7f XoLQbPAtFoKpX3xTiOmctWE2nkh XqSybtjH2oaW9mxFgmbcBT1ynIW XsqXbGrBJoDyxXxzXApcSYGhnDg Xu8Rbnwd6o2prVx3iZrc468RnGh Xyxvb2fW6ooqMrxLSmlc0D8gn5d Y0dEbIEZaoc3F2xic0iccSV4nyd YAUxbByETomwoKxG0AVcZHkyn4f YBMlbU47Uooh0wx44tScOhlXn8f YNnQbEgK7oA5PPxNXmvciFLQn6f YTqabitORoykeSxIQAEcZU9xnce YZoRbPLQQou5kTxH1yLcrhM5nPd YazvbVtVvouudWx4Yl3cL5CHnjh YkDlb21eUokiEzxaKvmc7Y39nHd YrpQb6A7JooIpCxhit8cWHAanGg Z43Xb5Tp5ohkwaxLlwXcQSImnCe Z5Q4bqYPUoIf3VxFC6ncwm7VnCg Z8tXbZlDxojDl4x0zdycytalnGg ZLLwbsBAnoWx5ax6YyFccFEYnUe ZPdXbeSscoaQvWxfSvmczjXznNh ZSBtbMmoboNzblx2Ih0cmjbvnFe ZVkybYGTZoqIVnxeSrLcUvBAnyd ZXCsbOOeModIGkx7bzBcrpY1nhe ZktNbzoULonWg1xRgHzcfrXQnTc'.split(' '));
 function localMediaSrc(src){
   src = String(src || '');
   const aka = /^https?:\/\/aka\.doubaocdn\.com\/(s|l)\/([A-Za-z0-9_-]+)/.exec(src);
@@ -6640,7 +7299,7 @@ function viewMedia(){
 }
 function viewMediaRoute(route){
   const sub=route.parts[1]||'';
-  if(sub==='new') return viewMediaForm(null);
+  if(sub==='new'){ const qt=(route.q&&['book','film','clip','concert','music'].includes(route.q.get('type')))?route.q.get('type'):null; return viewMediaForm(null,qt); }
   if(sub==='edit') return viewMediaForm(route.parts[2]);
   if(sub==='view') return viewMediaItem(route.parts[2]);
   if(sub==='summary') return viewMediaSummary(route.parts[2]);
@@ -9634,7 +10293,7 @@ async function exportBackup(){
       const data=rec.data||(rec.blob?await blobToDataURL(rec.blob):null);
       return data?{...cover,data}:(cover.src?{...cover}:null);
     };
-    const data={format:'my-own-room-diary',version:2,exportedAt:new Date().toISOString(),entries:[],media:[],quotes:[],meta:[]};
+    const data={format:'my-own-room-diary',version:3,exportedAt:new Date().toISOString(),entries:[],media:[],quotes:[],meta:[]};
     for(const e of S.entries){
       const copy={...e,images:[]};
       for(const meta of (e.images||[])){
@@ -9666,6 +10325,7 @@ async function exportBackup(){
       data.quotes.push(copy);
     }
     data.meta=(await Store.allMeta()).map(m=>({key:m.key,value:metaValueString(m.value)}));
+    data.relations=r5RelList().map(x=>x.val);
     data.extraImages=[];
     for(const meta of data.meta){
       if(!meta||!meta.key||meta.key.indexOf('artist:')!==0) continue;
@@ -9682,7 +10342,7 @@ async function exportBackup(){
     await Store.setMeta('lastBackup',Date.now());
     S.meta.lastBackup=Date.now();
     toast('备份已导出');
-    if(S.route.parts[0]==='data') render();
+    if(S.route.parts[0]==='data'||S.route.parts[0]==='sync') render();
   }catch(err){
     console.error(err);
     toast('导出失败，请重试');
@@ -9844,7 +10504,7 @@ async function gunzipBytes(bytes){
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 function syncFingerprint(){
-  const metaStr=Object.keys(S.meta||{}).filter(k=>k.indexOf('artist:')===0||k==='artistOrder').map(k=>k+':'+metaValueString(S.meta[k])).sort().join('|');
+  const metaStr=Object.keys(S.meta||{}).filter(k=>k.indexOf('artist:')===0||k==='artistOrder'||/^(rel|col|colitem|exh|exhitem):/.test(k)).map(k=>k+':'+metaValueString(S.meta[k])).sort().join('|');
   const s=[...S.entries,...S.media,...S.quotes].map(e=>String(e.id)+':'+String(e.updatedAt||0)).sort().join('|')+'||'+metaStr;
   let h=2166136261;
   for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
@@ -9854,7 +10514,7 @@ function buildSyncPayload(){
   return {
     format:'my-own-room-sync',version:2,exportedAt:new Date().toISOString(),
     fingerprint:syncFingerprint(),
-    meta:Object.entries(S.meta).filter(([k])=>k.indexOf('month:')===0||k.indexOf('mediaYear:')===0||k.indexOf('calendar:')===0||k.indexOf('artist:')===0||k==='artistOrder').map(([key,value])=>({key,value:metaValueString(value)})),
+    meta:Object.entries(S.meta).filter(([k])=>k.indexOf('month:')===0||k.indexOf('mediaYear:')===0||k.indexOf('calendar:')===0||k.indexOf('artist:')===0||k==='artistOrder'||/^(rel|col|colitem|exh|exhitem):/.test(k)).map(([key,value])=>({key,value:metaValueString(value)})),
     entries:S.entries.map(e=>({
       id:e.id,date:e.date,title:e.title||'',text:e.text||'',mood:e.mood||'',weather:e.weather||'',
       tags:Array.isArray(e.tags)?e.tags.slice():[],createdAt:e.createdAt||0,updatedAt:e.updatedAt||0,
@@ -10202,6 +10862,16 @@ async function mergeSyncPayload(data,opts){
           const val=metaValueString(m.value);
           await Store.setMeta(m.key,val);
           S.meta[m.key]=val;
+          known.add(m.key);
+        }
+        continue;
+      }
+      if(/^(rel|col|colitem|exh|exhitem):/.test(m.key)){
+        const nv=r5ParseVal(m.value), ov=r5ParseVal(S.meta[m.key]);
+        const nt=Number(nv&&nv.updatedAt)||0, ot=Number(ov&&ov.updatedAt)||0;
+        if(!ov||nt>=ot){
+          await Store.setMeta(m.key,m.value);
+          S.meta[m.key]=m.value;
           known.add(m.key);
         }
         continue;
@@ -10796,7 +11466,7 @@ function cloudSnapshot(){
     entries:S.entries.map(e=>({...e,images:(e.images||[]).map(im=>({...im})),tags:Array.isArray(e.tags)?e.tags.slice():[]})),
     media:S.media.map(m=>({...m,cover:m.cover?{...m.cover}:null,tags:Array.isArray(m.tags)?m.tags.slice():[]})),
     quotes:S.quotes.map(q=>({...q,cover:q.cover?{...q.cover}:null,tags:Array.isArray(q.tags)?q.tags.slice():[]})),
-    meta:Object.entries(S.meta).filter(([k])=>k.indexOf('month:')===0||k.indexOf('mediaYear:')===0||k.indexOf('calendar:')===0||k.indexOf('artist:')===0||k==='artistOrder').map(([key,value])=>({key,value:metaValueString(value)})),
+    meta:Object.entries(S.meta).filter(([k])=>k.indexOf('month:')===0||k.indexOf('mediaYear:')===0||k.indexOf('calendar:')===0||k.indexOf('artist:')===0||k==='artistOrder'||/^(rel|col|colitem|exh|exhitem):/.test(k)).map(([key,value])=>({key,value:metaValueString(value)})),
     tombstones:cloudTombstones()
   };
 }
@@ -10826,6 +11496,12 @@ function cloudMerge(local,remote){
     if(!old){ mm.set(m.key,m); return; }
     if(m.key.indexOf('artist:')===0){
       if(artistMetaTime(m.value)>=artistMetaTime(old.value)) mm.set(m.key,{key:m.key,value:metaValueString(m.value)});
+      return;
+    }
+    if(/^(rel|col|colitem|exh|exhitem):/.test(m.key)){
+      const nv=r5ParseVal(m.value), ov=r5ParseVal(old.value);
+      const nt=Number(nv&&nv.updatedAt)||0, ot=Number(ov&&ov.updatedAt)||0;
+      if(nt>=ot) mm.set(m.key,{key:m.key,value:metaValueString(m.value)});
       return;
     }
     if(m.key.indexOf('calendar:')===0 && metaUpdatedAt(m.value)<metaUpdatedAt(old.value)) return;
@@ -10994,7 +11670,7 @@ async function cloudSyncNow(opts){
     cfg.lastSync=Date.now();
     cloudSaveConfig(cfg);
     if(opts.toast) toast('云端已同步');
-    if(S.route.parts[0]==='data'){ render(); }
+    if(S.route.parts[0]==='data'||S.route.parts[0]==='sync'){ render(); }
     else if(syncFingerprint()!==beforeFingerprint && !unsavedDraft()){ renderKeepScroll(render); }
     return true;
   }catch(err){
@@ -12430,6 +13106,1315 @@ boot().catch(err=>{
   console.error(err);
   app.innerHTML='<section class="view"><div class="empty"><h2>没能打开日记本</h2><p>浏览器可能禁用了本地存储。换一个浏览器，或关闭无痕模式再试。</p></div></section>';
 });
+</script>
+<script>
+/* =====================================================================
+   My own room · 纸页上的房间  R5 interaction layer
+   ===================================================================== */
+const R5 = {
+  search:{q:'',type:'all'},
+  timeType:'all',
+  wander:{type:'all',key:''},
+  picker:null,
+  relEdit:null,
+  themeEdit:null,
+  exhEdit:null,
+  seededChecked:false
+};
+
+const R5_GROUPS = [
+  ['entry','日记'],
+  ['book','书籍'],
+  ['film','电影'],
+  ['clip','拉片'],
+  ['concert','演唱会 / 巡演'],
+  ['music','音乐'],
+  ['artist','歌手'],
+  ['kpop-photo','K-pop 照片'],
+  ['kpop-text','K-pop 文字'],
+  ['quote','书摘'],
+  ['rec','拾语'],
+  ['theme','主题收藏夹'],
+  ['exh','私人展览']
+];
+const R5_GROUP_LABEL = Object.fromEntries(R5_GROUPS);
+const R5_TYPE_LABEL = {
+  entry:'日记', book:'书籍', film:'电影', clip:'拉片', concert:'演唱会', tour:'巡演', music:'音乐',
+  quote:'书摘', rec:'拾语', 'kpop-photo':'K-pop 照片', 'kpop-text':'K-pop 文字',
+  'artist-photo':'歌手相册', 'artist-text':'歌手文字', 'artist-profile':'歌手档案', theme:'主题收藏夹', exh:'私人展览'
+};
+const R5_ENDPOINT_LABEL = {entry:'日记',media:'书影 / 音乐 / 演唱会',quote:'书摘',rec:'拾语',artist:'歌手记录',kpop:'K-pop'};
+
+function r5Esc(s){ return esc(s==null?'':s); }
+function r5Excerpt(s,n){ const v=String(s==null?'':s).replace(/\s+/g,' ').trim(); return Array.from(v).length>n?Array.from(v).slice(0,n).join('')+'…':v; }
+function r5Now(){ return Date.now(); }
+function r5Uid(p){ return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function r5ParseVal(v){
+  if(v==null) return null;
+  if(typeof v==='string'){ try{ const o=JSON.parse(v); if(o&&typeof o==='object') return o; }catch(err){} return v; }
+  return v;
+}
+function r5MetaGet(key){ return r5ParseVal(S.meta[key]); }
+async function r5MetaSet(key,val){ await Store.setMeta(key,val); S.meta[key]=val; }
+function r5MetaObjs(prefix){
+  return Object.keys(S.meta||{}).filter(k=>k.indexOf(prefix)===0).map(k=>{ const v=r5ParseVal(S.meta[k]); return v&&typeof v==='object'?v:null; }).filter(Boolean);
+}
+function r5MetaObjsWithKey(prefix){
+  return Object.keys(S.meta||{}).filter(k=>k.indexOf(prefix)===0).map(k=>{ const v=r5ParseVal(S.meta[k]); return v&&typeof v==='object'?{key:k,val:v}:null; }).filter(Boolean);
+}
+
+/* ---------- 日期 ---------- */
+function r5CnNum(s){
+  const map={'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+  const str=String(s||'');
+  if(/^\d+$/.test(str)) return Number(str);
+  if(str==='十') return 10;
+  if(str.indexOf('十')>=0){
+    const p=str.split('十');
+    const tens=p[0]?map[p[0]]:1;
+    const ones=p[1]?map[p[1]]:0;
+    return (tens||1)*10+(ones||0);
+  }
+  return str.length===1?map[str]:(map[str[0]]||0);
+}
+function r5ParseDate(raw){
+  let s=String(raw==null?'':raw).trim();
+  if(!s) return '';
+  // 中文日期：二〇二六年十一月二十日 / 二〇二六·十一·二十
+  if(/[〇零一二三四五六七八九]/.test(s)&&/[年月日]/.test(s)){
+    const m=s.match(/([〇零一二三四五六七八九]{4})\s*年\s*([一二三四五六七八九十]{1,3})\s*月(?:\s*([一二三四五六七八九十]{1,3})\s*日)?/);
+    if(m){
+      const y=r5CnNum(m[1].split('').map(c=>String({'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c])).join(''));
+      const mo=r5CnNum(m[2]); const d=m[3]?r5CnNum(m[3]):0;
+      if(y>=1000&&mo>=1&&mo<=12&&d>=0&&d<=31) return y+'-'+pad2(mo)+'-'+(d?pad2(d):'00');
+    }
+  }
+  s=s.replace(/[年月]/g,'-').replace(/日/g,'').replace(/[./]/g,'-').replace(/\s+/g,'').replace(/-+$/,'');
+  let m=s.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+  if(m){
+    const y=m[1], mo=Number(m[2]), d=m[3]?Number(m[3]):0;
+    if(mo<1||mo>12||d>31) return '';
+    return y+'-'+pad2(mo)+'-'+(d?pad2(d):'00');
+  }
+  m=s.match(/^(\d{4})$/); if(m) return m[1]+'-00-00';
+  return '';
+}
+function r5DateKey(raw){ return r5ParseDate(raw)||'0000-00-00'; }
+function r5DateText(key){
+  if(!key||key.indexOf('0000')===0) return '未标日期';
+  const p=key.split('-'); const y=p[0],mo=p[1],d=p[2];
+  if(mo==='00') return y;
+  if(d==='00') return y+'.'+mo;
+  return y+'.'+mo+'.'+d;
+}
+function r5CreatedKey(r){ return r5DateKey(dateToStr(new Date(Number(r.createdAt)||Date.now()))); }
+
+/* ---------- 规范化记录 ---------- */
+function r5FirstImgId(rec){
+  const list=(rec&&rec.images)||[];
+  for(const im of list){ if(im&&im.id&&!mediaIsVideo(im)) return im.id; }
+  return '';
+}
+function r5MediaKind(m){
+  if(m.type==='music') return 'music';
+  if(isTour(m)) return 'tour';
+  if(m.type==='concert') return 'concert';
+  if(m.type==='clip') return 'clip';
+  if(m.type==='film') return 'film';
+  return 'book';
+}
+function r5NormalizeEntry(e){
+  const tags=(e.tags||[]).join(' ');
+  return {uid:'entry:'+e.id,kind:'entry',typeLabel:'日记',endpoint:'entry',id:e.id,
+    title:e.title||r5Excerpt(e.text,18)||'无题',sub:[e.date,MOOD_LABEL[e.mood]||'',e.weather||''].filter(Boolean).join(' · '),
+    snippet:r5Excerpt(e.text,150),body:e.text||'',date:e.date||'',dateKey:r5DateKey(e.date),createdAt:e.createdAt||0,
+    href:'#/entry/'+encodeURIComponent(e.id),imgId:r5FirstImgId(e),imgSrc:'',imgAlt:'日记图片',
+    search:[e.title,e.text,e.date,tags,MOOD_LABEL[e.mood],e.mood,e.weather].filter(Boolean).join(' '),raw:e};
+}
+function r5NormalizeMedia(m){
+  const k=r5MediaKind(m);
+  const label=R5_TYPE_LABEL[k]||'书影';
+  const dateRaw=(k==='concert'||k==='tour')?(m.date||''):(m.date||m.year||'');
+  const cover=mediaCover(m);
+  const extras=[m.place,m.format,m.label,m.tracks,m.intro,Array.isArray(m.shows)?JSON.stringify(m.shows):m.shows,Array.isArray(m.setlist)?m.setlist.join(' '):m.setlist,m.setlistCities?JSON.stringify(m.setlistCities):''].filter(Boolean).join(' ');
+  return {uid:'media:'+m.id,kind:k,typeLabel:label,endpoint:'media',id:m.id,
+    title:m.title||'无题',sub:[m.creator,m.year,m.place].filter(Boolean).join(' · '),
+    snippet:r5Excerpt(m.note||m.intro||m.tracks||extras||(k==='music'?(m.label||''):''),150),
+    body:m.note||m.intro||'',date:dateRaw,dateKey:r5DateKey(dateRaw),createdAt:m.createdAt||0,
+    href:mediaHref(m),imgId:cover&&cover.id?cover.id:'',imgSrc:cover&&cover.src?cover.src:'',imgAlt:m.title||'封面',
+    search:[m.title,m.creator,m.year,m.date,m.place,m.note,m.intro,m.tags&&m.tags.join(' '),m.format,m.label,m.tracks,m.intro,extras,label].filter(Boolean).join(' '),raw:m};
+}
+function r5QuoteKind(q){
+  if(isRecommendation(q)) return 'rec';
+  if(isKpop(q)) return 'kpop';
+  if(isArtistRec(q)) return 'artist';
+  return 'quote';
+}
+function r5NormalizeQuote(q){
+  const ep=r5QuoteKind(q);
+  let kind=ep,typeLabel='书摘',title='',sub='';
+  if(ep==='rec'){ kind='rec'; typeLabel='拾语'; title=q.source||q.title||'拾语'; sub=[q.source,q.author].filter(Boolean).join(' · '); }
+  else if(ep==='kpop'){ kind=q.kind==='kpop-text'?'kpop-text':'kpop-photo'; typeLabel=R5_TYPE_LABEL[kind]; title=q.artist||q.title||'K-pop'; sub=kind==='kpop-photo'?'照片':'文字'; }
+  else if(ep==='artist'){ kind=q.kind==='artist-text'?'artist-text':'artist-photo'; typeLabel=R5_TYPE_LABEL[kind]; title=q.artist||q.title||'歌手'; sub=kind==='artist-photo'?'相册':'文字记录'; }
+  else { kind='quote'; typeLabel='书摘'; title=q.book||q.title||'书摘'; sub=[q.author||q.artist,q.page?('p.'+q.page):''].filter(Boolean).join(' · '); }
+  let href='#/record/quote/'+encodeURIComponent(q.id);
+  if(ep==='rec') href='#/record/rec/'+encodeURIComponent(q.id);
+  else if(ep==='kpop') href='#/kpop/view/'+encodeURIComponent(q.id);
+  else if(ep==='artist') href='#/artists/view/'+encodeURIComponent(q.id);
+  const imgId=(q.images||[]).map(im=>im&&im.id&&!mediaIsVideo(im)?im.id:'').find(Boolean)||(q.cover&&q.cover.id?q.cover.id:'');
+  const imgSrc=(q.cover&&q.cover.src)?q.cover.src:'';
+  return {uid:ep+':'+q.id,kind:kind,typeLabel:typeLabel,endpoint:ep,id:q.id,
+    title:title,sub:sub,snippet:r5Excerpt(q.text||q.note||'',150),body:q.text||'',note:q.note||'',
+    date:q.date||'',dateKey:r5DateKey(q.date),createdAt:q.createdAt||0,
+    href:href,imgId:imgId,imgSrc:imgSrc,imgAlt:title,
+    search:[q.title,q.artist,q.book,q.author,q.page,q.date,q.text,q.note,q.source,q.target,q.link,q.tags&&q.tags.join(' '),typeLabel].filter(Boolean).join(' '),raw:q};
+}
+function r5AllRecords(){
+  const out=[];
+  (S.entries||[]).forEach(e=>out.push(r5NormalizeEntry(e)));
+  (S.media||[]).forEach(m=>out.push(r5NormalizeMedia(m)));
+  (S.quotes||[]).forEach(q=>out.push(r5NormalizeQuote(q)));
+  return out;
+}
+function r5RecordByUid(uid){ return r5AllRecords().find(r=>r.uid===uid)||null; }
+function r5FindEndpoint(ep){
+  if(!ep||!ep.id) return null;
+  if(ep.kind==='entry'){ const e=S.entries.find(x=>x.id===ep.id); return e?r5NormalizeEntry(e):null; }
+  if(ep.kind==='media'){ const m=S.media.find(x=>x.id===ep.id); return m?r5NormalizeMedia(m):null; }
+  const q=S.quotes.find(x=>x.id===ep.id); if(!q) return null;
+  const real=r5QuoteKind(q);
+  if(real!==ep.kind) return null;
+  return r5NormalizeQuote(q);
+}
+function r5GroupOf(rec){
+  if(rec.kind==='concert'||rec.kind==='tour') return 'concert';
+  if(rec.kind==='artist-photo'||rec.kind==='artist-text'||rec.kind==='artist-profile') return 'artist';
+  return rec.kind;
+}
+function r5EndpointKindOfRecord(rec){ return rec.endpoint; }
+
+function r5ArtistProfiles(){
+  return r5MetaObjsWithKey('artist:').filter(x=>x.key!=='artistOrder').map(x=>{
+    const name=decodeURIComponent(x.key.slice(7)); const p=x.val||{};
+    return {uid:'artistprofile:'+name,kind:'artist-profile',typeLabel:'歌手档案',endpoint:'',id:name,title:name,
+      sub:'歌手档案',snippet:r5Excerpt(p.bio||p.note||'',140),body:p.bio||'',date:'',dateKey:'',createdAt:0,
+      href:'#/artist/'+encodeURIComponent(name),imgId:p.avatar&&p.avatar.id?p.avatar.id:'',imgSrc:p.avatar&&p.avatar.src?p.avatar.src:'',imgAlt:name,
+      search:[name,p.bio,p.note,p.tags&&p.tags.join(' ')].filter(Boolean).join(' '),raw:p};
+  });
+}
+function r5Themes(includeDeleted){
+  return r5MetaObjs('col:').filter(x=>x&&x.id&&(includeDeleted||!x.deletedAt)).sort((a,b)=>((a.order||0)-(b.order||0))||((a.createdAt||0)-(b.createdAt||0)));
+}
+function r5ThemeById(id){ return r5MetaObjs('col:').find(x=>x.id===id)||null; }
+function r5ThemeItemList(colId){
+  return r5MetaObjsWithKey('colitem:'+colId+':').filter(x=>x.val&&!x.val.deletedAt).sort((a,b)=>((a.val.order||0)-(b.val.order||0))||((a.val.createdAt||0)-(b.val.createdAt||0)));
+}
+function r5Exhs(includeDeleted){
+  return r5MetaObjs('exh:').filter(x=>x&&x.id&&(includeDeleted||!x.deletedAt)).sort((a,b)=>((a.order||0)-(b.order||0))||((a.createdAt||0)-(b.createdAt||0)));
+}
+function r5ExhById(id){ return r5MetaObjs('exh:').find(x=>x.id===id)||null; }
+function r5ExhItemList(exhId){
+  return r5MetaObjsWithKey('exhitem:'+exhId+':').filter(x=>x.val&&!x.val.deletedAt).sort((a,b)=>((a.val.order||0)-(b.val.order||0))||((a.val.createdAt||0)-(b.val.createdAt||0)));
+}
+function r5CollectionRecords(){
+  const out=[];
+  r5Themes().forEach(t=>out.push({uid:'theme:'+t.id,kind:'theme',typeLabel:'主题收藏夹',endpoint:'',id:t.id,title:t.title||'未命名主题',sub:t.en||'主题收藏夹',snippet:r5Excerpt(t.desc||'',150),body:t.desc||'',date:'',dateKey:'',createdAt:t.createdAt||0,href:'#/theme/'+encodeURIComponent(t.id),imgId:'',imgSrc:t.cover&&t.cover.src?t.cover.src:'',imgAlt:t.title||'',search:[t.title,t.en,t.desc].filter(Boolean).join(' '),raw:t}));
+  r5Exhs().forEach(x=>out.push({uid:'exh:'+x.id,kind:'exh',typeLabel:'私人展览',endpoint:'',id:x.id,title:x.title||'未命名展览',sub:x.subtitle||'私人展览',snippet:r5Excerpt(x.note||'',150),body:x.note||'',date:'',dateKey:'',createdAt:x.createdAt||0,href:'#/exhibition/'+encodeURIComponent(x.id),imgId:'',imgSrc:x.cover&&x.cover.src?x.cover.src:'',imgAlt:x.title||'',search:[x.title,x.subtitle,x.note].filter(Boolean).join(' '),raw:x}));
+  return out;
+}
+function r5FullSearchBase(){ return r5AllRecords().concat(r5ArtistProfiles(),r5CollectionRecords()); }
+
+/* ---------- 渲染小件 ---------- */
+function r5ImgHTML(rec,cls,alt,ph){
+  const c=cls||'';
+  if(rec&&rec.imgSrc) return `<img class="${c}" src="${r5Esc(rec.imgSrc)}" alt="${r5Esc(alt||rec.title||'')}" loading="lazy">`;
+  if(rec&&rec.imgId) return `<img class="${c}" data-img="${r5Esc(rec.imgId)}" alt="${r5Esc(alt||rec.title||'')}" loading="lazy">`;
+  return `<span class="ph">${r5Esc(ph||rec&&rec.typeLabel||'纸页')}</span>`;
+}
+function r5SortByDate(list){
+  return list.slice().sort((a,b)=>{
+    const ka=a.dateKey&&a.dateKey.indexOf('0000')!==0?a.dateKey:'';
+    const kb=b.dateKey&&b.dateKey.indexOf('0000')!==0?b.dateKey:'';
+    if(ka&&kb) return kb.localeCompare(ka)||(b.createdAt||0)-(a.createdAt||0);
+    if(ka) return -1; if(kb) return 1;
+    return (b.createdAt||0)-(a.createdAt||0)||String(a.title||'').localeCompare(String(b.title||''),'zh');
+  });
+}
+function r5Hi(text,q){
+  const s=r5Esc(text||'');
+  if(!q) return s;
+  const safe=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  try{ return s.replace(new RegExp(safe,'gi'),m=>'<mark>'+m+'</mark>'); }catch(err){ return s; }
+}
+
+/* ---------- 手动内容关联：读写 ---------- */
+function r5RelKeyOf(ep){ return ep.kind+':'+ep.id; }
+function r5RelList(){
+  return r5MetaObjsWithKey('rel:').filter(x=>x.val&&x.val.a&&x.val.b&&!x.val.deletedAt)
+    .sort((a,b)=>(b.val.createdAt||0)-(a.val.createdAt||0));
+}
+function r5RelFindBetween(k1,k2){
+  return r5RelList().find(x=>(x.val.a.kind+':'+x.val.a.id===k1&&x.val.b.kind+':'+x.val.b.id===k2)||(x.val.a.kind+':'+x.val.a.id===k2&&x.val.b.kind+':'+x.val.b.id===k1))||null;
+}
+async function r5RelSave(a,b,label,note,existingKey,existingId){
+  const now=r5Now();
+  let id=existingId||r5Uid('rel');
+  let rec;
+  if(existingKey&&S.meta[existingKey]){
+    rec=Object.assign({},r5MetaGet(existingKey)||{});
+    rec.label=label||''; rec.note=note||''; rec.updatedAt=now;
+  }else{
+    let ka=r5RelKeyOf(a), kb=r5RelKeyOf(b);
+    if(ka===kb) throw new Error('不能把一条记录关联到它自己');
+    if(ka.localeCompare(kb)>0){ const t=a; a=b; b=t; }
+    const dup=r5RelFindBetween(r5RelKeyOf(a),r5RelKeyOf(b));
+    if(dup) throw new Error('这两条记录之间已经有一条关联了');
+    rec={v:1,id:id,a:{kind:a.kind,id:a.id},b:{kind:b.kind,id:b.id},label:label||'',note:note||'',createdAt:now,updatedAt:now,deletedAt:0};
+  }
+  await r5MetaSet('rel:'+id,rec);
+  if(typeof cloudTouch==='function') cloudTouch();
+  return rec;
+}
+async function r5RelDelete(key){
+  const rec=r5MetaGet(key); if(!rec) return;
+  rec.deletedAt=r5Now(); rec.updatedAt=r5Now();
+  await r5MetaSet(key,rec);
+  if(typeof cloudTouch==='function') cloudTouch();
+}
+function r5RelEndpointInvalid(rec,k){ if(!k) return true; return !r5FindEndpoint(k); }
+
+/* ---------- 主题 / 展览：成员读写 ---------- */
+function r5ItemKey(owner,ownerId,ep){ return (owner==='col'?'colitem:':'exhitem:')+ownerId+':'+ep.kind+':'+ep.id; }
+async function r5AddItem(owner,ownerId,ep){
+  const key=r5ItemKey(owner,ownerId,ep);
+  const existing=r5MetaGet(key);
+  const list=owner==='col'?r5ThemeItemList(ownerId):r5ExhItemList(ownerId);
+  let order=0; list.forEach(x=>{ if(x.val&&x.val.order>order) order=x.val.order; }); order++;
+  const now=r5Now();
+  if(existing&&!existing.deletedAt) return existing;
+  const rec={owner:owner==='col'?'col':'exh',ownerId:ownerId,kind:ep.kind,id:ep.id,order:existing&&existing.order?existing.order:order,createdAt:existing&&existing.createdAt?existing.createdAt:now,updatedAt:now,deletedAt:0};
+  await r5MetaSet(key,rec);
+  if(typeof cloudTouch==='function') cloudTouch();
+  return rec;
+}
+async function r5RemoveItem(owner,ownerId,key){
+  const rec=r5MetaGet(key); if(!rec) return;
+  rec.deletedAt=r5Now(); rec.updatedAt=r5Now();
+  await r5MetaSet(key,rec);
+  if(typeof cloudTouch==='function') cloudTouch();
+}
+async function r5MoveItem(owner,ownerId,key,dir){
+  const entries=owner==='col'?r5ThemeItemList(ownerId):r5ExhItemList(ownerId);
+  const idx=entries.findIndex(x=>x.key===key); if(idx<0) return;
+  const j=idx+dir; if(j<0||j>=entries.length) return;
+  const a=entries[idx],b=entries[j];
+  const oa=(a.val.order||0), ob=(b.val.order||0);
+  const na=Object.assign({},a.val), nb=Object.assign({},b.val);
+  if(oa===ob){ na.order=ob+1; nb.order=oa+dir; } // unlikely
+  else { na.order=ob; nb.order=oa; }
+  const now=r5Now(); na.updatedAt=now; nb.updatedAt=now;
+  await r5MetaSet(a.key,na); await r5MetaSet(b.key,nb);
+  if(typeof cloudTouch==='function') cloudTouch();
+}
+async function r5CleanupMissing(owner,ownerId){
+  const entries=owner==='col'?r5ThemeItemList(ownerId):r5ExhItemList(ownerId);
+  let n=0;
+  for(const it of entries){
+    if(!r5FindEndpoint({kind:it.val.kind,id:it.val.id})){
+      await r5RemoveItem(owner,ownerId,it.key); n++;
+    }
+  }
+  return n;
+}
+async function r5SaveTheme(editId,title,en,desc){
+  const now=r5Now();
+  const id=editId||r5Uid('col');
+  const existing=editId?r5ThemeById(editId):null;
+  if(editId&&!existing) throw new Error('主题不存在');
+  const rec=existing?Object.assign({},existing):{id:id,createdAt:now,order:r5Themes(true).length+1};
+  rec.id=id; rec.title=String(title||'').trim()||'未命名主题'; rec.en=String(en||'').trim(); rec.desc=String(desc||'').trim(); rec.updatedAt=now;
+  await r5MetaSet('col:'+id,rec);
+  if(typeof cloudTouch==='function') cloudTouch();
+  return rec;
+}
+async function r5DeleteTheme(id){
+  const rec=r5ThemeById(id); if(!rec) return;
+  const now=r5Now(); rec.deletedAt=now; rec.updatedAt=now; await r5MetaSet('col:'+id,rec);
+  for(const it of r5ThemeItemList(id)){ const v=Object.assign({},it.val); v.deletedAt=now; v.updatedAt=now; await r5MetaSet(it.key,v); }
+  if(typeof cloudTouch==='function') cloudTouch();
+}
+async function r5SaveExh(editId,title,subtitle,note){
+  const now=r5Now();
+  const id=editId||r5Uid('exh');
+  const existing=editId?r5ExhById(editId):null;
+  if(editId&&!existing) throw new Error('展览不存在');
+  const rec=existing?Object.assign({},existing):{id:id,createdAt:now,order:r5Exhs(true).length+1};
+  rec.id=id; rec.title=String(title||'').trim()||'未命名展览'; rec.subtitle=String(subtitle||'').trim(); rec.note=String(note||'').trim(); rec.updatedAt=now;
+  await r5MetaSet('exh:'+id,rec);
+  if(typeof cloudTouch==='function') cloudTouch();
+  return rec;
+}
+async function r5DeleteExh(id){
+  const rec=r5ExhById(id); if(!rec) return;
+  const now=r5Now(); rec.deletedAt=now; rec.updatedAt=now; await r5MetaSet('exh:'+id,rec);
+  for(const it of r5ExhItemList(id)){ const v=Object.assign({},it.val); v.deletedAt=now; v.updatedAt=now; await r5MetaSet(it.key,v); }
+  if(typeof cloudTouch==='function') cloudTouch();
+}
+/* =====================================================================
+   R5 页面：首页 / 检索 / 时间 / 漫游 / 主题 / 展览 / 关联 / 更多 / 同步
+   ===================================================================== */
+
+/* ---------- 首页 ---------- */
+function r5ViewHome(){
+  const entries=S.entries||[];
+  const latest=entries[0]||null;
+  const today=new Date();
+  const dateLine=today.getFullYear()+' 年 '+(today.getMonth()+1)+' 月 '+today.getDate()+' 日 · '+WEEK_FULL[today.getDay()];
+  const all=r5AllRecords();
+  const books=S.media.filter(m=>m.type==='book').length;
+  const films=S.media.filter(m=>m.type==='film').length;
+  const clips=S.media.filter(m=>m.type==='clip').length;
+  const music=S.media.filter(m=>m.type==='music').length;
+  const concerts=S.media.filter(m=>m.type==='concert').length;
+  const quotes=quoteRecords().length;
+  const recs=recommendationRecords().length;
+  const kpop=kpopRecords('kpop-photo').length+kpopRecords('kpop-text').length;
+  const artistCnt=artistRecords(ART_PHOTO).length+artistRecords(ART_TEXT).length;
+  const themes=r5Themes(); const exhs=r5Exhs();
+  const recent=r5SortByDate(all).slice(0,4);
+  let todayHTML='';
+  if(latest){
+    todayHTML=`<aside class="r5-today">
+      <span class="today-meta">Today’s page · 今日之页</span>
+      <div class="date-big">${String(new Date(parseDateStr(latest.date)).getDate()).padStart(2,'0')}</div>
+      <span class="today-meta">${r5Esc(fmtDateCN(latest.date))} · ${r5Esc(WEEK_FULL[parseDateStr(latest.date).getDay()])}</span>
+      <h2>${r5Esc(latest.title||'无题')}</h2>
+      <p>${r5Esc(r5Excerpt(latest.text,110))}</p>
+      <div class="today-foot"><span>${latest.images&&latest.images.length?latest.images.length+' 个图版 · ':''}${r5Esc((MOOD_LABEL[latest.mood]||'')+(latest.weather?' / '+latest.weather:''))}</span><a href="#/entry/${encodeURIComponent(latest.id)}">继续读 →</a></div>
+    </aside>`;
+  }else{
+    todayHTML=`<aside class="r5-today">
+      <span class="today-meta">Today’s page · 今日之页</span>
+      <div class="date-big">${String(today.getDate()).padStart(2,'0')}</div>
+      <span class="today-meta">${r5Esc(dateLine)}</span>
+      <h2>这里还没有字。</h2>
+      <p>写下第一行，就从今天开始。所有记录先保存在这台设备上。</p>
+      <div class="today-foot"><span>空白的一天</span><a href="#/write">写第一篇 →</a></div>
+    </aside>`;
+  }
+  const cells=[
+    ['01','日记',entries.length+' 篇','#/timeline','编年、日历与总结'],
+    ['02','书影',(books+films+clips)+' 件','#/media','书 / 电影 / 拉片'],
+    ['03','音乐',music+' 张','#/music','唱片、曲目与厂牌'],
+    ['04','演唱会',concerts+' 场','#/music/tours','巡演、场次与歌单'],
+    ['05','歌手',artistCnt+' 条','#/artists','相册、文字与档案'],
+    ['06','K-pop',kpop+' 条','#/kpop/photos','照片与文字'],
+    ['07','书摘',quotes+' 条','#/quotes','摘句、笔记与页面卡'],
+    ['08','拾语',recs+' 条','#/recs','别人的话与自己的注']
+  ];
+  const recentHTML=recent.map(r=>{
+    const wide=['entry','quote','rec','clip','film','concert','tour'].includes(r.kind);
+    return `<a class="r5-mini" href="${r5Esc(r.href)}">
+      <span class="r5-cover ${wide?'wide':''}">${r5ImgHTML(r,'','',r.typeLabel)}</span>
+      <span class="meta">${r5Esc(r.typeLabel)}${r.dateKey&&r.dateKey.indexOf('0000')!==0?' · '+r5DateText(r.dateKey):''}</span>
+      <h3>${r5Esc(r.title)}</h3>
+      <p>${r5Esc(r5Excerpt(r.snippet,70))}</p>
+    </a>`;
+  }).join('');
+  const qlist=quoteRecords();
+  const q=qlist[0]||null;
+  const quoteStrip=q?`<section class="r5-quote-strip">
+    <div><p class="qtext">“${r5Esc(r5Excerpt(q.text,82))}”</p><div class="qsrc">${r5Esc([q.book||q.title,q.author].filter(Boolean).join(' · ')||'书摘')}${q.date?' · '+r5Esc(recDateText(q)):''}</div></div>
+    <a href="#/quotes">翻书摘 →</a>
+  </section>`:'';
+  const themeLinks=themes.length?themes.slice(0,3).map(t=>`<a class="r5-tag" href="#/theme/${encodeURIComponent(t.id)}">${r5Esc(t.title)}</a>`).join(''):'';
+  return `<section class="view r5-home">
+    <div class="r5-hero">
+      <div class="r5-hero-copy">
+        <h1 class="r5-sr">My own room · 纸页上的房间</h1>
+        <p class="latin">A little collection of days.</p>
+        <p class="lead">收集一些日子，读过的书，听过的歌，以及那些不想忘记的事。</p>
+        <div class="r5-hero-actions">
+          <a class="r5-link-arrow" href="#/wander">随便翻开一页 <span>→</span></a>
+          <a class="r5-hero-link" href="#/write">今晚写下一点</a>
+        </div>
+      </div>
+      <figure class="r5-hero-tree">
+        <img src="assets/media/A9z6boCTwoRUtOxTuNIcPTuFnVc.png" alt="一棵手绘的树" draggable="false">
+      </figure>
+    </div>
+
+    <div class="r5-section-head r5-recent-head">
+      <div class="r5-title-stack"><p class="r5-kicker">最近留下的</p><h2>这几天的房间</h2></div>
+      <span class="en">Recently kept</span>
+      <a class="more" href="#/time">按时间慢慢看 →</a>
+    </div>
+    ${recentHTML?`<div class="r5-recent">${recentHTML}</div>`:'<div class="r5-empty-list">还没有内容。先去写一篇日记，或把读过的书、听过的唱片放进来。</div>'}
+
+    <div class="r5-home-dash">
+      <div class="r5-hero-stats">
+        <a href="#/timeline"><b>${entries.length}</b><span>篇日记</span></a>
+        <a href="#/media"><b>${books+films+clips}</b><span>件书影</span></a>
+        <a href="#/music"><b>${music}</b><span>张唱片</span></a>
+        <a href="#/themes"><b>${themes.length}</b><span>个主题</span></a>
+        <a href="#/exhibitions"><b>${exhs.length}</b><span>场展览</span></a>
+      </div>
+      ${todayHTML}
+    </div>
+
+    <div class="r5-section-head"><h2>房间索引</h2><span class="en">Index of rooms</span><a class="more" href="#/more">全部功能 →</a></div>
+    <nav class="r5-index" aria-label="房间索引">
+      ${cells.map(([no,name,count,href,hint])=>`<a href="${href}"><span class="no">${no}</span><b>${name}</b><span><small>${count}</small><em>↗</em></span><i>${hint}</i></a>`).join('')}
+    </nav>
+
+    ${quoteStrip}
+
+    <div class="r5-section-head"><h2>从主题进入</h2><span class="en">Rooms within a room</span><a class="more" href="#/themes">主题收藏夹 →</a></div>
+    <div class="r5-chips">
+      ${themeLinks}
+      <button type="button" class="r5-tag" data-r5="theme-new" style="cursor:pointer">＋ 新建主题</button>
+      <a class="r5-tag" href="#/exhibitions">私人展览（${exhs.length}）</a>
+      <a class="r5-tag" href="#/relations">内容关联</a>
+    </div>
+  </section>`;
+}
+
+/* ---------- 全局检索 ---------- */
+function r5SearchTerms(q){ return String(q||'').trim().toLowerCase().split(/\s+/).filter(Boolean); }
+function r5SearchMatch(rec,terms){
+  if(!terms.length) return true;
+  const hay=String(rec.search||'').toLowerCase();
+  return terms.every(t=>hay.indexOf(t)>=0);
+}
+function r5SearchCounts(terms){
+  const counts={all:0}; R5_GROUPS.forEach(([g])=>counts[g]=0);
+  r5FullSearchBase().forEach(rec=>{
+    if(!r5SearchMatch(rec,terms)) return;
+    const g=r5GroupOf(rec); if(counts[g]===undefined) return;
+    counts[g]++; counts.all++;
+  });
+  return counts;
+}
+function r5SearchSummaryText(){
+  const terms=r5SearchTerms(R5.search.q);
+  const counts=r5SearchCounts(terms);
+  if(!terms.length) return '全库共 '+counts.all+' 条可检索记录 · 未输入关键词时每组显示最近几条';
+  const cur=R5.search.type==='all'?null:R5_GROUP_LABEL[R5.search.type];
+  return cur?('在「'+cur+'」中找到 '+counts[R5.search.type]+' 条'):('全库共找到 '+counts.all+' 条，分布在 '+R5_GROUPS.filter(([g])=>counts[g]>0).length+' 个分组');
+}
+function r5SearchResultsHTML(){
+  const q=R5.search.q.trim(); const terms=r5SearchTerms(q); const type=R5.search.type;
+  const all=r5FullSearchBase().filter(rec=>r5SearchMatch(rec,terms));
+  const groups=(type==='all'?R5_GROUPS:R5_GROUPS.filter(([g])=>g===type));
+  let html='';
+  groups.forEach(([g,label])=>{
+    const list=all.filter(rec=>r5GroupOf(rec)===g);
+    if(!list.length&&terms.length) return;
+    const sorted=(g==='entry'||g==='book'||g==='film'||g==='clip'||g==='concert'||g==='music'||g==='quote'||g==='rec'||g==='artist'||g==='kpop-photo'||g==='kpop-text')?r5SortByDate(list):list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    const limit=terms.length?60:4;
+    const shown=sorted.slice(0,limit);
+    html+=`<section class="r5-search-group">
+      <div class="r5-search-group-head"><h2>${r5Esc(label)}</h2><span class="count">${sorted.length}</span><span class="hint">${!terms.length&&sorted.length>limit?'显示最近 '+limit+' 条，输入关键词查看全部':'点击整行打开'}</span></div>
+      ${shown.length?shown.map(r=>`<a class="r5-result" href="${r5Esc(r.href)}">
+        <span class="kind">${r5Esc(r.typeLabel)}</span>
+        <span class="body"><span class="title">${r5Hi(r.title,q)}</span><p class="snippet">${r5Hi(r.sub?r.sub+' · '+r.snippet:r.snippet,q)}</p></span>
+        <span class="date">${r.dateKey&&r.dateKey.indexOf('0000')!==0?r5DateText(r.dateKey):(r.kind==='theme'||r.kind==='exh'?'':r5DateText(r5CreatedKey(r)))}</span>
+      </a>`).join(''):'<div class="r5-search-empty">这一组还没有内容。</div>'}
+    </section>`;
+  });
+  if(!html && terms.length) html=`<div class="r5-search-empty">没有找到。换个词，或者把条件放宽一点。<div class="r5-search-nav-links" style="justify-content:center"><a href="#/wander">去随机漫游碰碰运气 →</a><a href="#/time">按时间翻 →</a></div></div>`;
+  return html;
+}
+function r5UpdateSearchUI(){
+  const box=$('#r5-search-results'); if(box) box.innerHTML=r5SearchResultsHTML();
+  const sum=$('#r5-search-summary'); if(sum) sum.textContent=r5SearchSummaryText();
+  $$('.r5-chip[data-r5="search-type"]').forEach(b=>b.classList.toggle('on',b.dataset.type===R5.search.type));
+}
+function r5SearchInput(v){ R5.search.q=String(v||''); r5UpdateSearchUI(); }
+function r5ViewSearch(){
+  const terms=r5SearchTerms(R5.search.q);
+  const counts=r5SearchCounts(terms);
+  return `<section class="view">
+    <header class="r5-search-hero">
+      <p class="eyebrow">SEARCH · 全库检索</p>
+      <h1>翻遍整间房</h1>
+      <p>日记、书籍、电影、拉片、演唱会、音乐、歌手、K-pop、书摘、拾语，以及主题收藏夹与私人展览——一处输入，整座档案一起找。</p>
+      <div class="r5-search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="r5-search-q" type="search" value="${r5Esc(R5.search.q)}" placeholder="书名、歌词、一句日记、一个人名、一个标签……" oninput="r5SearchInput(this.value)" autocomplete="off" aria-label="检索全部档案">
+      </div>
+      <div class="r5-chips">
+        <button type="button" class="r5-chip ${R5.search.type==='all'?'on':''}" data-r5="search-type" data-type="all">全部 <em>${counts.all}</em></button>
+        ${R5_GROUPS.map(([g,label])=>`<button type="button" class="r5-chip ${R5.search.type===g?'on':''}" data-r5="search-type" data-type="${g}">${r5Esc(label)} <em>${counts[g]}</em></button>`).join('')}
+      </div>
+      <div class="r5-search-summary"><span id="r5-search-summary">${r5Esc(r5SearchSummaryText())}</span><a href="#/time" style="border-bottom:1px solid var(--line-strong)">切换到时间轴 →</a></div>
+    </header>
+    <div id="r5-search-results">${r5SearchResultsHTML()}</div>
+  </section>`;
+}
+
+/* ---------- 跨分类时间 ---------- */
+function r5TimelineFilterList(){
+  return [['all','全部'],['entry','日记'],['book','书籍'],['film','电影'],['clip','拉片'],['concert','演唱会'],['music','音乐'],['artist','歌手'],['kpop-photo','K-pop 照片'],['kpop-text','K-pop 文字'],['quote','书摘'],['rec','拾语']];
+}
+function r5TimelinePool(){
+  let list=r5AllRecords();
+  if(R5.timeType!=='all') list=list.filter(r=>r5GroupOf(r)===R5.timeType);
+  return list;
+}
+function r5ViewTime(){
+  const pool=r5TimelinePool();
+  const dated=r5SortByDate(pool.filter(r=>r.dateKey&&r.dateKey.indexOf('0000')!==0));
+  const undated=pool.filter(r=>!r.dateKey||r.dateKey.indexOf('0000')===0).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const allCounts={all:r5AllRecords().length};
+  r5AllRecords().forEach(r=>{ const g=r5GroupOf(r); allCounts[g]=(allCounts[g]||0)+1; });
+  const makeRow=r=>`<a class="r5-time-row" href="${r5Esc(r.href)}">
+    <span class="d">${r.dateKey&&r.dateKey.indexOf('0000')!==0?r5DateText(r.dateKey).slice(5):'—'}</span>
+    <span class="b"><span class="t">${r5Esc(r.title)}</span><p class="s">${r5Esc(r.sub?r.sub+' · '+r5Excerpt(r.snippet,72):r5Excerpt(r.snippet,90))}</p></span>
+    <span class="k">${r5Esc(r.typeLabel)}</span>
+  </a>`;
+  let body='';
+  if(!pool.length) body='<div class="r5-empty-list">这一类型还没有带日期的记录。</div>';
+  else{
+    const byYear=new Map();
+    dated.forEach(r=>{
+      const y=r.dateKey.slice(0,4); if(!byYear.has(y)) byYear.set(y,new Map());
+      const mo=r.dateKey.slice(5,7); const mk=mo==='00'?'全年':(parseInt(mo,10)+' 月');
+      const ym=byYear.get(y); if(!ym.has(mk)) ym.set(mk,[]); ym.get(mk).push(r);
+    });
+    byYear.forEach((months,y)=>{
+      body+=`<section class="r5-time-year"><h2>${y}</h2>`;
+      months.forEach((list,mk)=>{
+        body+=`<div class="r5-time-month"><h3>${mk} <span style="font-family:var(--font-latin);color:var(--muted);font-size:13px;margin-left:8px">${list.length}</span></h3>${list.map(makeRow).join('')}</div>`;
+      });
+      body+='</section>';
+    });
+    if(undated.length){
+      body+=`<section class="r5-undated"><h2>未标日期 · 按收录时间</h2><p>这些记录没有填写日期，但仍然可以在这里找到；它们按保存/收录时间排列。</p>${undated.map(r=>`<a class="r5-time-row" href="${r5Esc(r.href)}"><span class="d">${r5DateText(r5CreatedKey(r)).slice(5)||'—'}</span><span class="b"><span class="t">${r5Esc(r.title)}</span><p class="s">${r5Esc((r.sub?r.sub+' · ':'')+'未标日期 · 收录于 '+r5DateText(r5CreatedKey(r)))}</p></span><span class="k">${r5Esc(r.typeLabel)}</span></a>`).join('')}</section>`;
+    }
+  }
+  return `<section class="view">
+    <header class="r5-explore-hero">
+      <div><p class="eyebrow">TIME · 跨分类时间轴</p><h1>全部时间</h1><p>不再只看日记或书影。日记、书影、音乐、演唱会、歌手、K-pop、书摘、拾语的日期全部汇到一条时间线上；没有日期的，按收录时间放在最后。</p></div>
+      <div class="r5-explore-actions"><a class="btn" href="#/timeline">日记时间线</a><a class="btn" href="#/overview">年度总览</a><a class="btn primary" href="#/wander">随机漫游</a></div>
+    </header>
+    <div class="r5-filterbar">
+      ${r5TimelineFilterList().map(([k,label])=>`<button type="button" class="r5-chip ${R5.timeType===k?'on':''}" data-r5="time-filter" data-type="${k}">${label} <em>${allCounts[k]||0}</em></button>`).join('')}
+    </div>
+    ${body}
+  </section>`;
+}
+
+/* ---------- 随机漫游 ---------- */
+function r5WanderPool(){
+  let list=r5AllRecords();
+  if(R5.wander.type!=='all') list=list.filter(r=>r5GroupOf(r)===R5.wander.type);
+  return list;
+}
+function r5WanderPick(force){
+  const pool=r5WanderPool(); if(!pool.length){ R5.wander.key=''; return; }
+  let idx=Math.floor(Math.random()*pool.length);
+  if(pool.length>1&&!force){
+    const cur=pool.findIndex(r=>r.uid===R5.wander.key);
+    if(cur>=0&&idx===cur) idx=(idx+1+Math.floor(Math.random()*(pool.length-1)))%pool.length;
+  }
+  R5.wander.key=pool[idx].uid;
+}
+function r5WanderEnsure(){
+  const pool=r5WanderPool();
+  if(!pool.length){ R5.wander.key=''; return; }
+  if(!R5.wander.key||!pool.some(r=>r.uid===R5.wander.key)) r5WanderPick(true);
+}
+function r5ViewWander(){
+  r5WanderEnsure();
+  const pool=r5WanderPool();
+  const rec=pool.find(r=>r.uid===R5.wander.key)||null;
+  const counts={all:r5AllRecords().length}; r5AllRecords().forEach(r=>{ const g=r5GroupOf(r); counts[g]=(counts[g]||0)+1; });
+  const types=[['all','整个档案'],['entry','日记'],['book','书籍'],['film','电影'],['clip','拉片'],['concert','演唱会'],['music','音乐'],['artist','歌手'],['kpop-photo','K-pop 照片'],['kpop-text','K-pop 文字'],['quote','书摘'],['rec','拾语']];
+  let card='';
+  if(rec){
+    const hasImg=!!(rec.imgId||rec.imgSrc);
+    const long=rec.body||rec.snippet||'';
+    card=`<article class="r5-wander-card ${hasImg?'':'noimg'}">
+      ${hasImg?`<div class="r5-wander-visual">${r5ImgHTML(rec,'','',rec.typeLabel)}</div>`:''}
+      <div class="r5-wander-copy">
+        <div class="kicker"><span>${r5Esc(rec.typeLabel)}</span><span>${rec.dateKey&&rec.dateKey.indexOf('0000')!==0?r5DateText(rec.dateKey):'收录于 '+r5DateText(r5CreatedKey(rec))}</span></div>
+        <h2>${r5Esc(rec.title)}</h2>
+        ${rec.sub?`<p class="sub">${r5Esc(rec.sub)}</p>`:''}
+        <p class="text">${r5Esc(r5Excerpt(long,560))}</p>
+        <div class="foot"><a href="${r5Esc(rec.href)}">打开这条记录 →</a><span class="hint">第 ${pool.indexOf(rec)+1} / ${pool.length} 页 · 当前筛选：${r5Esc(types.find(t=>t[0]===R5.wander.type)[1])}</span></div>
+      </div>
+    </article>`;
+  }else{
+    card=`<div class="r5-empty-list">这个筛选下还没有可翻阅的记录。换一个类型，或先去写一篇日记。</div>`;
+  }
+  return `<section class="view">
+    <header class="r5-explore-hero">
+      <div><p class="eyebrow">WANDER · 随机漫游</p><h1>随便翻开一页</h1><p>默认从整个档案里随机抽一条：日记、书籍、电影、拉片、演唱会、音乐、歌手、K-pop 照片与文字、书摘、拾语全部在内。可以按板块筛选，但不必从第一页开始。</p></div>
+      <div class="r5-explore-actions"><button type="button" class="btn primary" data-r5="wander-pick">再翻一页 →</button><a class="btn" href="#/search">带着关键词找</a></div>
+    </header>
+    <div class="r5-wander-stage">
+      <div class="r5-filterbar">
+        ${types.map(([k,label])=>`<button type="button" class="r5-chip ${R5.wander.type===k?'on':''}" data-r5="wander-type" data-type="${k}">${label} <em>${counts[k]||0}</em></button>`).join('')}
+      </div>
+      ${card}
+    </div>
+  </section>`;
+}
+
+/* ---------- 主题收藏夹 / 私人展览 公共行 ---------- */
+function r5ItemsHTML(owner,ownerId,entries,grid){
+  let html='';
+  entries.forEach((it,idx)=>{
+    const ep={kind:it.val.kind,id:it.val.id}; const rec=r5FindEndpoint(ep);
+    const idxText=String(idx+1).padStart(2,'0');
+    if(!rec){
+      html+=`<div class="r5-item missing">
+        <span class="idx">${idxText}</span>
+        <span class="thumb">缺失</span>
+        <div class="info"><div class="meta"><span>${r5Esc(R5_ENDPOINT_LABEL[ep.kind]||'记录')}</span></div><h3>原始记录已不存在</h3><p>引用仍保留在这里，显示为缺失状态；不会影响其他内容，可以只清理这一条。</p></div>
+        <div class="ctl"><button type="button" data-r5="item-remove" data-owner="${owner}" data-owner-id="${r5Esc(ownerId)}" data-key="${r5Esc(it.key)}">清理失效引用</button></div>
+      </div>`;
+      return;
+    }
+    html+=`<div class="r5-item">
+      <span class="idx">${idxText}</span>
+      <span class="thumb">${r5ImgHTML(rec,'','',rec.typeLabel)}</span>
+      <div class="info">
+        <div class="meta"><span>${r5Esc(rec.typeLabel)}</span>${rec.sub?`<span>${r5Esc(rec.sub)}</span>`:''}<span class="date">${rec.dateKey&&rec.dateKey.indexOf('0000')!==0?r5DateText(rec.dateKey):''}</span></div>
+        <h3><a href="${r5Esc(rec.href)}">${r5Esc(rec.title)}</a></h3>
+        <p>${r5Esc(r5Excerpt(rec.snippet,120))}</p>
+      </div>
+      <div class="ctl">
+        <button type="button" data-r5="item-up" data-owner="${owner}" data-owner-id="${r5Esc(ownerId)}" data-key="${r5Esc(it.key)}" aria-label="上移" ${idx===0?'disabled':''}>↑</button>
+        <button type="button" data-r5="item-down" data-owner="${owner}" data-owner-id="${r5Esc(ownerId)}" data-key="${r5Esc(it.key)}" aria-label="下移" ${idx===entries.length-1?'disabled':''}>↓</button>
+        <button type="button" data-r5="item-remove" data-owner="${owner}" data-owner-id="${r5Esc(ownerId)}" data-key="${r5Esc(it.key)}">移出</button>
+      </div>
+    </div>`;
+  });
+  return html;
+}
+function r5OwnerStat(owner,ownerId){
+  const entries=owner==='col'?r5ThemeItemList(ownerId):r5ExhItemList(ownerId);
+  let ok=0,miss=0;
+  entries.forEach(it=>{ if(r5FindEndpoint({kind:it.val.kind,id:it.val.id})) ok++; else miss++; });
+  return {total:entries.length,ok,miss};
+}
+function r5StatByType(entries){
+  const m={};
+  entries.forEach(it=>{
+    const rec=r5FindEndpoint({kind:it.val.kind,id:it.val.id}); if(!rec) return;
+    const g=r5GroupOf(rec); m[g]=(m[g]||0)+1;
+  });
+  return R5_GROUPS.filter(([g])=>m[g]).map(([g,label])=>label+' '+m[g]).join(' · ');
+}
+
+/* ---------- 主题收藏夹 ---------- */
+function r5ViewThemes(){
+  const list=r5Themes();
+  const cards=list.map((t,i)=>{
+    const st=r5OwnerStat('col',t.id);
+    const byType=r5StatByType(r5ThemeItemList(t.id));
+    return `<article class="r5-theme-card">
+      <a class="stretch" href="#/theme/${encodeURIComponent(t.id)}" aria-label="打开主题 ${r5Esc(t.title)}"></a>
+      <span class="num">${String(i+1).padStart(2,'0')} / COLLECTION</span>
+      <h2>${r5Esc(t.title||'未命名主题')}</h2>
+      <p class="en">${r5Esc(t.en||'A private collection')}</p>
+      <p class="desc">${r5Esc(r5Excerpt(t.desc||'还没有写简介。',110))}</p>
+      <div class="stat">${st.total?`${st.ok} 条内容${byType?' · '+byType:''}${st.miss?' · 缺失 '+st.miss:''}`:'还没有内容'}</div>
+      <div class="r5-actions"><a class="btn r5-btn-sm" href="#/theme/${encodeURIComponent(t.id)}">打开</a><button type="button" class="btn r5-btn-sm" data-r5="theme-edit" data-id="${r5Esc(t.id)}">编辑</button><button type="button" class="btn r5-btn-sm" data-r5="theme-delete" data-id="${r5Esc(t.id)}">删除</button></div>
+    </article>`;
+  }).join('');
+  return `<section class="view">
+    <header class="r5-themes-hero">
+      <div><p class="eyebrow">COLLECTIONS · 主题收藏夹</p><h1>主题收藏夹</h1><p>同一条记录可以进入多个主题。主题只做引用和陈列：调整顺序不会改动原始记录，删除主题不会删掉成员原件。</p></div>
+      <div class="r5-explore-actions"><button type="button" class="btn primary" data-r5="theme-new">＋ 新建主题</button><a class="btn" href="#/exhibitions">私人展览</a></div>
+    </header>
+    ${list.length?`<div class="r5-theme-grid">${cards}</div>`:`<div class="r5-themes-empty"><h2>还没有主题收藏夹</h2><p>建一个主题，把散落在日记、书影、唱片、书摘里的同一条线索收在一起。</p><div class="r5-inline-actions" style="justify-content:center;margin-top:18px"><button type="button" class="btn primary" data-r5="theme-new">新建第一个主题</button></div></div>`}
+  </section>`;
+}
+function r5ViewTheme(id){
+  const t=r5ThemeById(id);
+  if(!t||t.deletedAt){
+    return `<section class="view"><div class="r5-empty-list"><h2 style="font-weight:400;color:var(--ink)">这个主题不在了</h2><p>它可能已被删除。原始记录不受影响。</p><p style="margin-top:16px"><a class="btn" href="#/themes">回到主题收藏夹</a></p></div></section>`;
+  }
+  const entries=r5ThemeItemList(id); const st=r5OwnerStat('col',id); const byType=r5StatByType(entries);
+  return `<section class="view">
+    <header class="r5-theme-cover">
+      <p class="en">${r5Esc(t.en||'A private collection')}</p>
+      <h1>${r5Esc(t.title||'未命名主题')}</h1>
+      <p class="desc">${r5Esc(t.desc||'还没有写简介。')}</p>
+      <div class="cover-foot">
+        <span class="cover-stat">${st.total?`${st.ok} 条内容${byType?' · '+byType:''}${st.miss?' · 缺失 '+st.miss:''}`:'还没有内容'} · 主题只保存引用</span>
+        <div class="r5-inline-actions">
+          <button type="button" class="btn primary" data-r5="item-picker" data-owner="col" data-owner-id="${r5Esc(t.id)}">＋ 添加内容</button>
+          <button type="button" class="btn" data-r5="theme-edit" data-id="${r5Esc(t.id)}">编辑主题</button>
+          <button type="button" class="btn" data-r5="theme-delete" data-id="${r5Esc(t.id)}">删除主题</button>
+        </div>
+      </div>
+    </header>
+    ${st.miss?`<div class="r5-missing-bar"><span>有 ${st.miss} 条引用的原始记录已被删除，在下面以缺失状态保留。</span><button type="button" class="btn r5-btn-sm" data-r5="missing-cleanup" data-owner="col" data-owner-id="${r5Esc(t.id)}">一键清理失效引用</button></div>`:''}
+    <div class="r5-items-head"><h2>陈列</h2><span class="hint">按这里显示的顺序排列；上下移动只调整陈列顺序，原始记录不会被改动。</span><span class="r5-inline-actions"><a class="btn r5-btn-sm" href="#/themes">← 全部主题</a></span></div>
+    ${entries.length?`<div class="r5-items-list">${r5ItemsHTML('col',t.id,entries)}</div>`:`<div class="r5-empty-list"><p>这个主题还是空的。</p><div class="r5-inline-actions" style="justify-content:center;margin-top:14px"><button type="button" class="btn primary" data-r5="item-picker" data-owner="col" data-owner-id="${r5Esc(t.id)}">添加第一条内容</button></div></div>`}
+  </section>`;
+}
+
+/* ---------- 私人展览 ---------- */
+function r5ViewExhibitions(){
+  const list=r5Exhs();
+  const cards=list.map((x,i)=>{
+    const st=r5OwnerStat('exh',x.id); const byType=r5StatByType(r5ExhItemList(x.id));
+    return `<article class="r5-exh-card">
+      <span class="room-no">EXHIBITION NO. ${String(i+1).padStart(2,'0')}</span>
+      <h2><a href="#/exhibition/${encodeURIComponent(x.id)}">${r5Esc(x.title||'未命名展览')}</a></h2>
+      <p class="sub">${r5Esc(x.subtitle||'A private exhibition')}</p>
+      <p class="note">${r5Esc(r5Excerpt(x.note||'还没有写策展说明。',120))}</p>
+      <div class="stat">${st.total?`${st.ok} 件陈列${byType?' · '+byType:''}${st.miss?' · 缺失 '+st.miss:''}`:'还没有陈列'}</div>
+      <div class="r5-actions"><a class="btn r5-btn-sm" href="#/exhibition/${encodeURIComponent(x.id)}">进入展厅</a><button type="button" class="btn r5-btn-sm" data-r5="exh-edit" data-id="${r5Esc(x.id)}">编辑</button><button type="button" class="btn r5-btn-sm" data-r5="exh-delete" data-id="${r5Esc(x.id)}">删除</button></div>
+    </article>`;
+  }).join('');
+  return `<section class="view">
+    <header class="r5-themes-hero">
+      <div><p class="eyebrow">EXHIBITIONS · 私人展览</p><h1>私人展览</h1><p>主题是抽屉，展览是展厅。你选几件作品，给它们编号、留白、写一句策展的话；一条记录可以同时出现在多个展览里。</p></div>
+      <div class="r5-explore-actions"><button type="button" class="btn primary" data-r5="exh-new">＋ 新建展览</button><a class="btn" href="#/themes">主题收藏夹</a></div>
+    </header>
+    ${list.length?`<div class="r5-theme-grid">${cards}</div>`:`<div class="r5-themes-empty"><h2>还没有私人展览</h2><p>从一条日记、一张唱片或一句书摘开始，布置第一场只给自己看的展览。</p><div class="r5-inline-actions" style="justify-content:center;margin-top:18px"><button type="button" class="btn primary" data-r5="exh-new">新建第一场展览</button></div></div>`}
+  </section>`;
+}
+function r5ViewExhibition(id){
+  const x=r5ExhById(id);
+  if(!x||x.deletedAt){
+    return `<section class="view"><div class="r5-empty-list"><h2 style="font-weight:400;color:var(--ink)">这个展览不在了</h2><p>它可能已被删除。原始记录不受影响。</p><p style="margin-top:16px"><a class="btn" href="#/exhibitions">回到私人展览</a></p></div></section>`;
+  }
+  const entries=r5ExhItemList(id); const st=r5OwnerStat('exh',id); const byType=r5StatByType(entries);
+  const list=r5Exhs(); const no=Math.max(1,list.findIndex(y=>y.id===id)+1);
+  return `<section class="view">
+    <header class="r5-exh-hero">
+      <p class="room-no">MY OWN ROOM · PRIVATE EXHIBITION · NO. ${String(no).padStart(2,'0')}</p>
+      <h1>${r5Esc(x.title||'未命名展览')}</h1>
+      <p class="sub">${r5Esc(x.subtitle||'')}</p>
+      ${x.note?`<p class="note">${r5Esc(x.note)}</p>`:''}
+      <div class="cover-foot">
+        <span class="cover-stat">${st.total?`${st.ok} 件陈列${byType?' · '+byType:''}${st.miss?' · 缺失 '+st.miss:''}`:'还没有陈列'} · 只引用，不复制原件</span>
+        <div class="r5-inline-actions">
+          <button type="button" class="btn primary" data-r5="item-picker" data-owner="exh" data-owner-id="${r5Esc(x.id)}">＋ 添加陈列</button>
+          <button type="button" class="btn" data-r5="exh-edit" data-id="${r5Esc(x.id)}">编辑展览</button>
+          <button type="button" class="btn danger" data-r5="exh-delete" data-id="${r5Esc(x.id)}">删除展览</button>
+        </div>
+      </div>
+    </header>
+    ${st.miss?`<div class="r5-missing-bar" style="margin:20px 0 0"><span>有 ${st.miss} 件作品的原始记录已被删除，仍以缺失状态留在展厅里。</span><button type="button" class="btn r5-btn-sm" data-r5="missing-cleanup" data-owner="exh" data-owner-id="${r5Esc(x.id)}">一键清理失效引用</button></div>`:''}
+    <div class="r5-items-head"><h2>展墙</h2><span class="hint">编号与顺序只属于这场展览；移动它不会改变任何原始记录。</span><span class="r5-inline-actions"><a class="btn r5-btn-sm" href="#/exhibitions">← 全部展览</a></span></div>
+    ${entries.length?`<div class="r5-items-list r5-exh-grid">${r5ItemsHTML('exh',x.id,entries,true)}</div>`:`<div class="r5-empty-list"><p>展厅还空着。</p><div class="r5-inline-actions" style="justify-content:center;margin-top:14px"><button type="button" class="btn primary" data-r5="item-picker" data-owner="exh" data-owner-id="${r5Esc(x.id)}">悬挂第一件作品</button></div></div>`}
+  </section>`;
+}
+
+/* ---------- 内容关联 ---------- */
+function r5RelNodeHTML(ep){
+  const rec=r5FindEndpoint(ep);
+  if(!rec) return `<div class="r5-rel-node missing"><span class="kind">${r5Esc(R5_ENDPOINT_LABEL[ep.kind]||'记录')} · 缺失</span><h3>原始记录已删除</h3><p>这端的原始记录不在了。关联仍保留为缺失状态，可清理这条关联；不会影响另一端。</p><span class="date">${r5Esc(ep.kind+':'+ep.id)}</span></div>`;
+  return `<a class="r5-rel-node" href="${r5Esc(rec.href)}"><span class="kind">${r5Esc(rec.typeLabel)}</span><h3>${r5Esc(rec.title)}</h3><p>${r5Esc(r5Excerpt(rec.snippet,95))}</p><span class="date">${rec.dateKey&&rec.dateKey.indexOf('0000')!==0?r5DateText(rec.dateKey):'收录于 '+r5DateText(r5CreatedKey(rec))}</span></a>`;
+}
+function r5ViewRelations(){
+  const list=r5RelList();
+  let invalid=0;
+  const cards=list.map(item=>{
+    const r=item.val; const bad=r5RelEndpointInvalid(r,r.a)||r5RelEndpointInvalid(r,r.b); if(bad) invalid++;
+    return `<article class="r5-rel-card">
+      <div class="r5-rel-pair">
+        ${r5RelNodeHTML(r.a)}
+        <div class="r5-rel-link"><span>↔</span></div>
+        ${r5RelNodeHTML(r.b)}
+      </div>
+      <div class="r5-rel-meta">
+        ${r.label?`<span class="label">${r5Esc(r.label)}</span>`:''}
+        ${r.note?`<span class="note">${r5Esc(r.note)}</span>`:''}
+        ${!r.label&&!r.note?'<span class="note">没有写说明。</span>':''}
+        <div class="r5-inline-actions">
+          <button type="button" class="btn r5-btn-sm" data-r5="rel-edit" data-key="${r5Esc(item.key)}">编辑</button>
+          <button type="button" class="btn r5-btn-sm" data-r5="rel-delete" data-key="${r5Esc(item.key)}">${bad?'清理失效关联':'删除关联'}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  return `<section class="view">
+    <header class="r5-rel-hero">
+      <div><p class="eyebrow">RELATIONS · 手动内容关联</p><h1>内容关联</h1><p>由你亲手把任意两条记录放在一起：日记与书籍、书摘与电影、演唱会与专辑、照片与歌手……不限标签、日期或类别。关联只是额外的线，删除关联不会删除任何一条原始记录。</p></div>
+      <div class="r5-explore-actions"><button type="button" class="btn primary" data-r5="rel-new">＋ 建立关联</button>${invalid?`<button type="button" class="btn" data-r5="rel-cleanup">清理失效（${invalid}）</button>`:''}</div>
+    </header>
+    ${list.length?`<div class="r5-rel-list">${cards}</div>`:`<div class="r5-rel-empty"><h2>还没有手动关联</h2><p>选两条任意类别的记录，给它们系上第一根线。系统自动计算的同标签、同书、同艺人关系仍然保留，手动关联是额外的正式功能。</p><div class="r5-inline-actions" style="justify-content:center;margin-top:18px"><button type="button" class="btn primary" data-r5="rel-new">建立第一条关联</button></div></div>`}
+  </section>`;
+}
+
+/* ---------- 通用记录详情（书摘 / 拾语） ---------- */
+function r5ViewRecord(kind,id){
+  const ep={kind:kind,id:decodeURIComponent(id||'')};
+  const rec=r5FindEndpoint(ep);
+  if(!rec) return `<section class="view"><div class="r5-empty-list"><h2 style="font-weight:400;color:var(--ink)">这条记录不在了</h2><p>它可能已被删除，或链接已经失效。</p><p style="margin-top:16px"><a class="btn" href="#/search">回到检索</a></p></div></section>`;
+  const q=rec.raw||{};
+  const rels=r5RelList().filter(x=>{ const a=x.val.a,b=x.val.b; const k=kind+':'+ep.id; return (a.kind+':'+a.id===k)||(b.kind+':'+b.id===k); });
+  const editHref=kind==='quote'?'#/quotes/edit/'+encodeURIComponent(rec.id):'#/recs/edit/'+encodeURIComponent(rec.id);
+  let body='';
+  if(kind==='quote'){
+    body=`<div class="kind">${r5Esc(rec.typeLabel)}${rec.date?' · '+r5Esc(recDateText(q)):''}</div>
+      <h1>${r5Esc(q.book||q.title||'书摘')}</h1>
+      <p class="sub">${r5Esc([q.author||q.artist,q.page?'p.'+q.page:''].filter(Boolean).join(' · '))}</p>
+      ${q.cover||rec.imgId?`<div class="r5-record-images">${rec.imgId?`<span class="im"><img data-img="${r5Esc(rec.imgId)}" alt="配图"></span>`:''}${q.cover&&q.cover.src?`<span class="im"><img src="${r5Esc(q.cover.src)}" alt="封面"></span>`:''}</div>`:''}
+      <div class="quote-text">${r5Esc(q.text||'')}</div>
+      ${q.note?`<div class="note">${r5Esc(q.note)}</div>`:''}`;
+  }else{
+    body=`<div class="kind">${r5Esc(rec.typeLabel)}${rec.date?' · '+r5Esc(recDateText(q)):''}</div>
+      <h1>${r5Esc(q.source||q.title||'拾语')}</h1>
+      <p class="sub">${r5Esc([q.author,q.target].filter(Boolean).join(' · '))}</p>
+      ${(q.images||[]).length?`<div class="r5-record-images">${(q.images||[]).filter(im=>im&&im.id).map(im=>`<span class="im"><img data-img="${r5Esc(im.id)}" alt="拾语图片"></span>`).join('')}</div>`:''}
+      <div class="body">${r5Esc(q.text||'')}</div>
+      ${q.note?`<div class="note">${r5Esc(q.note)}</div>`:''}`;
+  }
+  const relHTML=rels.length?`<div style="margin-top:40px"><div class="r5-items-head"><h2>手动关联</h2><span class="hint">${rels.length} 条</span><span class="r5-inline-actions"><a class="btn r5-btn-sm" href="#/relations">管理全部关联</a></span></div>${rels.map(item=>{const other=(item.val.a.kind+':'+item.val.a.id===kind+':'+ep.id)?item.val.b:item.val.a; return `<div style="margin-bottom:12px">${r5RelNodeHTML(other)}</div>`}).join('')}</div>`:'';
+  return `<section class="view"><div class="r5-record">
+    <div class="r5-record-card">${body}
+      <div class="foot"><a class="btn" href="${editHref}">编辑这条记录</a><button type="button" class="btn" data-r5="rel-new" data-kind="${r5Esc(kind)}" data-id="${r5Esc(rec.id)}">＋ 建立关联</button><a class="btn ghost" href="#/search">回到检索</a></div>
+    </div>
+    ${relHTML}
+  </div></section>`;
+}
+
+/* ---------- 全部功能（移动全局入口） ---------- */
+function r5ViewMore(){
+  const groups=[
+    ['探索','EXPLORE',[['检索全部档案','#/search'],['跨分类时间轴','#/time'],['随机漫游','#/wander'],['那年今日','#/onthisday'],['全时间线（年表）','#/overview']]],
+    ['日记','DIARY',[['写点什么','#/write'],['日记时间线','#/timeline'],['日历','#/calendar'],['月度总结','#/month'],['年度总结','#/year']]],
+    ['收藏','COLLECT',[['书影 live','#/media'],['音乐','#/music'],['演唱会架','#/music/tours'],['歌手','#/artists'],['K-pop 照片','#/kpop/photos'],['K-pop 文字','#/kpop/texts'],['书摘','#/quotes'],['拾语','#/recs']]],
+    ['整理与陈列','CURATE',[['主题收藏夹','#/themes'],['私人展览','#/exhibitions'],['内容关联','#/relations']]],
+    ['同步与数据','SYNC & DATA',[['自己同步（本地码 / 同步包）','#/sync'],['云同步（E2EE）','#/sync/cloud'],['备份、恢复与旧日记导入','#/sync'],['数据与统计','#/data']]]
+  ];
+  return `<section class="view r5-more">
+    <p class="eyebrow">ALL ROOMS · 全部功能</p>
+    <h1>全部功能</h1>
+    <p class="lead">手机端底栏保留「房间 / 日记 / 收藏 / 探索 / 写字」五项；检索、同步、备份与其他全局入口，统一收在这里，也在顶栏保留快捷图标。</p>
+    <div class="r5-more-grid">
+      ${groups.map(([name,en,links])=>`<section class="r5-more-group"><h2>${name}<small>${en}</small></h2><div class="r5-more-links">${links.map(([label,href])=>`<a href="${href}">${label}<span>→</span></a>`).join('')}</div></section>`).join('')}
+    </div>
+  </section>`;
+}
+
+/* ---------- 同步：两个页面共用同一份本地数据 ---------- */
+function r5ViewSync(sub){
+  const cloud=sub==='cloud';
+  return `<section class="view">
+    <div class="r5-sync-tabs">
+      <a href="#/sync" class="${cloud?'':'on'}">自己同步</a>
+      <a href="#/sync/cloud" class="${cloud?'on':''}">云同步</a>
+      <span class="tabs-hint">两种通道共用同一份本地记录；不开启云同步，也可以用同步码 / 同步包离线搬移。</span>
+    </div>
+    <div class="r5-sync-wrap ${cloud?'r5-sync-cloud':'r5-sync-self'}">${viewData()}</div>
+  </section>`;
+}
+/* ---------- 统一写作入口：默认日记，可切换任意内容类型 ---------- */
+function r5ComposeState(view,route){
+  const p=(route&&route.parts)||[];
+  const q=route&&route.q;
+  if(view==='write' && !(q&&q.get('id'))) return {active:'entry'};
+  if(view==='quotes' && p[1]==='new') return {active:'quote'};
+  if(view==='recs' && p[1]==='new') return {active:'rec'};
+  if(view==='media' && p[1]==='new'){
+    const t=q&&q.get('type');
+    return {active:(t==='film'?'film':t==='concert'?'concert':t==='clip'?'clip':t==='music'?'music':'book')};
+  }
+  if(view==='clips' && p[1]==='new') return {active:'clip'};
+  if(view==='music' && p[1]==='new') return {active:'music'};
+  if(view==='artists' && p[1]==='new') return {active:'artist',sub:p[2]==='text'?'text':'photo'};
+  if(view==='kpop' && p[1]==='new') return {active:'kpop',sub:p[2]==='text'?'text':'photo'};
+  return null;
+}
+function r5ComposeBarHTML(st){
+  const tabs=[
+    ['entry','日记','#/write'],
+    ['quote','书摘','#/quotes/new'],
+    ['rec','拾语','#/recs/new'],
+    ['book','书籍','#/media/new?type=book'],
+    ['film','电影','#/media/new?type=film'],
+    ['clip','拉片','#/clips/new'],
+    ['music','音乐','#/music/new'],
+    ['concert','演出','#/media/new?type=concert'],
+    ['artist','歌手','#/artists/new/photo'],
+    ['kpop','K-pop','#/kpop/new/photo']
+  ];
+  const links=tabs.map(([k,label,href])=>`<a href="${href}" class="${st.active===k?'on':''}" ${st.active===k?'aria-current="page"':''}>${label}</a>`).join('');
+  let sub='';
+  if(st.active==='artist'||st.active==='kpop'){
+    const base=st.active==='artist'?'#/artists/new':'#/kpop/new';
+    const cur=st.sub==='text'?'text':'photo';
+    sub=`<div class="r5-compose-sub"><span>记录形式</span><a href="${base}/photo" class="${cur==='photo'?'on':''}">照片</a><a href="${base}/text" class="${cur==='text'?'on':''}">文字</a></div>`;
+  }
+  return `<section class="r5-compose-head" aria-label="选择要写或加入的内容类型">
+    <div class="r5-compose-top">
+      <div><h1>写点什么</h1><p>默认是日记，也可以换成书摘、拾语或其他内容。</p></div>
+      <span class="r5-compose-hint">WRITE · 写与加入</span>
+    </div>
+    <nav class="r5-compose-tabs" aria-label="内容类型">${links}</nav>
+    ${sub}
+  </section>`;
+}
+
+/* =====================================================================
+   R5 弹窗、事件与总渲染
+   ===================================================================== */
+function r5OpenModal(html){
+  overlay.classList.remove('lightbox-open','exhibition-open');
+  overlay.innerHTML=html;
+  overlay.classList.add('show');
+  overlay.onclick=e=>{ if(e.target===overlay){ r5CloseModal(true); } };
+  setTimeout(()=>{ const f=overlay.querySelector('input:not([type=hidden]),textarea,select'); if(f) f.focus(); },30);
+}
+function r5CloseModal(rerender){
+  if(R5.picker){ R5.picker=null; }
+  if(R5.relEdit){ R5.relEdit=null; }
+  overlay.classList.remove('show');
+  overlay.innerHTML=''; overlay.onclick=null;
+  if(rerender!==false){ render(); }
+}
+
+/* ---------- 主题表单 ---------- */
+function r5OpenThemeModal(id){
+  const t=id?r5ThemeById(id):null;
+  r5OpenModal(`<div class="r5-modal" role="dialog" aria-modal="true" aria-label="主题收藏夹">
+    <h2>${t?'编辑主题':'新建主题收藏夹'}</h2>
+    <p class="sub">主题只保存引用。把同一条线索上的内容收在一起，不会移动或修改任何原始记录。</p>
+    <label>标题</label>
+    <input id="r5-theme-title" type="text" maxlength="60" value="${r5Esc(t&&t.title||'')}" placeholder="例如：关于女性">
+    <label>英文副题 / 题记（可选）</label>
+    <input id="r5-theme-en" type="text" maxlength="80" value="${r5Esc(t&&t.en||'')}" placeholder="On Women">
+    <label>简介（可选）</label>
+    <textarea id="r5-theme-desc" maxlength="300" placeholder="一点点收集关于女性写作、身体、代际与日常的记录。">${r5Esc(t&&t.desc||'')}</textarea>
+    <div class="actions"><span class="hint" id="r5-theme-msg"></span><button type="button" class="btn ghost" data-r5="modal-close">取消</button><button type="button" class="btn primary" data-r5="theme-save" data-id="${r5Esc(id||'')}">${t?'保存修改':'创建主题'}</button></div>
+  </div>`);
+}
+async function r5ThemeSave(id){
+  const title=($('#r5-theme-title')||{}).value||''; const en=($('#r5-theme-en')||{}).value||''; const desc=($('#r5-theme-desc')||{}).value||'';
+  if(!title.trim()){ const m=$('#r5-theme-msg'); if(m) m.textContent='先写一个标题'; return; }
+  try{
+    const rec=await r5SaveTheme(id||null,title,en,desc);
+    const isNew=!id;
+    r5CloseModal(false);
+    if(isNew) location.hash='#/theme/'+encodeURIComponent(rec.id); else render();
+    toast(isNew?'主题已创建':'主题已更新');
+  }catch(err){ const m=$('#r5-theme-msg'); if(m) m.textContent=err.message||'保存失败'; }
+}
+
+/* ---------- 展览表单 ---------- */
+function r5OpenExhModal(id){
+  const x=id?r5ExhById(id):null;
+  r5OpenModal(`<div class="r5-modal" role="dialog" aria-modal="true" aria-label="私人展览">
+    <h2>${x?'编辑展览':'新建私人展览'}</h2>
+    <p class="sub">展览按你选择的顺序陈列；调整顺序、删除展览都不会改动或删除作品原件。</p>
+    <label>展览标题</label>
+    <input id="r5-exh-title" type="text" maxlength="60" value="${r5Esc(x&&x.title||'')}" placeholder="例如：房间里的女性写作">
+    <label>副题（可选）</label>
+    <input id="r5-exh-sub" type="text" maxlength="80" value="${r5Esc(x&&x.subtitle||'')}" placeholder="A room of one’s own">
+    <label>策展说明（可选）</label>
+    <textarea id="r5-exh-note" maxlength="400" placeholder="为什么把它们放在一起，想让看的人注意到什么。">${r5Esc(x&&x.note||'')}</textarea>
+    <div class="actions"><span class="hint" id="r5-exh-msg"></span><button type="button" class="btn ghost" data-r5="modal-close">取消</button><button type="button" class="btn primary" data-r5="exh-save" data-id="${r5Esc(id||'')}">${x?'保存修改':'创建展览'}</button></div>
+  </div>`);
+}
+async function r5ExhSave(id){
+  const title=($('#r5-exh-title')||{}).value||''; const sub=($('#r5-exh-sub')||{}).value||''; const note=($('#r5-exh-note')||{}).value||'';
+  if(!title.trim()){ const m=$('#r5-exh-msg'); if(m) m.textContent='先写一个展览标题'; return; }
+  try{
+    const rec=await r5SaveExh(id||null,title,sub,note);
+    const isNew=!id;
+    r5CloseModal(false);
+    if(isNew) location.hash='#/exhibition/'+encodeURIComponent(rec.id); else render();
+    toast(isNew?'展览已创建':'展览已更新');
+  }catch(err){ const m=$('#r5-exh-msg'); if(m) m.textContent=err.message||'保存失败'; }
+}
+
+/* ---------- 添加内容选择器 ---------- */
+function r5PickerListHTML(){
+  const pk=R5.picker; if(!pk) return '';
+  const ownerItems=pk.owner==='col'?r5ThemeItemList(pk.ownerId):r5ExhItemList(pk.ownerId);
+  const exist=new Set(ownerItems.map(it=>it.val.kind+':'+it.val.id));
+  const terms=r5SearchTerms(pk.q||'');
+  const list=r5SortByDate(r5AllRecords()).filter(r=>!exist.has(r.endpoint+':'+r.id)&&r5SearchMatch(r,terms));
+  if(!list.length) return `<div class="r5-picker-empty">${terms.length?'没有匹配的记录，或者匹配的都已经在这个陈列里了。':'所有记录都已经在这里了。'}</div>`;
+  return list.map(r=>`<div class="r5-picker-row">
+    <span class="kind">${r5Esc(r.typeLabel)}</span>
+    <div><div class="title">${r5Esc(r.title)}</div><p class="sub">${r5Esc([r.sub,r.dateKey&&r.dateKey.indexOf('0000')!==0?r5DateText(r.dateKey):''].filter(Boolean).join(' · '))}</p></div>
+    <button type="button" class="btn r5-btn-sm" data-r5="item-add" data-kind="${r5Esc(r.endpoint)}" data-id="${r5Esc(r.id)}">＋ 添加</button>
+  </div>`).join('');
+}
+function r5PickerModalHTML(){
+  const pk=R5.picker; if(!pk) return '';
+  const isCol=pk.owner==='col';
+  const obj=isCol?r5ThemeById(pk.ownerId):r5ExhById(pk.ownerId);
+  return `<div class="r5-modal wide" role="dialog" aria-modal="true" aria-label="添加内容">
+    <h2>${isCol?'添加到主题':'悬挂到展览'} · ${r5Esc(obj&&obj.title||'')}</h2>
+    <p class="sub">可以从日记、书影、音乐、演唱会、歌手、K-pop、书摘、拾语里任选。一条记录可以同时属于多个主题和展览。</p>
+    <input id="r5-picker-q" type="search" value="${r5Esc(pk.q||'')}" placeholder="搜索标题、作者、标签、正文……" oninput="r5PickerInput(this.value)" aria-label="搜索要添加的记录">
+    <div class="r5-picker-list" id="r5-picker-list">${r5PickerListHTML()}</div>
+    <div class="actions"><span class="hint" id="r5-picker-count">添加或移除后点完成返回</span><button type="button" class="btn primary" data-r5="picker-close">完成</button></div>
+  </div>`;
+}
+function r5UpdatePickerUI(){
+  const box=$('#r5-picker-list'); if(box) box.innerHTML=r5PickerListHTML();
+  const pk=R5.picker; if(!pk) return;
+  const st=r5OwnerStat(pk.owner,pk.ownerId);
+  const c=$('#r5-picker-count'); if(c) c.textContent='当前陈列 '+st.ok+' 条'+(st.miss?' · 缺失 '+st.miss:'');
+}
+function r5OpenPicker(owner,ownerId){
+  R5.picker={owner:owner,ownerId:ownerId,q:''};
+  r5OpenModal(r5PickerModalHTML());
+  r5UpdatePickerUI();
+}
+function r5PickerInput(v){
+  if(!R5.picker) return; R5.picker.q=String(v||'');
+  const box=$('#r5-picker-list'); if(box) box.innerHTML=r5PickerListHTML();
+}
+
+/* ---------- 关联表单 ---------- */
+function r5EndpointOptionsHTML(selected){
+  const groups={entry:[],media:[],quote:[],rec:[],artist:[],kpop:[]};
+  r5SortByDate(r5AllRecords()).forEach(r=>{ if(groups[r.endpoint]) groups[r.endpoint].push(r); });
+  let html='<option value="">选择一条记录…</option>';
+  ['entry','media','quote','rec','artist','kpop'].forEach(kind=>{
+    if(!groups[kind].length) return;
+    html+=`<optgroup label="${r5Esc(R5_ENDPOINT_LABEL[kind])} · ${groups[kind].length}">`;
+    groups[kind].forEach(r=>{
+      const val=kind+'|'+r.id;
+      html+=`<option value="${r5Esc(val)}" ${selected===val?'selected':''}>${r5Esc(r.title)}${r.dateKey&&r.dateKey.indexOf('0000')!==0?' · '+r5DateText(r.dateKey):''}</option>`;
+    });
+    html+='</optgroup>';
+  });
+  return html;
+}
+function r5OpenRelModal(key,preKind,preId){
+  R5.relEdit=key||null;
+  if(key){
+    const item=r5MetaObjsWithKey('rel:').find(x=>x.key===key); if(!item){ toast('这条关联不存在'); return; }
+    const r=item.val;
+    r5OpenModal(`<div class="r5-modal" role="dialog" aria-modal="true" aria-label="编辑关联">
+      <h2>编辑关联</h2>
+      <p class="sub">两端记录已经固定；这里可以修改关联的标题与说明。删除关联请回到列表。</p>
+      <div class="row2"><div><label>一端</label>${r5RelNodeHTML(r.a)}</div><div><label>另一端</label>${r5RelNodeHTML(r.b)}</div></div>
+      <label>关联标题（可选）</label>
+      <input id="r5-rel-label" type="text" maxlength="40" value="${r5Esc(r.label||'')}" placeholder="例如：同一种母女关系">
+      <label>说明（可选）</label>
+      <textarea id="r5-rel-note" maxlength="400" placeholder="为什么把它们放在一起。">${r5Esc(r.note||'')}</textarea>
+      <div class="actions"><span class="hint" id="r5-rel-msg"></span><button type="button" class="btn ghost" data-r5="modal-close">取消</button><button type="button" class="btn primary" data-r5="rel-save" data-key="${r5Esc(key)}">保存修改</button></div>
+    </div>`);
+    return;
+  }
+  const pre=preKind&&preId?preKind+'|'+preId:'';
+  r5OpenModal(`<div class="r5-modal wide" role="dialog" aria-modal="true" aria-label="建立关联">
+    <h2>建立一条手动关联</h2>
+    <p class="sub">任意两类、任意两条记录都可以相连，不限标签、日期、类别。同一对记录不能重复关联，也不能连到自己。</p>
+    <div class="row2">
+      <div><label>记录 A</label><select id="r5-rel-a">${r5EndpointOptionsHTML(pre)}</select></div>
+      <div><label>记录 B</label><select id="r5-rel-b">${r5EndpointOptionsHTML('')}</select></div>
+    </div>
+    <label>关联标题（可选）</label>
+    <input id="r5-rel-label" type="text" maxlength="40" placeholder="例如：演唱会与专辑">
+    <label>说明（可选）</label>
+    <textarea id="r5-rel-note" maxlength="400" placeholder="它们之间发生了什么，或者你为什么把它们放在一起。"></textarea>
+    <div class="actions"><span class="hint" id="r5-rel-msg"></span><button type="button" class="btn ghost" data-r5="modal-close">取消</button><button type="button" class="btn primary" data-r5="rel-save">建立关联</button></div>
+  </div>`);
+}
+function r5ParseEpValue(v){ const s=String(v||''); const i=s.indexOf('|'); if(i<0) return null; return {kind:s.slice(0,i),id:s.slice(i+1)}; }
+async function r5RelSaveForm(key){
+  const msg=$('#r5-rel-msg');
+  const label=($('#r5-rel-label')||{}).value||''; const note=($('#r5-rel-note')||{}).value||'';
+  try{
+    if(key){
+      const item=r5MetaObjsWithKey('rel:').find(x=>x.key===key); if(!item) throw new Error('这条关联不存在');
+      const rec=item.val; const now=r5Now();
+      const next=Object.assign({},rec,{label:label.trim(),note:note.trim(),updatedAt:now});
+      await r5MetaSet('rel:'+rec.id,next); if(typeof cloudTouch==='function') cloudTouch();
+      r5CloseModal(false); render(); toast('关联已更新'); return;
+    }
+    const a=r5ParseEpValue(($('#r5-rel-a')||{}).value); const b=r5ParseEpValue(($('#r5-rel-b')||{}).value);
+    if(!a||!b) throw new Error('请选择两条记录');
+    if(a.kind===b.kind&&a.id===b.id) throw new Error('不能把一条记录关联到它自己');
+    if(!r5FindEndpoint(a)||!r5FindEndpoint(b)) throw new Error('所选记录不存在');
+    await r5RelSave(a,b,label.trim(),note.trim());
+    r5CloseModal(false); render(); toast('关联已建立');
+  }catch(err){ if(msg) msg.textContent=err.message||'保存失败'; }
+}
+
+/* ---------- 事件委托 ---------- */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-r5]'); if(!el) return;
+  const action=el.dataset.r5;
+  if(!action) return;
+  if(action==='modal-close'){ e.preventDefault(); r5CloseModal(true); return; }
+  if(action==='picker-close'){ e.preventDefault(); R5.picker=null; r5CloseModal(true); return; }
+  if(action==='search-type'){
+    e.preventDefault(); R5.search.type=el.dataset.type||'all'; render();
+    setTimeout(()=>{ const q=$('#r5-search-q'); if(q){ q.focus(); const v=q.value; q.value=''; q.value=v; } },20); return;
+  }
+  if(action==='time-filter'){ e.preventDefault(); R5.timeType=el.dataset.type||'all'; renderKeepScroll(render); return; }
+  if(action==='wander-pick'){ e.preventDefault(); r5WanderPick(false); render(); window.scrollTo(0,0); return; }
+  if(action==='wander-type'){ e.preventDefault(); R5.wander.type=el.dataset.type||'all'; R5.wander.key=''; r5WanderEnsure(); render(); return; }
+  if(action==='theme-new'){ e.preventDefault(); r5OpenThemeModal(null); return; }
+  if(action==='theme-edit'){ e.preventDefault(); r5OpenThemeModal(el.dataset.id); return; }
+  if(action==='theme-save'){ e.preventDefault(); await r5ThemeSave(el.dataset.id||null); return; }
+  if(action==='theme-delete'){
+    e.preventDefault(); const id=el.dataset.id; const t=r5ThemeById(id);
+    const ok=await confirmDialog({title:'删除主题“'+r5Esc(t&&t.title||'')+'”？',body:'只删除这个主题收藏夹和里面的陈列顺序；<b>不会删除任何一条原始记录</b>，这些记录仍然会出现在它们原来的地方。',confirmText:'删除主题',danger:true});
+    if(!ok) return;
+    await r5DeleteTheme(id); toast('主题已删除，原始记录完好');
+    if(S.route.parts[0]==='theme'&&S.route.parts[1]===id) location.hash='#/themes'; else render();
+    return;
+  }
+  if(action==='exh-new'){ e.preventDefault(); r5OpenExhModal(null); return; }
+  if(action==='exh-edit'){ e.preventDefault(); r5OpenExhModal(el.dataset.id); return; }
+  if(action==='exh-save'){ e.preventDefault(); await r5ExhSave(el.dataset.id||null); return; }
+  if(action==='exh-delete'){
+    e.preventDefault(); const id=el.dataset.id; const x=r5ExhById(id);
+    const ok=await confirmDialog({title:'删除展览“'+r5Esc(x&&x.title||'')+'”？',body:'只删除这场私人展览和它的陈列顺序；<b>不会删除任何一件作品原件</b>，原始记录仍然保留。',confirmText:'删除展览',danger:true});
+    if(!ok) return;
+    await r5DeleteExh(id); toast('展览已删除，原始记录完好');
+    if(S.route.parts[0]==='exhibition'&&S.route.parts[1]===id) location.hash='#/exhibitions'; else render();
+    return;
+  }
+  if(action==='item-picker'){ e.preventDefault(); r5OpenPicker(el.dataset.owner,el.dataset.ownerId); return; }
+  if(action==='item-add'){
+    e.preventDefault(); if(!R5.picker) return;
+    const ep={kind:el.dataset.kind,id:el.dataset.id};
+    try{ await r5AddItem(R5.picker.owner,R5.picker.ownerId,ep); r5UpdatePickerUI(); toast('已添加进陈列'); }catch(err){ toast('添加失败'); }
+    return;
+  }
+  if(action==='item-remove'){
+    e.preventDefault(); const owner=el.dataset.owner, ownerId=el.dataset.ownerId, key=el.dataset.key;
+    await r5RemoveItem(owner,ownerId,key); toast(owner==='col'?'已从主题移出，原始记录保留':'已从展览移出，原始记录保留'); renderKeepScroll(render); return;
+  }
+  if(action==='item-up'||action==='item-down'){
+    e.preventDefault(); const dir=action==='item-up'?-1:1;
+    await r5MoveItem(el.dataset.owner,el.dataset.ownerId,el.dataset.key,dir); renderKeepScroll(render); return;
+  }
+  if(action==='missing-cleanup'){
+    e.preventDefault(); const owner=el.dataset.owner, ownerId=el.dataset.ownerId;
+    const n=await r5CleanupMissing(owner,ownerId); toast(n?('已清理 '+n+' 条失效引用'):'没有失效引用'); renderKeepScroll(render); return;
+  }
+  if(action==='rel-new'){ e.preventDefault(); r5OpenRelModal(null,el.dataset.kind||'',el.dataset.id||''); return; }
+  if(action==='rel-edit'){ e.preventDefault(); r5OpenRelModal(el.dataset.key); return; }
+  if(action==='rel-save'){ e.preventDefault(); await r5RelSaveForm(el.dataset.key||null); return; }
+  if(action==='rel-delete'){
+    e.preventDefault(); const key=el.dataset.key;
+    const ok=await confirmDialog({title:'删除这条关联？',body:'只会删除两条记录之间的这根线，<b>两端的原始记录都不会被删除</b>。',confirmText:'删除关联',danger:true});
+    if(!ok) return;
+    await r5RelDelete(key); toast('关联已删除，原始记录保留'); render(); return;
+  }
+  if(action==='rel-cleanup'){
+    e.preventDefault(); let n=0;
+    for(const item of r5RelList()){ if(r5RelEndpointInvalid(item.val,item.val.a)||r5RelEndpointInvalid(item.val,item.val.b)){ await r5RelDelete(item.key); n++; } }
+    toast('已清理 '+n+' 条失效关联'); render(); return;
+  }
+});
+
+/* =====================================================================
+   分区导航、导航高亮、总渲染
+   ===================================================================== */
+function sectionBarHTML(view,route){
+  const diary=['timeline','calendar','month','year','overview','entry','write','onthisday'];
+  const archive=['media','music','clips','quotes','recs','kpop','artists','artist'];
+  if(diary.includes(view)){
+    const active=(view==='entry'||view==='write')?'timeline':view;
+    return `<div class="section-bar r5-subbar">
+      <span class="section-index">01 / DIARY</span>
+      <nav aria-label="日记分区">
+        ${[['timeline','时间线','#/timeline'],['calendar','日历','#/calendar'],['month','月度总结','#/month'],['year','年度总结','#/year'],['overview','全时间线','#/overview'],['onthisday','那年今日','#/onthisday']].map(([k,label,href])=>`<a href="${href}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${label}</a>`).join('')}
+      </nav>
+      <div class="r5-sub-right"><a href="#/time">跨分类时间 →</a><span class="note">共 ${S.entries.length} 篇日记</span></div>
+    </div>`;
+  }
+  if(archive.includes(view)){
+    const active=view==='clips'?'media':view==='kpop'?'kpop':(view==='artists'||view==='artist')?'artists':view==='quotes'?'quotes':view==='recs'?'recs':view==='music'?'music':'media';
+    return `<div class="section-bar r5-subbar">
+      <span class="section-index">02 / ARCHIVE</span>
+      <nav aria-label="档案分区">
+        ${[['media','书影 live','#/media'],['music','音乐','#/music'],['kpop','K-pop','#/kpop/photos'],['artists','歌手','#/artists'],['quotes','书摘','#/quotes'],['recs','拾语','#/recs']].map(([k,label,href])=>`<a href="${href}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${label}</a>`).join('')}
+      </nav>
+      <div class="r5-sub-right"><a href="#/themes">主题收藏夹 →</a><span class="note">共 ${S.media.length+S.quotes.length} 条档案</span></div>
+    </div>`;
+  }
+  return '';
+}
+function r5NavSection(view){
+  if(view==='home') return 'home';
+  if(['timeline','calendar','month','year','overview','entry','write','onthisday'].includes(view)) return 'diary';
+  if(['media','music','clips','quotes','recs','kpop','artists','artist','themes','theme','exhibitions','exhibition','relations','record'].includes(view)) return 'collect';
+  if(['time','wander','more'].includes(view)) return 'explore';
+  if(view==='search') return 'search';
+  if(['sync','data'].includes(view)) return 'sync';
+  return '';
+}
+function updateNav(view){
+  const sec=r5NavSection(view);
+  $$('.r5-mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.r5nav===sec));
+  $$('.r5-mobile-tools a').forEach(a=>a.classList.toggle('on',a.dataset.r5mob===sec));
+  $$('.r5-mobtab a').forEach(a=>{
+    const k=a.dataset.r5tab;
+    a.classList.toggle('on', k===sec || (view==='write'&&k==='write'));
+  });
+}
+function render(){
+  if(overlay.classList.contains('lightbox-open')){ S.lightbox=null; overlay.classList.remove('show','lightbox-open'); overlay.innerHTML=''; }
+  const route=getRoute(); S.route=route;
+  const view=route.parts[0]||'home';
+  let html='';
+  switch(view){
+    case 'home': html=r5ViewHome(); break;
+    case 'search': html=r5ViewSearch(); break;
+    case 'time': html=r5ViewTime(); break;
+    case 'wander': html=r5ViewWander(); break;
+    case 'themes': html=r5ViewThemes(); break;
+    case 'theme': html=r5ViewTheme(route.parts[1]||''); break;
+    case 'exhibitions': html=r5ViewExhibitions(); break;
+    case 'exhibition': html=r5ViewExhibition(route.parts[1]||''); break;
+    case 'relations': html=r5ViewRelations(); break;
+    case 'more': html=r5ViewMore(); break;
+    case 'record': html=r5ViewRecord(route.parts[1]||'quote',route.parts[2]||''); break;
+    case 'sync': html=r5ViewSync(route.parts[1]||'self'); break;
+    case 'timeline': html=viewTimeline(); break;
+    case 'onthisday': html=viewOnThisDay(); break;
+    case 'calendar': html=viewCalendar(route.parts[1]); break;
+    case 'month': html=viewMonth(route.parts[1]); break;
+    case 'year': html=viewYear(route.parts[1]); break;
+    case 'overview': html=viewOverview(); break;
+    case 'write': html=viewWrite(route.q); break;
+    case 'entry': html=viewEntry(route.parts[1]); break;
+    case 'media': html=viewMediaRoute(route); break;
+    case 'music': html=viewMusicRoute(route); break;
+    case 'clips': html=viewClipsRoute(route); break;
+    case 'quotes': html=viewQuotesRoute(route); break;
+    case 'recs': html=viewRecsRoute(route); break;
+    case 'kpop': html=viewKpopRoute(route); break;
+    case 'artists': html=viewArtistsRoute(route); break;
+    case 'artist': html=viewArtistRoute(route); break;
+    case 'data': html=r5ViewSync('self'); break;
+    default: html=`<section class="view"><div class="empty"><h2>这一页不存在</h2><p><a class="btn" href="#/home">回到首页</a></p></div></section>`;
+  }
+  const compose=r5ComposeState(view,route);
+  app.innerHTML=(compose?'':sectionBarHTML(view,route))+(compose?r5ComposeBarHTML(compose):'')+html;
+  updateNav(view);
+  hydrate(app);
+  const originalViews=['timeline','onthisday','calendar','month','year','overview','write','entry','media','music','clips','quotes','recs','kpop','artists','artist','data'];
+  if(originalViews.includes(view)){
+    afterRender(view);
+  }else if(view==='sync'){
+    afterRender('data');
+  }
+}
+
+/* ---------- 启动后：仅种一个起始主题（不写入任何虚构记录） ---------- */
+async function r5EnsureStarter(){ return false; }
+
+(async function r5AfterBoot(){
+  let n=0;
+  while(!(document.body&&document.body.dataset.ready==='1')&&n<120){ await new Promise(r=>setTimeout(r,100)); n++; }
+  try{ await r5EnsureStarter(); }catch(err){ console.warn(err); }
+  render();
+})();
 </script>
 </body>
 </html>
