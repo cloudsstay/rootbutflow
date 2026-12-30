@@ -793,6 +793,8 @@ input[type="date"].bare:focus{border-color:var(--accent)}
 .legacy-tools label{font-size:11px;color:var(--muted);letter-spacing:.05em}
 .legacy-tools input{border:0;border-bottom:1px solid var(--line-strong);background:transparent;padding:4px 6px;font-size:12px;width:150px}
 .legacy-tools input:focus{outline:none;border-color:var(--accent)}
+.legacy-tools select{border:0;border-bottom:1px solid var(--line-strong);background:transparent;padding:4px 4px;font-family:var(--serif);font-size:12px;color:var(--ink-2)}
+.legacy-tools select:focus{outline:none;border-color:var(--accent)}
 .legacy-paste{margin-top:12px}
 .legacy-preview{margin-top:20px}
 .import-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1087,6 +1089,22 @@ button.media-group-head.on span{color:var(--seal)}
 .quote-form .cover-picker{grid-template-columns:150px minmax(0,1fr);gap:30px}
 .quote-form .form-grid{margin-top:0}
 .quote-form .quote-text-field textarea{min-height:180px;font-size:17px;line-height:1.95}
+.quote-kind-chip{display:inline-block;font-size:9px;letter-spacing:.14em;padding:1px 6px;border:1px solid var(--line-strong);color:var(--accent);margin-right:8px;vertical-align:1px}
+.quote-kind-chip.review{color:var(--seal);border-color:#DCC4BE}
+.quote-card-review blockquote{font-size:15px;line-height:1.98}
+.qimport-template{margin:12px 0 16px;padding:10px 14px;border-left:2px solid var(--line-strong);background:rgba(231,240,246,.45);font-family:var(--serif);font-size:11px;line-height:1.9;color:var(--ink-3);white-space:pre-wrap;overflow:auto}
+.qimport-row{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:9px}
+.qimport-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qimport-head .type-pick button{padding:4px 10px;font-size:10px}
+.qimport-head input[type=date]{border:0;border-bottom:1px solid var(--line-strong);background:transparent;padding:3px 2px;font-family:inherit;font-size:11.5px;color:var(--ink-2)}
+.qimport-head .rm{margin-left:auto;background:none;border:0;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:2px 5px}
+.qimport-head .rm:hover{color:var(--seal)}
+.qimport-meta{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px 14px}
+.qimport-row input[type=text],.qimport-row textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:5px 2px;font-family:var(--serif);font-size:12.5px;color:var(--ink);resize:vertical}
+.qimport-row textarea{border:1px solid var(--line);background:rgba(255,255,255,.45);padding:8px 10px;line-height:1.85;min-height:92px}
+.qimport-row input[type=text]:focus,.qimport-row textarea:focus{outline:none;border-color:var(--accent)}
+.qimport-src{font-size:9.5px;color:var(--muted);letter-spacing:.04em}
+@media(max-width:700px){.qimport-meta{grid-template-columns:1fr}}
 
 /* ---------- 拾语 ---------- */
 .recs-page{padding-top:56px}
@@ -3788,7 +3806,7 @@ const S={
   mediaYear:null,
   mediaSummaryType:'all',
   clipQuery:'',
-  quoteFilter:{q:'',book:'',tag:''},
+  quoteFilter:{q:'',book:'',tag:'',type:''},
   recFilter:{q:'',source:'',tag:''},
   kpopFilter:{q:'',artist:'',tag:''},
   kpopFilterKind:'',
@@ -3808,7 +3826,8 @@ const S={
   pageCard:null,
   lightbox:null,
   storageMode:'idb',
-  legacyQueue:[]
+  legacyQueue:[],
+  quoteImportQueue:[]
 };
 
 const app=$('#app');
@@ -4568,7 +4587,8 @@ function onThisDayRecords(today){
   quoteRecords().forEach(x=>{
     const d=onThisDayDate(x.date);
     if(!d) return;
-    push({kind:'quote',label:'书摘',date:d,title:x.book?('《'+x.book+'》'):(x.author||'书摘'),text:[x.text,x.note].filter(Boolean).join(' · '),meta:[x.author,x.page?('P.'+x.page):''].filter(Boolean).join(' · '),href:'#/quotes?q='+encodeURIComponent(String(x.book||x.text||'').slice(0,36)),raw:x});
+    const qlabel=quoteTypeLabel(x);
+    push({kind:'quote',label:qlabel,date:d,title:x.book?('《'+x.book+'》'):(x.author||qlabel),text:[x.text,x.note].filter(Boolean).join(' · '),meta:[x.author,x.page?('P.'+x.page):''].filter(Boolean).join(' · '),href:'#/quotes?q='+encodeURIComponent(String(x.book||x.text||'').slice(0,36)),raw:x});
   });
   recommendationRecords().forEach(x=>{
     const d=onThisDayDate(x.date);
@@ -4698,7 +4718,7 @@ function homeGalleryIndex(){
     ['03','唱片',albums+' 张','#/music'],
     ['04','歌手',artists+' 位','#/artists'],
     ['05','K-pop',kpopRecords().length+' 条','#/kpop/photos'],
-    ['06','书摘',quoteRecords().length+' 条','#/quotes'],
+    ['06','书摘 / 书评',quoteRecords().length+' 条','#/quotes'],
     ['07','拾语',recommendationRecords().length+' 条','#/recs']
   ];
   return `<nav class="home-gallery-index" aria-label="馆藏索引">${cells.map(([no,name,count,href])=>`<a href="${href}"><span>${no}</span><b>${name}</b><small>${count}</small><i>↗</i></a>`).join('')}</nav>`;
@@ -4920,6 +4940,7 @@ function quoteCardContext(mode,id){
   const fullText=String(q.text||'').trim();
   const sentences=quoteSentences(fullText);
   const text=fullText;
+  const qlabel=quoteTypeLabel(q);
   return {
     mode, id,
     text,
@@ -4930,8 +4951,8 @@ function quoteCardContext(mode,id){
     quoteMark:loadQuoteMark(),
     imageId:'',
     imageIds:[],
-    kicker:'READING · 书摘',
-    sourceTitle:q.book?`《${q.book}》`:'书摘',
+    kicker:'READING · '+qlabel,
+    sourceTitle:q.book?`《${q.book}》`:qlabel,
     sourceMeta:[q.author||'', q.date?String(q.date).replace(/-/g,'.'):''].filter(Boolean).join(' · '),
     fileDate:q.date||todayStr()
   };
@@ -8463,6 +8484,8 @@ async function copyMediaNote(){
 function isRecommendation(x){ return !!(x&&x.kind==='recommendation'); }
 function quoteRecords(){ return S.quotes.filter(x=>!isRecommendation(x)&&!isKpop(x)&&!isArtistRec(x)); }
 function recommendationRecords(){ return S.quotes.filter(isRecommendation); }
+function quoteTypeOf(q){ return q&&q.qtype==='review'?'review':'excerpt'; }
+function quoteTypeLabel(q){ return quoteTypeOf(q)==='review'?'书评':'书摘'; }
 function quoteBooks(){
   return Array.from(new Set(quoteRecords().map(q=>String(q.book||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'zh'));
 }
@@ -8479,10 +8502,11 @@ function filteredQuotes(){
   const f=S.quoteFilter;
   const q=String(f.q||'').trim().toLowerCase();
   return quoteRecords().filter(x=>{
+    if(f.type&&quoteTypeOf(x)!==f.type) return false;
     if(f.book&&String(x.book||'').trim()!==f.book) return false;
     if(f.tag&&!(x.tags||[]).includes(f.tag)) return false;
     if(q){
-      const hay=[x.book,x.author,x.text,x.note,x.page,(x.tags||[]).join(' ')].join(' ').toLowerCase();
+      const hay=[x.book,x.author,x.text,x.note,x.page,(x.tags||[]).join(' '),quoteTypeLabel(x)].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -8491,14 +8515,16 @@ function filteredQuotes(){
 function quoteCountLabel(){
   const n=filteredQuotes().length;
   const total=quoteRecords().length;
-  return n+' 条书摘'+(n!==total?' · 共 '+total+' 条':'');
+  return n+' 条书摘 / 书评'+(n!==total?' · 共 '+total+' 条':'');
 }
 function quoteCardHTML(q){
+  const qt=quoteTypeOf(q);
+  const qlabel=qt==='review'?'书评':'书摘';
   const tags=(q.tags||[]).map(t=>`<button type="button" class="quote-tag" data-action="quote-tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('');
-  return `<article class="quote-card no-cover">
+  return `<article class="quote-card no-cover ${qt==='review'?'quote-card-review':''}">
     <div>
       <blockquote>${esc(q.text).replace(/\n/g,'<br>')}</blockquote>
-      <p class="quote-src">${q.book?`《${esc(q.book)}》`:''}${q.author?` · ${esc(q.author)}`:''}</p>
+      <p class="quote-src"><span class="quote-kind-chip ${qt}">${qlabel}</span>${q.book?`《${esc(q.book)}》`:''}${q.author?` · ${esc(q.author)}`:''}</p>
       ${q.note?`<p class="quote-note">${esc(q.note)}</p>`:''}
       <div class="quote-card-foot">
         <span>${q.date?String(q.date).replace(/-/g,'.'):''}</span>
@@ -8516,9 +8542,9 @@ function quoteListHTML(){
   if(!list.length){
     return `<div class="empty" style="padding:56px 0;border-bottom:1px solid var(--line)">
       <div class="empty-seal">摘</div>
-      <h2>${total?'没有找到':'还没有书摘'}</h2>
-      <p>${total?'换一本书、一个标签，或换个词。':'读到喜欢的那一页，就把它留在这里。'}</p>
-      <div class="empty-actions"><a class="btn primary" href="#/quotes/new">${total?'添加一条':'抄下第一句'}</a></div>
+      <h2>${total?'没有找到':'还没有书摘或书评'}</h2>
+      <p>${total?'换一本书、一个类型、一个标签，或换个词。':'读到喜欢的那一页就摘下来，读完一本书也可以写下书评。'}</p>
+      <div class="empty-actions"><a class="btn primary" href="#/quotes/new">${total?'添加一条':'写第一条'}</a></div>
     </div>`;
   }
   return `<div class="quote-list">${list.map(quoteCardHTML).join('')}</div>`;
@@ -8528,7 +8554,7 @@ function quoteRandomHTML(){
   if(!pool.length) return '';
   const q=pool.find(x=>x.id===S.randomQuoteId)||pool[0];
   return `<div class="quote-random" id="quote-random">
-    <p class="label">ONE PAGE · 随手一页</p>
+    <p class="label">ONE PAGE · ${quoteTypeLabel(q)} · 随手一页</p>
     <blockquote>${esc(q.text).replace(/\n/g,'<br>')}</blockquote>
     <p class="src">${esc(quoteSource(q))||'未记出处'}</p>
     <div class="quote-actions"><button class="btn" data-action="quote-random">换一页</button><button class="btn" data-action="quote-share" data-id="${q.id}">存为图片</button></div>
@@ -8547,22 +8573,32 @@ function viewQuotes(){
   const tags=quoteTags();
   if(S.quoteFilter.book&&!books.includes(S.quoteFilter.book)) S.quoteFilter.book='';
   if(S.quoteFilter.tag&&!tags.includes(S.quoteFilter.tag)) S.quoteFilter.tag='';
-  const total=quoteRecords().length;
-  const authors=new Set(quoteRecords().map(q=>String(q.author||'').trim()).filter(Boolean));
+  if(S.quoteFilter.type&&!['excerpt','review'].includes(S.quoteFilter.type)) S.quoteFilter.type='';
+  const records=quoteRecords();
+  const total=records.length;
+  const excerptCount=records.filter(q=>quoteTypeOf(q)==='excerpt').length;
+  const reviewCount=total-excerptCount;
+  const authors=new Set(records.map(q=>String(q.author||'').trim()).filter(Boolean));
   return `<section class="view quotes-page">
     <header class="page-head">
       <div>
-        <p class="eyebrow">QUOTES · 书摘</p>
-        <h1>把喜欢的那一页留下</h1>
-        <p class="sub">${total?total+' 条 · '+books.length+' 本书 · '+authors.size+' 位作者':'读到喜欢的那一页，就把它留在这里。'}</p>
+        <p class="eyebrow">QUOTES · 书摘 / 书评</p>
+        <h1>把读过的，留在一页里</h1>
+        <p class="sub">${total?total+' 条 · '+excerptCount+' 条书摘 · '+reviewCount+' 篇书评 · '+books.length+' 本书 · '+authors.size+' 位作者':'读到喜欢的那一页就摘下来，读完一本书也可以写下书评。'}</p>
       </div>
       <div class="cal-tools">
         <button class="btn" data-action="quote-random">随手翻一页</button>
-        <a class="btn primary" href="#/quotes/new">添加书摘</a>
+        <a class="btn" href="#/quotes/import">批量导入</a>
+        <a class="btn primary" href="#/quotes/new">添加书摘 / 书评</a>
       </div>
     </header>
     <div class="quote-toolbar">
-      <input id="quote-q" class="media-search" type="search" placeholder="搜一句、一个书名、一个作者…" value="${esc(S.quoteFilter.q)}" aria-label="搜索书摘">
+      <input id="quote-q" class="media-search" type="search" placeholder="搜书摘、书评、书名、作者…" value="${esc(S.quoteFilter.q)}" aria-label="搜索书摘或书评">
+      <select id="quote-type-filter" class="media-select" aria-label="按类型筛选">
+        <option value="">书摘 + 书评</option>
+        <option value="excerpt" ${S.quoteFilter.type==='excerpt'?'selected':''}>书摘</option>
+        <option value="review" ${S.quoteFilter.type==='review'?'selected':''}>书评</option>
+      </select>
       <select id="quote-book" class="media-select" aria-label="按书筛选">
         <option value="">全部书目</option>
         ${books.map(b=>`<option value="${esc(b)}" ${S.quoteFilter.book===b?'selected':''}>${esc(b)}</option>`).join('')}
@@ -8576,8 +8612,8 @@ function viewQuotes(){
     ${quoteRandomHTML()}
     <div class="chapter-head">
       <span class="chapter-no">01</span>
-      <h2>全部书摘</h2>
-      <p>${total?'按最近保存排序，可搜索或按书、标签筛选':'从第一句开始'}</p>
+      <h2>全部书摘 / 书评</h2>
+      <p>${total?'按最近保存排序，可搜索或按类型、书、标签筛选':'从第一句或第一篇书评开始'}</p>
     </div>
     <div id="quote-list">${quoteListHTML()}</div>
   </section>`;
@@ -8586,16 +8622,18 @@ function viewQuotesRoute(route){
   const sub=route.parts[1]||'';
   if(sub==='new') return viewQuoteForm(null);
   if(sub==='edit') return viewQuoteForm(route.parts[2]);
+  if(sub==='import') return viewQuoteImport();
   if(route.q&&route.q.get('q')) S.quoteFilter.q=route.q.get('q');
   return viewQuotes();
 }
 function viewQuoteForm(id){
   const existing=id?S.quotes.find(x=>x.id===id&&!isRecommendation(x)):null;
   if(id&&!existing){
-    return `<section class="view quote-form"><p class="empty">这条书摘已经不在了。<br><br><a class="btn" href="#/quotes">回到书摘</a></p></section>`;
+    return `<section class="view quote-form"><p class="empty">这条书摘 / 书评已经不在了。<br><br><a class="btn" href="#/quotes">回到书摘 / 书评</a></p></section>`;
   }
   S.quoteDraft={
     id:existing?existing.id:null,
+    qtype:existing?quoteTypeOf(existing):'excerpt',
     book:existing?existing.book||'':'',
     author:existing?existing.author||'':'',
     page:existing?existing.page||'':'',
@@ -8611,20 +8649,25 @@ function viewQuoteForm(id){
     dirty:false
   };
   const d=S.quoteDraft;
+  const isReview=d.qtype==='review';
   return `<section class="view quote-form">
     <form class="sheet media-sheet" id="quote-form" autocomplete="off">
       <div class="sheet-top">
         <div>
-          <p class="eyebrow" style="margin:0 0 6px">QUOTES · ${existing?'编辑书摘':'新书摘'}</p>
-          <p class="stream-sub" style="margin:0">${existing?'改一改，再放回去。':'只留下那句话，和它带来的那一点动静。'}</p>
+          <p class="eyebrow" style="margin:0 0 6px">QUOTES · ${existing?'编辑书摘 / 书评':'新书摘 / 书评'}</p>
+          <p class="stream-sub" style="margin:0">${existing?'改一改，再放回去。':'抄一句书摘，或写一篇书评。'}</p>
         </div>
       </div>
       <div class="form-grid" style="margin-top:30px">
+        <div class="form-field"><label>类型</label><div class="type-pick" role="group" aria-label="类型">
+          <button type="button" class="${!isReview?'on':''}" data-action="quote-type" data-type="excerpt">书摘</button>
+          <button type="button" class="${isReview?'on':''}" data-action="quote-type" data-type="review">书评</button>
+        </div></div>
+        <div class="form-field"><label for="q-date">日期</label><input type="date" id="q-date" value="${esc(d.date)}"></div>
         <div class="form-field"><label for="q-book">书名</label><input id="q-book" maxlength="80" placeholder="可留空" value="${esc(d.book)}"></div>
         <div class="form-field"><label for="q-author">作者</label><input id="q-author" maxlength="60" placeholder="可留空" value="${esc(d.author)}"></div>
-        <div class="form-field"><label for="q-date">日期</label><input type="date" id="q-date" value="${esc(d.date)}"></div>
-        <div class="form-field full quote-text-field"><label for="q-text">书摘</label><textarea id="q-text" rows="8" placeholder="把那句话抄在这里……">${esc(d.text)}</textarea></div>
-        <div class="form-field full"><label for="q-note">随手记</label><textarea id="q-note" rows="4" placeholder="为什么喜欢这句？">${esc(d.note)}</textarea></div>
+        <div class="form-field full quote-text-field"><label id="q-text-label" for="q-text">${isReview?'书评':'书摘'}</label><textarea id="q-text" rows="8" placeholder="${isReview?'写下这本书给你的感受、分析和评价……':'把那句话抄在这里……'}">${esc(d.text)}</textarea></div>
+        <div class="form-field full"><label for="q-note">随手记</label><textarea id="q-note" rows="4" placeholder="为什么喜欢这句？读完有什么想补充的？">${esc(d.note)}</textarea></div>
         <div class="form-field full"><label for="q-tags">标签</label><input id="q-tags" placeholder="用空格分开，如：女性写作 孤独" value="${esc(d.tags.join(' '))}"></div>
       </div>
       <div class="media-form-foot">
@@ -8635,6 +8678,63 @@ function viewQuoteForm(id){
         </div>
       </div>
     </form>
+  </section>`;
+}
+function syncQuoteTypeUI(){
+  const d=S.quoteDraft;
+  const form=$('#quote-form');
+  if(!d||!form) return;
+  const isReview=d.qtype==='review';
+  form.querySelectorAll('.type-pick button[data-action="quote-type"]').forEach(b=>b.classList.toggle('on',b.dataset.type===(isReview?'review':'excerpt')));
+  const lb=$('#q-text-label'); if(lb) lb.textContent=isReview?'书评':'书摘';
+  const ta=$('#q-text'); if(ta) ta.placeholder=isReview?'写下这本书给你的感受、分析和评价……':'把那句话抄在这里……';
+}
+function viewQuoteImport(){
+  return `<section class="view quotes-page quote-import-page">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">QUOTES · 批量导入</p>
+        <h1>把书摘和书评一起搬进来</h1>
+        <p class="sub">一次可以导入很多条书摘或书评：拖入 txt / md 文件，或者直接粘贴多篇。</p>
+      </div>
+      <div class="cal-tools">
+        <a class="btn ghost" href="#/quotes">← 回到书摘 / 书评</a>
+      </div>
+    </header>
+    <div class="sync-block" style="margin-top:30px">
+      <h3 class="block-title">IMPORT · 书摘 / 书评搬入</h3>
+      <p class="sync-rule">每一段可以用 <b>书名：</b>、<b>作者：</b>、<b>类型：</b>（书摘或书评）、<b>日期：</b>、<b>内容：</b>、<b>随手记：</b>、<b>标签：</b> 开头；多篇之间用一行 <b>---</b> 隔开。不写类型的，按下面选的默认类型算；不写书名的也可以留空。</p>
+      <pre class="qimport-template">书名：把自己作为方法
+作者：项飙
+类型：书摘
+日期：2026-12-31
+内容：……
+---
+书名：……
+作者：……
+类型：书评
+内容：……</pre>
+      <div class="dropzone" id="qlegacy-drop" tabindex="0" role="button" aria-label="选择书摘或书评文件">
+        <p>把书摘 / 书评文件拖到这里，或点击选择</p>
+        <small>TXT · MD · 可多选 · 书摘和书评都可以</small>
+      </div>
+      <div class="legacy-tools">
+        <label>统一加标签 <input id="qlegacy-tag" type="text" placeholder="可选，如 女性写作"></label>
+        <label>没写类型时按
+          <select id="qlegacy-default-type">
+            <option value="excerpt">书摘</option>
+            <option value="review">书评</option>
+          </select>
+        </label>
+        <button class="btn ghost" data-action="qlegacy-paste-toggle">直接粘贴多篇</button>
+      </div>
+      <div class="legacy-paste" id="qlegacy-paste-wrap" hidden>
+        <textarea class="sync-code" id="qlegacy-paste" placeholder="书名：……&#10;作者：……&#10;类型：书摘或书评&#10;内容：……&#10;---&#10;书名：……&#10;类型：书评&#10;内容：……"></textarea>
+        <div class="sync-actions"><button class="btn" data-action="qlegacy-parse-paste">解析粘贴内容</button></div>
+      </div>
+      <div class="legacy-preview" id="qlegacy-preview"></div>
+      <input type="file" id="qlegacy-files" accept=".txt,.md,.markdown,.text,text/plain" multiple hidden>
+    </div>
   </section>`;
 }
 
@@ -9530,11 +9630,12 @@ function searchList(){
   });
   quoteRecords().forEach(x=>{
     if(!searchDateMatch(x.date)||!searchTagMatch(x.tags)) return;
-    const hay=[x.book,x.author,x.text,x.note,x.page,(x.tags||[]).join(' '),'书摘'].join(' ');
+    const qlabel=quoteTypeLabel(x);
+    const hay=[x.book,x.author,x.text,x.note,x.page,(x.tags||[]).join(' '),qlabel].join(' ');
     if(!searchTextMatch(hay,q)) return;
     const body=[x.text,x.note].filter(Boolean).join(' · ');
     const href='#/quotes?q='+encodeURIComponent(String(x.book||x.text||'').slice(0,36));
-    out.push({kind:'quote',label:'书摘',title:x.book?('《'+x.book+'》'):(x.author||'书摘'),body:body,href,date:x.date||'',dateText:x.date?recDateText(x):'未标日期',tags:x.tags});
+    out.push({kind:'quote',label:qlabel,title:x.book?('《'+x.book+'》'):(x.author||qlabel),body:body,href,date:x.date||'',dateText:x.date?recDateText(x):'未标日期',tags:x.tags});
   });
   recommendationRecords().forEach(x=>{
     if(!searchDateMatch(x.date)||!searchTagMatch(x.tags)) return;
@@ -9610,7 +9711,7 @@ function viewData(){
       <span>上次导出 <b id="last-sync-export">${shortTime(S.meta.lastSyncExport)}</b></span>
       <span>上次导入 <b id="last-sync-import">${shortTime(S.meta.lastSyncImport)}</b></span>
       <span>档案 <b>${S.media.length}</b> 条</span>
-      <span>书摘 <b>${quoteList.length}</b> 条</span>
+      <span>书摘 / 书评 <b>${quoteList.length}</b> 条</span>
       <span>拾语 <b>${recList.length}</b> 条</span>
       ${pending?`<span class="warn" id="sync-pending">${lastExport?'有 '+pending+' 条改动还没导出':'还没有导出过同步包'}</span>`:''}
     </div>
@@ -9620,7 +9721,7 @@ function viewData(){
       <div class="data-stat"><b>${S.entries.reduce((n,e)=>n+countChars(e.text),0).toLocaleString('zh-CN')}</b><span>字</span></div>
       <div class="data-stat"><b id="image-count">—</b><span>张图片</span></div>
       <div class="data-stat"><b>${S.media.length}</b><span>条档案</span></div>
-      <div class="data-stat"><b>${quoteList.length}</b><span>条书摘</span></div>
+      <div class="data-stat"><b>${quoteList.length}</b><span>条书摘 / 书评</span></div>
       <div class="data-stat"><b>${recList.length}</b><span>条拾语</span></div>
       <div class="data-stat"><b>${coverCount}</b><span>张封面</span></div>
       <div class="data-stat"><b id="storage-size">—</b><span>占用空间</span></div>
@@ -9668,6 +9769,7 @@ function viewData(){
       </div>
       <div class="legacy-preview" id="legacy-preview"></div>
       <input type="file" id="legacy-files" accept=".txt,.md,.markdown,.text,.json,text/plain,application/json" multiple hidden>
+      <p class="sync-rule" style="margin-top:18px">书摘和书评也可以批量搬入：<a href="#/quotes/import" style="color:var(--accent);border-bottom:1px solid var(--line-strong)">去批量导入书摘 / 书评 →</a></p>
     </div>
 
     <div class="sync-block">
@@ -9762,7 +9864,7 @@ function sectionBarHTML(view){
         <a href="#/music" class="${active==='music'?'active':''}" ${active==='music'?'aria-current="page"':''}>音乐</a>
         <a href="#/kpop/photos" class="${active==='kpop'?'active':''}" ${active==='kpop'?'aria-current="page"':''}>K-pop</a>
         <a href="#/artists" class="${active==='artists'?'active':''}" ${active==='artists'?'aria-current="page"':''}>歌手</a>
-        <a href="#/quotes" class="${active==='quotes'?'active':''}" ${active==='quotes'?'aria-current="page"':''}>书摘</a>
+        <a href="#/quotes" class="${active==='quotes'?'active':''}" ${active==='quotes'?'aria-current="page"':''}>书摘 / 书评</a>
         <a href="#/recs" class="${active==='recs'?'active':''}" ${active==='recs'?'aria-current="page"':''}>拾语</a>
       </nav>
       <span class="section-note">共 ${S.media.length+S.quotes.length} 条档案</span>
@@ -9823,9 +9925,11 @@ function afterRender(view){
   if(view==='quotes'){
     const sub=S.route.parts[1]||'';
     if((sub==='new'||sub==='edit') && S.quoteDraft){
+      syncQuoteTypeUI();
       const t=$('#q-text');
       if(t) t.focus();
     }
+    if(sub==='import') setupQuoteImportPage();
   }
   if(view==='recs'){
     const sub=S.route.parts[1]||'';
@@ -10137,7 +10241,8 @@ async function saveQuote(){
   const d=S.quoteDraft;
   if(!d) return;
   const text=(($('#q-text')&&$('#q-text').value)||'').trim();
-  if(!text){ toast('先抄下一句'); return; }
+  if(!text){ toast(d.qtype==='review'?'先写点书评内容':'先抄下一句'); return; }
+  const qtype=d.qtype==='review'?'review':'excerpt';
   const book=($('#q-book')&&$('#q-book').value.trim())||'';
   const author=($('#q-author')&&$('#q-author').value.trim())||'';
   const page=($('#q-page')&&$('#q-page').value.trim())||'';
@@ -10151,7 +10256,7 @@ async function saveQuote(){
     const now=Date.now();
     const cover=await resolveCoverForSave(d,id,now);
     await Store.putQuote({
-      id,book,author,page,date,text,note,tags,cover,
+      id,qtype,book,author,page,date,text,note,tags,cover,
       createdAt:d.createdAt||now,updatedAt:now
     });
     await reload();
@@ -10169,8 +10274,8 @@ async function deleteQuote(id){
   const q=S.quotes.find(x=>x.id===id);
   if(!q) return;
   const ok=await confirmDialog({
-    title:'删除这条书摘？',
-    body:'这句话会被删除，无法恢复。',
+    title:'删除这条'+(quoteTypeOf(q)==='review'?'书评':'书摘')+'？',
+    body:'这条内容会被删除，无法恢复。',
     confirmText:'删除',danger:true
   });
   if(!ok) return;
@@ -10437,7 +10542,7 @@ async function importBackup(file){
       }
       const qkind=q.kind==='recommendation'?'recommendation':(['kpop-photo','kpop-text','artist-photo','artist-text'].includes(q.kind)?q.kind:undefined);
       await Store.putQuote({
-        id,kind:qkind,
+        id,kind:qkind,qtype:q.qtype==='review'?'review':'excerpt',
         title:q.title||'',artist:q.artist||'',book:q.book||'',author:q.author||'',page:q.page||'',date:q.date||'',text:q.text||'',note:q.note||'',
         source:q.source||'',target:q.target||'',link:q.link||'',
         tags:Array.isArray(q.tags)?q.tags.slice():[],cover,images:metas,
@@ -10734,6 +10839,7 @@ function quoteRecordFrom(inc,id,cover,local,incTime,images){
   const rec=inc.kind==='recommendation'||(local&&local.kind==='recommendation');
   return {
     id,kind:rec?'recommendation':(incKind||localKind||undefined),
+    qtype:(inc.qtype==='review'||inc.qtype==='excerpt')?inc.qtype:((local&&local.qtype==='review')?'review':'excerpt'),
     title:inc.title||'',artist:inc.artist||'',
     book:inc.book||'',author:inc.author||'',page:String(inc.page||''),
     source:inc.source||'',target:inc.target||'',link:inc.link||'',
@@ -11046,6 +11152,216 @@ function parsePastedLegacy(raw){
 }
 function parseLegacyFileItems(name,text){
   return splitByDateLines(text,name,name,true);
+}
+
+/* ---------- 批量书摘 / 书评解析 ---------- */
+function quoteImportDefaultType(){
+  const el=$('#qlegacy-default-type');
+  return el&&el.value==='review'?'review':'excerpt';
+}
+function quoteImportTypeFromText(v,fallback){
+  const s=String(v||'').trim().toLowerCase();
+  if(/书评|读后感|评论|review|critique/.test(s)) return 'review';
+  if(/书摘|摘录|摘抄|excerpt|quote/.test(s)) return 'excerpt';
+  return fallback==='review'?'review':'excerpt';
+}
+function quoteImportMetaMatch(line){
+  const s=String(line||'').trim();
+  const m=s.match(/^(?:#{1,4}\s*)?(书名|书籍|标题|title|作者|author|类型|分类|日期|date|页码|页|page|标签|tags?|内容|正文|摘录|text|content|随手记|笔记|短评|note)\s*[:：]\s*(.*)$/i);
+  if(!m) return null;
+  return {key:m[1].toLowerCase(),value:m[2].trim()};
+}
+function quoteImportBookFromName(name){
+  const base=cleanNameTitle(name);
+  if(!base) return {book:'',author:''};
+  const m=base.match(/《([^》]+)》\s*(?:[·|—\-]\s*)?([^。！？!?；;，,、]{0,30})$/);
+  if(m) return {book:m[1].trim(),author:(m[2]||'').trim()};
+  const cleaned=base.replace(/(书评|书摘|摘抄|摘录|读后感)/g,' ').replace(/^[\s_\-—–·|]+|[\s_\-—–·|]+$/g,'').replace(/\s+/g,' ').trim();
+  return {book:cleaned.slice(0,80),author:''};
+}
+function splitQuoteRawBlocks(raw){
+  const text=String(raw||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+  if(!text) return [];
+  const parts=text.split(/\n[ \t]*(?:[-=_*]{3,})[ \t]*(?:\n|$)/).map(s=>s.replace(/^\n+|\n+$/g,'').trim()).filter(Boolean);
+  if(parts.length>1) return parts;
+  const lines0=text.split('\n');
+  if(lines0.filter(l=>leadingDateLine(l)).length>=2){
+    const chunks=splitByDateLines(text,'','',false);
+    if(chunks.length>1) return chunks.map(c=>c.date+'\n'+String(c.text||'').trim());
+  }
+  const lines=text.split('\n');
+  const blocks=[]; let cur=[]; let blankBefore=false;
+  for(const line of lines){
+    const s=line.trim();
+    const isHeader=/^(?:#{1,4}\s*)?(?:书名|书籍|标题|title)\s*[:：]/i.test(s)||/^(?:#{1,4}\s*)?《[^》\n]{1,80}》/.test(s);
+    if(isHeader&&cur.join('').trim()&&blankBefore){
+      blocks.push(cur.join('\n').trim()); cur=[]; blankBefore=false;
+    }
+    cur.push(line);
+    if(!s) blankBefore=true; else blankBefore=false;
+  }
+  if(cur.join('').trim()) blocks.push(cur.join('\n').trim());
+  if(blocks.length>1) return blocks;
+  return [text];
+}
+function parseQuoteImportBlock(raw,sourceName,defaultType,fallback){
+  const lines=String(raw||'').replace(/\r\n?/g,'\n').trim().split('\n');
+  let book='',author='',date='',page='',note='',tags=[],qtype=defaultType==='review'?'review':'excerpt',textLines=[],inText=false;
+  const fb=fallback||{};
+  if(lines.length){
+    let fi=0; while(fi<lines.length&&!lines[fi].trim()) fi++;
+    if(fi<lines.length){
+      const ld=leadingDateLine(lines[fi]);
+      if(ld){ date=ld.date; if(ld.rest){ lines[fi]=ld.rest; } else { lines.splice(fi,1); } }
+    }
+  }
+  let firstContent=true;
+  for(let i=0;i<lines.length;i++){
+    let line=lines[i];
+    const s=line.trim();
+    if(!s){ if(inText) textLines.push(''); continue; }
+    const mm=quoteImportMetaMatch(s);
+    if(mm&&!inText){
+      const k=mm.key,v=mm.value;
+      if(k==='书名'||k==='书籍'||k==='标题'||k==='title'){ book=v; continue; }
+      if(k==='作者'||k==='author'){ author=v; continue; }
+      if(k==='类型'||k==='分类'){ qtype=quoteImportTypeFromText(v,defaultType); continue; }
+      if(k==='日期'||k==='date'){ const ld=leadingDateLine(v); if(ld&&ld.date) date=ld.date; continue; }
+      if(k==='页码'||k==='页'||k==='page'){ page=v; continue; }
+      if(k==='标签'||k==='tag'||k==='tags'){ tags=parseTags(v); continue; }
+      if(k==='内容'||k==='正文'||k==='摘录'||k==='text'||k==='content'){
+        inText=true;
+        if(v) textLines.push(v);
+        continue;
+      }
+      if(k==='随手记'||k==='笔记'||k==='短评'||k==='note'){
+        if(v) note=[note,v].filter(Boolean).join('\n');
+        continue;
+      }
+    }
+    if(inText){
+      const nm=s.match(/^(?:#{1,4}\s*)?(标签|tags?|随手记|笔记|短评|note)\s*[:：]\s*(.*)$/i);
+      if(nm){
+        const nk=nm[1].toLowerCase();
+        if(nk==='标签'||nk==='tag'||nk==='tags') tags=parseTags(nm[2]);
+        else if(nm[2]) note=[note,nm[2]].filter(Boolean).join('\n');
+        continue;
+      }
+    }
+    if(!inText&&!book&&firstContent){
+      const bm=s.match(/^《([^》\n]{1,80})》\s*(?:[·|—\-]\s*)?([^。！？!?；;，,、]{0,30})$/);
+      if(bm){ book=bm[1].trim(); if(bm[2]&&bm[2].trim()&&!author) author=bm[2].trim(); firstContent=false; continue; }
+      const hash=s.match(/^#{1,4}\s+(.{1,80})$/);
+      if(hash){ book=hash[1].trim(); firstContent=false; continue; }
+    }
+    if(!inText&&/^>\s?/.test(line)) line=line.replace(/^>\s?/,'');
+    inText=true; firstContent=false; textLines.push(line);
+  }
+  if(!book&&fb.book) book=fb.book;
+  if(!author&&fb.author) author=fb.author;
+  if(!date&&sourceName){ const nd=dateFromName(sourceName); if(nd) date=nd; }
+  const text=textLines.join('\n').replace(/\n{4,}/g,'\n\n\n').trim();
+  return {key:uid('qi'),qtype,book:String(book||'').trim().slice(0,80),author:String(author||'').trim().slice(0,60),page:String(page||'').trim(),date:date||'',text,note:String(note||'').trim(),tags,source:sourceName||'粘贴'};
+}
+function parsePastedQuotes(raw,defaultType){
+  return splitQuoteRawBlocks(raw).map(b=>parseQuoteImportBlock(b,'',defaultType,null)).filter(x=>x.text);
+}
+function parseQuoteFileItems(name,text,defaultType){
+  const fb=quoteImportBookFromName(name);
+  return splitQuoteRawBlocks(text).map(b=>parseQuoteImportBlock(b,name,defaultType,fb)).filter(x=>x.text);
+}
+async function handleQuoteImportFiles(files){
+  const arr=Array.from(files||[]);
+  if(!arr.length) return;
+  const defaultType=quoteImportDefaultType();
+  let count=0;
+  for(const f of arr){
+    if(!/\.(txt|md|markdown|text)$/i.test(f.name)&&!(f.type||'').startsWith('text/')) continue;
+    try{
+      const text=await readTextFile(f);
+      const items=parseQuoteFileItems(f.name,text,defaultType);
+      if(items.length){ S.quoteImportQueue.push(...items); count+=items.length; }
+    }catch(err){ console.warn(err); }
+  }
+  renderQuoteImportPreview();
+  toast(count?'已加入 '+count+' 条书摘 / 书评':'没有读到可导入的 txt / md 文件');
+}
+function renderQuoteImportPreview(){
+  const box=$('#qlegacy-preview');
+  if(!box) return;
+  const q=S.quoteImportQueue;
+  if(!q.length){
+    box.innerHTML='<div class="import-empty">还没有待导入的书摘或书评。拖入文件，或点「直接粘贴多篇」。</div>';
+    return;
+  }
+  box.innerHTML=`<div class="import-summary">
+      <span class="count"><b>${q.length}</b> 条待导入</span>
+      <span class="sync-actions" style="margin:0">
+        <button class="btn primary" data-action="qlegacy-import">全部导入</button>
+        <button class="btn ghost" data-action="qlegacy-clear">清空列表</button>
+      </span>
+    </div>
+    ${q.map(x=>`<div class="qimport-row" data-key="${x.key}">
+      <div class="qimport-head">
+        <div class="type-pick" role="group" aria-label="类型">
+          <button type="button" class="${x.qtype!=='review'?'on':''}" data-action="qlegacy-type" data-key="${x.key}" data-type="excerpt">书摘</button>
+          <button type="button" class="${x.qtype==='review'?'on':''}" data-action="qlegacy-type" data-key="${x.key}" data-type="review">书评</button>
+        </div>
+        <input type="date" data-qimport-field="date" data-key="${x.key}" value="${esc(x.date||'')}" aria-label="日期">
+        <button class="rm" data-action="qlegacy-remove" data-key="${x.key}" aria-label="移除">×</button>
+      </div>
+      <div class="qimport-meta">
+        <input type="text" data-qimport-field="book" data-key="${x.key}" value="${esc(x.book||'')}" placeholder="书名（可留空）" aria-label="书名">
+        <input type="text" data-qimport-field="author" data-key="${x.key}" value="${esc(x.author||'')}" placeholder="作者（可留空）" aria-label="作者">
+        <input type="text" data-qimport-field="tags" data-key="${x.key}" value="${esc((x.tags||[]).join(' '))}" placeholder="标签（空格分开）" aria-label="标签">
+      </div>
+      <textarea data-qimport-field="text" data-key="${x.key}" rows="5" placeholder="书摘原文或书评正文">${esc(x.text||'')}</textarea>
+      <input type="text" data-qimport-field="note" data-key="${x.key}" value="${esc(x.note||'')}" placeholder="随手记（可选）" aria-label="随手记">
+      <div class="qimport-src">${esc(x.source||'')} · ${countChars(x.text)} 字</div>
+    </div>`).join('')}`;
+}
+async function importQuoteImportQueue(){
+  if(!S.quoteImportQueue.length){ toast('还没有待导入的书摘或书评'); return; }
+  const tagInput=$('#qlegacy-tag');
+  const globalTags=parseTags(tagInput?tagInput.value:'');
+  let added=0,skipped=0;
+  const existing=new Set(quoteRecords().map(q=>quoteTypeOf(q)+'\u0000'+String(q.book||'').trim()+'\u0000'+String(q.text||'').trim()));
+  for(const item of S.quoteImportQueue){
+    const text=String(item.text||'').trim();
+    if(!text){ skipped++; continue; }
+    const qtype=item.qtype==='review'?'review':'excerpt';
+    const book=String(item.book||'').trim();
+    const key=qtype+'\u0000'+book+'\u0000'+text;
+    if(existing.has(key)){ skipped++; continue; }
+    existing.add(key);
+    const tags=Array.from(new Set([...(Array.isArray(item.tags)?item.tags:[]),...globalTags])).slice(0,12);
+    const now=Date.now()+added;
+    const date=/^\d{4}-\d{2}-\d{2}$/.test(String(item.date||''))?item.date:'';
+    const created=(date?parseDateStr(date).getTime()+12*3600*1000:now)+added;
+    await Store.putQuote({
+      id:uid('q'),qtype,book,author:String(item.author||'').trim(),page:String(item.page||'').trim(),date,
+      text,note:String(item.note||'').trim(),tags,createdAt:created,updatedAt:now
+    });
+    added++;
+  }
+  S.quoteImportQueue=[];
+  if(tagInput) tagInput.value='';
+  await reload();
+  toast('已导入 '+added+' 条'+(skipped?'，跳过 '+skipped+' 条重复或空白':''));
+  cloudTouch();
+  go('#/quotes');
+}
+function setupQuoteImportPage(){
+  const dz=$('#qlegacy-drop');
+  const file=$('#qlegacy-files');
+  if(dz&&file){
+    dz.onclick=()=>file.click();
+    dz.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); file.click(); } };
+    ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.remove('drag'); }));
+    dz.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files) handleQuoteImportFiles(e.dataTransfer.files); });
+  }
+  renderQuoteImportPreview();
 }
 async function readTextFile(file){
   const buf=await file.arrayBuffer();
@@ -12229,7 +12545,7 @@ document.addEventListener('click',async e=>{
     }
     case 'cancel-quote':{
       if(S.quoteDraft&&S.quoteDraft.dirty){
-        const ok=await confirmDialog({title:'放弃这条书摘？',body:'还没有保存的内容会丢失。',confirmText:'放弃',danger:true});
+        const ok=await confirmDialog({title:'放弃这条书摘 / 书评？',body:'还没有保存的内容会丢失。',confirmText:'放弃',danger:true});
         if(!ok) break;
       }
       S.quoteDraft=null;
@@ -12451,9 +12767,16 @@ document.addEventListener('click',async e=>{
     case 'copy-overview-note':
       await copyOverviewNote();
       break;
+    case 'quote-type':{
+      if(!S.quoteDraft) break;
+      S.quoteDraft.qtype=t.dataset.type==='review'?'review':'excerpt';
+      S.quoteDraft.dirty=true;
+      syncQuoteTypeUI();
+      break;
+    }
     case 'quote-random':{
       const quotePool=quoteRecords();
-      if(!quotePool.length){ toast('还没有书摘'); break; }
+      if(!quotePool.length){ toast('还没有书摘或书评'); break; }
       const pool=quotePool.filter(q=>q.id!==S.randomQuoteId);
       const arr=pool.length?pool:quotePool;
       S.randomQuoteId=arr[Math.floor(Math.random()*arr.length)].id;
@@ -12742,6 +13065,45 @@ document.addEventListener('click',async e=>{
       S.legacyQueue=S.legacyQueue.filter(x=>x.key!==t.dataset.key);
       renderLegacyPreview();
       break;
+    case 'qlegacy-paste-toggle':{
+      const w=$('#qlegacy-paste-wrap');
+      if(w){ w.hidden=!w.hidden; if(!w.hidden){ const p=$('#qlegacy-paste'); if(p) p.focus(); } }
+      break;
+    }
+    case 'qlegacy-parse-paste':{
+      const p=$('#qlegacy-paste');
+      const items=parsePastedQuotes(p?p.value:'',quoteImportDefaultType());
+      if(!items.length){ toast('没有读到内容'); break; }
+      S.quoteImportQueue.push(...items);
+      if(p) p.value='';
+      renderQuoteImportPreview();
+      toast('已拆出 '+items.length+' 条书摘 / 书评');
+      break;
+    }
+    case 'qlegacy-import':
+      await importQuoteImportQueue();
+      break;
+    case 'qlegacy-clear':{
+      if(S.quoteImportQueue.length){
+        const ok=await confirmDialog({title:'清空待导入列表？',body:'只是清掉下面这些预览，不会动已经存下的书摘和书评。',confirmText:'清空'});
+        if(!ok) break;
+      }
+      S.quoteImportQueue=[];
+      renderQuoteImportPreview();
+      break;
+    }
+    case 'qlegacy-remove':
+      S.quoteImportQueue=S.quoteImportQueue.filter(x=>x.key!==t.dataset.key);
+      renderQuoteImportPreview();
+      break;
+    case 'qlegacy-type':{
+      const item=S.quoteImportQueue.find(x=>x.key===t.dataset.key);
+      if(!item) break;
+      item.qtype=t.dataset.type==='review'?'review':'excerpt';
+      const row=t.closest('.qimport-row');
+      if(row) row.querySelectorAll('.type-pick button').forEach(b=>b.classList.toggle('on',b.dataset.type===item.qtype));
+      break;
+    }
     case 'import':{
       const f=$('#import-file'); if(f) f.click();
       break;
@@ -12827,6 +13189,15 @@ document.addEventListener('input',e=>{
     if(item) item[e.target.dataset.importField]=e.target.value;
     return;
   }
+  if(e.target.dataset&&e.target.dataset.qimportField){
+    const item=S.quoteImportQueue.find(x=>x.key===e.target.dataset.key);
+    if(item){
+      const field=e.target.dataset.qimportField;
+      if(field==='tags') item.tags=parseTags(e.target.value);
+      else item[field]=e.target.value;
+    }
+    return;
+  }
   if(id==='f-text'){ renderWordCount(); return; }
   if(id==='search-q'){
     S.search.q=e.target.value;
@@ -12903,6 +13274,11 @@ document.addEventListener('change',e=>{
     renderLegacyPreview();
     return;
   }
+  if(e.target.dataset&&e.target.dataset.qimportField==='date'){
+    const item=S.quoteImportQueue.find(x=>x.key===e.target.dataset.key);
+    if(item) item.date=e.target.value;
+    return;
+  }
   if(id==='search-from'||id==='search-to'||id==='search-tag'){
     if(id==='search-from') S.search.from=e.target.value;
     if(id==='search-to') S.search.to=e.target.value;
@@ -12924,6 +13300,11 @@ document.addEventListener('change',e=>{
   if(id==='media-year'){
     S.mediaFilter.year=e.target.value||'all';
     renderMediaGrid();
+    return;
+  }
+  if(id==='quote-type-filter'){
+    S.quoteFilter.type=e.target.value||'';
+    renderQuoteList();
     return;
   }
   if(id==='quote-book'||id==='quote-tag'){
@@ -12990,6 +13371,11 @@ document.addEventListener('change',e=>{
   }
   if(id==='legacy-files'){
     handleLegacyFiles(e.target.files);
+    e.target.value='';
+    return;
+  }
+  if(id==='qlegacy-files'){
+    handleQuoteImportFiles(e.target.files);
     e.target.value='';
     return;
   }
@@ -13166,7 +13552,7 @@ const R5_GROUPS = [
   ['artist','歌手'],
   ['kpop-photo','K-pop 照片'],
   ['kpop-text','K-pop 文字'],
-  ['quote','书摘'],
+  ['quote','书摘 / 书评'],
   ['rec','拾语'],
   ['theme','主题收藏夹'],
   ['exh','私人展览']
@@ -13290,7 +13676,7 @@ function r5NormalizeQuote(q){
   if(ep==='rec'){ kind='rec'; typeLabel='拾语'; title=q.source||q.title||'拾语'; sub=[q.source,q.author].filter(Boolean).join(' · '); }
   else if(ep==='kpop'){ kind=q.kind==='kpop-text'?'kpop-text':'kpop-photo'; typeLabel=R5_TYPE_LABEL[kind]; title=q.artist||q.title||'K-pop'; sub=kind==='kpop-photo'?'照片':'文字'; }
   else if(ep==='artist'){ kind=q.kind==='artist-text'?'artist-text':'artist-photo'; typeLabel=R5_TYPE_LABEL[kind]; title=q.artist||q.title||'歌手'; sub=kind==='artist-photo'?'相册':'文字记录'; }
-  else { kind='quote'; typeLabel='书摘'; title=q.book||q.title||'书摘'; sub=[q.author||q.artist,q.page?('p.'+q.page):''].filter(Boolean).join(' · '); }
+  else { const qt=quoteTypeOf(q); kind='quote'; typeLabel=qt==='review'?'书评':'书摘'; title=q.book||q.title||typeLabel; sub=[q.author||q.artist,q.page?('p.'+q.page):''].filter(Boolean).join(' · '); }
   let href='#/record/quote/'+encodeURIComponent(q.id);
   if(ep==='rec') href='#/record/rec/'+encodeURIComponent(q.id);
   else if(ep==='kpop') href='#/kpop/view/'+encodeURIComponent(q.id);
@@ -13543,7 +13929,7 @@ function r5ViewHome(){
     ['04','演唱会',concerts+' 场','#/music/tours','巡演、场次与歌单'],
     ['05','歌手',artistCnt+' 条','#/artists','相册、文字与档案'],
     ['06','K-pop',kpop+' 条','#/kpop/photos','照片与文字'],
-    ['07','书摘',quotes+' 条','#/quotes','摘句、笔记与页面卡'],
+    ['07','书摘 / 书评',quotes+' 条','#/quotes','摘句、书评、笔记与页面卡'],
     ['08','拾语',recs+' 条','#/recs','别人的话与自己的注']
   ];
   const recentHTML=recent.map(r=>{
@@ -13558,8 +13944,8 @@ function r5ViewHome(){
   const qlist=quoteRecords();
   const q=qlist[0]||null;
   const quoteStrip=q?`<section class="r5-quote-strip">
-    <div><p class="qtext">“${r5Esc(r5Excerpt(q.text,82))}”</p><div class="qsrc">${r5Esc([q.book||q.title,q.author].filter(Boolean).join(' · ')||'书摘')}${q.date?' · '+r5Esc(recDateText(q)):''}</div></div>
-    <a href="#/quotes">翻书摘 →</a>
+    <div><p class="qtext">“${r5Esc(r5Excerpt(q.text,82))}”</p><div class="qsrc">${r5Esc([quoteTypeLabel(q),q.book||q.title,q.author].filter(Boolean).join(' · ')||quoteTypeLabel(q))}${q.date?' · '+r5Esc(recDateText(q)):''}</div></div>
+    <a href="#/quotes">翻书摘 / 书评 →</a>
   </section>`:'';
   const themeLinks=themes.length?themes.slice(0,3).map(t=>`<a class="r5-tag" href="#/theme/${encodeURIComponent(t.id)}">${r5Esc(t.title)}</a>`).join(''):'';
   return `<section class="view r5-home">
@@ -13991,7 +14377,7 @@ function r5ViewRecord(kind,id){
   let body='';
   if(kind==='quote'){
     body=`<div class="kind">${r5Esc(rec.typeLabel)}${rec.date?' · '+r5Esc(recDateText(q)):''}</div>
-      <h1>${r5Esc(q.book||q.title||'书摘')}</h1>
+      <h1>${r5Esc(q.book||q.title||rec.typeLabel||'书摘')}</h1>
       <p class="sub">${r5Esc([q.author||q.artist,q.page?'p.'+q.page:''].filter(Boolean).join(' · '))}</p>
       ${q.cover||rec.imgId?`<div class="r5-record-images">${rec.imgId?`<span class="im"><img data-img="${r5Esc(rec.imgId)}" alt="配图"></span>`:''}${q.cover&&q.cover.src?`<span class="im"><img src="${r5Esc(q.cover.src)}" alt="封面"></span>`:''}</div>`:''}
       <div class="quote-text">${r5Esc(q.text||'')}</div>
@@ -14018,7 +14404,7 @@ function r5ViewMore(){
   const groups=[
     ['探索','EXPLORE',[['检索全部档案','#/search'],['跨分类时间轴','#/time'],['随机漫游','#/wander'],['那年今日','#/onthisday'],['全时间线（年表）','#/overview']]],
     ['日记','DIARY',[['写点什么','#/write'],['日记时间线','#/timeline'],['日历','#/calendar'],['月度总结','#/month'],['年度总结','#/year']]],
-    ['收藏','COLLECT',[['书影 live','#/media'],['音乐','#/music'],['演唱会架','#/music/tours'],['歌手','#/artists'],['K-pop 照片','#/kpop/photos'],['K-pop 文字','#/kpop/texts'],['书摘','#/quotes'],['拾语','#/recs']]],
+    ['收藏','COLLECT',[['书影 live','#/media'],['音乐','#/music'],['演唱会架','#/music/tours'],['歌手','#/artists'],['K-pop 照片','#/kpop/photos'],['K-pop 文字','#/kpop/texts'],['书摘 / 书评','#/quotes'],['拾语','#/recs']]],
     ['整理与陈列','CURATE',[['主题收藏夹','#/themes'],['私人展览','#/exhibitions'],['内容关联','#/relations']]],
     ['同步与数据','SYNC & DATA',[['自己同步（本地码 / 同步包）','#/sync'],['云同步（E2EE）','#/sync/cloud'],['备份、恢复与旧日记导入','#/sync'],['数据与统计','#/data']]]
   ];
@@ -14064,7 +14450,7 @@ function r5ComposeState(view,route){
 function r5ComposeBarHTML(st){
   const tabs=[
     ['entry','日记','#/write'],
-    ['quote','书摘','#/quotes/new'],
+    ['quote','书摘 / 书评','#/quotes/new'],
     ['rec','拾语','#/recs/new'],
     ['book','书籍','#/media/new?type=book'],
     ['film','电影','#/media/new?type=film'],
@@ -14083,7 +14469,7 @@ function r5ComposeBarHTML(st){
   }
   return `<section class="r5-compose-head" aria-label="选择要写或加入的内容类型">
     <div class="r5-compose-top">
-      <div><h1>写点什么</h1><p>默认是日记，也可以换成书摘、拾语或其他内容。</p></div>
+      <div><h1>写点什么</h1><p>默认是日记，也可以换成书摘、书评、拾语或其他内容。</p></div>
       <span class="r5-compose-hint">WRITE · 写与加入</span>
     </div>
     <nav class="r5-compose-tabs" aria-label="内容类型">${links}</nav>
@@ -14366,7 +14752,7 @@ function sectionBarHTML(view,route){
     return `<div class="section-bar r5-subbar">
       <span class="section-index">02 / ARCHIVE</span>
       <nav aria-label="档案分区">
-        ${[['media','书影 live','#/media'],['music','音乐','#/music'],['kpop','K-pop','#/kpop/photos'],['artists','歌手','#/artists'],['quotes','书摘','#/quotes'],['recs','拾语','#/recs']].map(([k,label,href])=>`<a href="${href}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${label}</a>`).join('')}
+        ${[['media','书影 live','#/media'],['music','音乐','#/music'],['kpop','K-pop','#/kpop/photos'],['artists','歌手','#/artists'],['quotes','书摘 / 书评','#/quotes'],['recs','拾语','#/recs']].map(([k,label,href])=>`<a href="${href}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${label}</a>`).join('')}
       </nav>
       <div class="r5-sub-right"><a href="#/themes">主题收藏夹 →</a><span class="note">共 ${S.media.length+S.quotes.length} 条档案</span></div>
     </div>`;
