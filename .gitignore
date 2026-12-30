@@ -15,7 +15,8 @@ My own room-备份*.json
 .DS_Store
 Thumbs.db
 desktop.ini
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 .idea/
 *.log
 
