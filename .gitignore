@@ -1,0 +1,25 @@
+# 本地敏感文件 / 备份，不进仓库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*备份*.json
+backup*.json
+My own room-备份*.json
+*.zip
+*.rar
+*.7z
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# 依赖与构建产物（当前项目不需要，防止以后误提交）
+node_modules/
+dist/
+build/
