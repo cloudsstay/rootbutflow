@@ -14,7 +14,7 @@
 
 1. 把本仓库推送到 GitHub 的 `main` 分支。
 2. 仓库 `Settings → Pages`：`Source` 选 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`，保存。
-3. 等一两分钟，访问 `https://<用户名>.github.io/<仓库名>/`。
+3. 等一两分钟，访问 `https://cloudsstay.github.io/rootbutflow/`。
 
 说明：GitHub Free 的 Pages 要求仓库为 Public（Private 仓库想开 Pages 需要 Pro / 学生包，或改用 Cloudflare Pages 接私有仓库）。本仓库不含密钥和日记，Public 只意味着源码可见，网页本身本来就是公开可访问的静态页面。
 
