@@ -1174,6 +1174,7 @@ button.media-group-head.on span{color:var(--seal)}
 .rec-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:9.5px;letter-spacing:.08em;color:var(--muted)}
 .rec-foot a{color:var(--accent);border-bottom:1px solid var(--line-strong);padding-bottom:1px}
 .rec-foot button{border:0;background:none;padding:0;color:var(--seal);font-family:inherit;font-size:9.5px;letter-spacing:.08em;cursor:pointer}
+.rec-foot button.rec-theme-btn{color:var(--accent);border-bottom:1px solid var(--line-strong);padding-bottom:1px}
 .rec-tags{display:flex;flex-wrap:wrap;gap:6px}
 .rec-filter-tag{border:0;border-bottom:1px solid var(--line-strong);background:none;color:var(--seal);font-family:inherit;font-size:10px;letter-spacing:.06em;padding:2px 0;cursor:pointer}
 .rec-form .quote-text-field textarea{min-height:150px;font-size:16.5px}
@@ -3334,6 +3335,16 @@ main{max-width:1240px;margin:0 auto;padding:0 40px 128px}
 .r5-picker-row .sub{font-size:11px;color:var(--muted);margin:0}
 .r5-picker-row button{white-space:nowrap}
 .r5-picker-empty{padding:32px;text-align:center;color:var(--muted);font-size:12px}
+.r5-record-theme-now{border:1px solid var(--line);background:var(--card);padding:10px 12px;margin:0 0 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}
+.r5-record-theme-now .kind{font-family:var(--font-sans);font-size:10px;letter-spacing:.08em;color:var(--olive);padding-top:3px}
+.r5-record-theme-now p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2);overflow-wrap:anywhere}
+.r5-theme-pick-list{margin-top:8px;border-top:1px solid var(--ink);max-height:42vh;overflow:auto}
+.r5-theme-pick-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px dotted var(--line)}
+.r5-theme-pick-row .kind{font-family:var(--font-sans);font-size:10px;color:var(--olive);letter-spacing:.08em}
+.r5-theme-pick-row .title{font-size:14px;line-height:1.55}
+.r5-theme-pick-row .sub{font-size:11px;color:var(--muted);margin:0}
+.r5-theme-pick-row button{white-space:nowrap}
+.r5-theme-pick-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
 
 /* toast 位置略上移避开底栏 */
 .toast{bottom:30px !important;background:var(--ink) !important;color:var(--paper) !important;border-radius:0 !important;font-family:var(--font-sans) !important}
@@ -8830,6 +8841,7 @@ function recCardHTML(r){
         <span class="rec-tags">${tags}</span>
         ${link?`<a class="rec-link" href="${esc(link)}" target="_blank" rel="noopener">原文 ↗</a>`:''}
         <button type="button" data-action="page-card" data-mode="rec" data-id="${r.id}">存为图片</button>
+        <button type="button" class="rec-theme-btn" data-r5="record-theme" data-kind="rec" data-id="${r.id}">加入主题关联</button>
         <a href="#/recs/edit/${r.id}">编辑</a>
         <button type="button" data-action="delete-recommendation" data-id="${r.id}">删除</button>
       </div>
@@ -13568,6 +13580,8 @@ const R5 = {
   timeType:'all',
   wander:{type:'all',key:''},
   picker:null,
+  recordTheme:null,
+  pendingThemeRecord:null,
   relEdit:null,
   themeEdit:null,
   exhEdit:null,
@@ -14521,6 +14535,8 @@ function r5OpenModal(html){
 }
 function r5CloseModal(rerender){
   if(R5.picker){ R5.picker=null; }
+  R5.recordTheme=null;
+  R5.pendingThemeRecord=null;
   if(R5.relEdit){ R5.relEdit=null; }
   overlay.classList.remove('show');
   overlay.innerHTML=''; overlay.onclick=null;
@@ -14546,12 +14562,57 @@ async function r5ThemeSave(id){
   const title=($('#r5-theme-title')||{}).value||''; const en=($('#r5-theme-en')||{}).value||''; const desc=($('#r5-theme-desc')||{}).value||'';
   if(!title.trim()){ const m=$('#r5-theme-msg'); if(m) m.textContent='先写一个标题'; return; }
   try{
+    const pending=R5.pendingThemeRecord;
     const rec=await r5SaveTheme(id||null,title,en,desc);
     const isNew=!id;
+    let joinedPending=false;
+    if(isNew&&pending){
+      try{ await r5AddItem('col',rec.id,pending); joinedPending=true; }catch(err){}
+    }
+    R5.pendingThemeRecord=null;
     r5CloseModal(false);
     if(isNew) location.hash='#/theme/'+encodeURIComponent(rec.id); else render();
-    toast(isNew?'主题已创建':'主题已更新');
+    toast(isNew?(joinedPending?'主题已创建，内容已加入':'主题已创建'):'主题已更新');
   }catch(err){ const m=$('#r5-theme-msg'); if(m) m.textContent=err.message||'保存失败'; }
+}
+
+/* ---------- 从一条记录加入主题 ---------- */
+function r5RecordThemeModalHTML(){
+  const rt=R5.recordTheme; if(!rt) return '';
+  const rec=r5FindEndpoint(rt);
+  const themes=r5Themes();
+  let joinedCount=0;
+  const rows=themes.map(t=>{
+    const items=r5ThemeItemList(t.id);
+    const joined=items.some(it=>it.val.kind===rt.kind&&it.val.id===rt.id);
+    if(joined) joinedCount++;
+    const sub=[items.length+' 条内容',t.en?'· '+t.en:''].filter(Boolean).join(' ');
+    return `<div class="r5-theme-pick-row">
+      <span class="kind">主题</span>
+      <div><div class="title">${r5Esc(t.title||'未命名主题')}</div><p class="sub">${r5Esc(sub)}</p></div>
+      ${joined
+        ? `<button type="button" class="btn r5-btn-sm" disabled>已在主题中</button>`
+        : `<button type="button" class="btn r5-btn-sm" data-r5="record-theme-add" data-theme="${r5Esc(t.id)}" data-kind="${r5Esc(rt.kind)}" data-id="${r5Esc(rt.id)}">＋ 加入</button>`}
+    </div>`;
+  }).join('');
+  const preview=rec?(r5Excerpt(rec.snippet||rec.title||'',90)||'这一条只有图片 / 视频。'):'';
+  return `<div class="r5-modal" role="dialog" aria-modal="true" aria-label="加入主题关联">
+    <h2>加入主题关联</h2>
+    <p class="sub">选择要收进的主题收藏夹，可以同时加入多个。主题只保存引用，不会改动这条拾语，也不会影响原始记录。</p>
+    ${rec?`<div class="r5-record-theme-now"><span class="kind">${r5Esc(rec.typeLabel||'拾语')}</span><p>${r5Esc(preview)}</p></div>`:''}
+    ${themes.length?`<div class="r5-theme-pick-list">${rows}</div>`:`<div class="r5-theme-pick-empty">还没有主题收藏夹。<br>可以新建一个，把这条拾语直接收进去。</div>`}
+    <div class="actions">
+      <span class="hint">${themes.length?(joinedCount?'已加入 '+joinedCount+' 个主题':'还没有加入任何主题'):'先新建一个主题'}</span>
+      <button type="button" class="btn ${themes.length?'ghost':'primary'}" data-r5="record-theme-new">新建主题并加入</button>
+      <button type="button" class="btn ${themes.length?'primary':'ghost'}" data-r5="modal-close">${themes.length?'完成':'取消'}</button>
+    </div>
+  </div>`;
+}
+function r5OpenRecordThemeModal(kind,id){
+  const rt={kind:kind||'rec',id:id||''};
+  if(!r5FindEndpoint(rt)){ toast('这条内容已经不在了'); return; }
+  R5.recordTheme=rt;
+  r5OpenModal(r5RecordThemeModalHTML());
 }
 
 /* ---------- 展览表单 ---------- */
@@ -14708,6 +14769,24 @@ document.addEventListener('click',async e=>{
   if(action==='wander-type'){ e.preventDefault(); R5.wander.type=el.dataset.type||'all'; R5.wander.key=''; r5WanderEnsure(); render(); return; }
   if(action==='theme-new'){ e.preventDefault(); r5OpenThemeModal(null); return; }
   if(action==='theme-edit'){ e.preventDefault(); r5OpenThemeModal(el.dataset.id); return; }
+  if(action==='record-theme'){ e.preventDefault(); r5OpenRecordThemeModal(el.dataset.kind||'rec',el.dataset.id||''); return; }
+  if(action==='record-theme-add'){
+    e.preventDefault(); const rt=R5.recordTheme; if(!rt) return;
+    const themeId=el.dataset.theme||''; const t=r5ThemeById(themeId);
+    try{
+      await r5AddItem('col',themeId,rt);
+      R5.recordTheme=rt;
+      r5OpenModal(r5RecordThemeModalHTML());
+      toast('已加入主题「'+((t&&t.title)||'')+'」');
+    }catch(err){ toast('添加失败'); }
+    return;
+  }
+  if(action==='record-theme-new'){
+    e.preventDefault(); const rt=R5.recordTheme; if(!rt) return;
+    R5.pendingThemeRecord=rt; R5.recordTheme=null;
+    r5OpenThemeModal(null);
+    return;
+  }
   if(action==='theme-save'){ e.preventDefault(); await r5ThemeSave(el.dataset.id||null); return; }
   if(action==='theme-delete'){
     e.preventDefault(); const id=el.dataset.id; const t=r5ThemeById(id);
